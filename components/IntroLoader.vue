@@ -2,7 +2,7 @@
   <div
     v-if="!isGone"
     class="intro-loader"
-    :class="{ 'is-revealing': isRevealing, 'is-content-exit': isContentExit }"
+    :class="{ 'is-revealing': isRevealing, 'is-content-exit': isContentExit, 'is-skipped': isSkipped }"
     aria-live="polite"
     :aria-busy="!isRevealing"
   >
@@ -19,6 +19,8 @@
 <script setup>
 const props = defineProps({
   // 'flip' turns the mark into the hero image and plays the page's intro.
+  // 'none' is any arrival after the visit's first page: the overlay never
+  // shows and is released as soon as the header is ready.
   // Any other value is a reload below the hero: no mark, the overlay just
   // fades so the parked page content comes through.
   exit: { type: String, default: 'flip' }
@@ -29,15 +31,15 @@ const emit = defineEmits(['prepare', 'leave', 'done']);
 const MAX_WAIT = 6000;
 // The mark turns away edge-on, the image turns in from edge-on, and the image
 // grows into place — the last two as one continuous move.
-const FLIP_OUT_DURATION = 450;
-const FLIP_IN_DURATION = 520;
+const FLIP_OUT_DURATION = 280;
+const FLIP_IN_DURATION = 320;
 // Keep in step with the hero image's hold in index.css (html.intro .hero-image).
-const GROW_DURATION = 900;
+const GROW_DURATION = 550;
 // How far the image has already started growing by the time it faces front, so
 // the turn flows into the growth instead of stopping between them.
 const GROW_HEAD_START = 0.1;
-// Matches the overlay's background-color transition (700ms + 120ms delay).
-const OVERLAY_FADE_DURATION = 820;
+// Matches the overlay's background-color transition (420ms + 80ms delay).
+const OVERLAY_FADE_DURATION = 500;
 const MARK_HIDE_STYLE_ID = 'intro-content-exit-style';
 
 const mark = ref(null);
@@ -47,6 +49,7 @@ const isGone = ref(false);
 // Starts false so SSR and hydration match (no class). Set after mount once
 // the page has told us this is a restore below the hero.
 const isContentExit = ref(false);
+const isSkipped = ref(false);
 
 let maxWaitTimer = null;
 let unlockScroll = null;
@@ -96,6 +99,7 @@ onMounted(() => {
   // tick so a restore below the hero does not start the mark by mistake.
   nextTick(() => {
     isContentExit.value = props.exit !== 'flip';
+    isSkipped.value = props.exit === 'none';
     if (isContentExit.value) hideMark();
 
     // Hero intro waits on the hero and header. A restore below the hero does not
@@ -149,6 +153,11 @@ const leave = async () => {
   // Park the page's intro pieces at their starting points before any of the
   // page shows through.
   emit('prepare');
+
+  if (props.exit === 'none') {
+    finish();
+    return;
+  }
 
   if (props.exit !== 'flip') {
     isContentExit.value = true;
@@ -253,7 +262,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   background-color: var(--color-background, #fff);
-  transition: background-color 700ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+  transition: background-color 420ms cubic-bezier(0.4, 0, 0.2, 1) 80ms;
 }
 
 /* Once the image has taken the mark's place the overlay turns see-through, so
@@ -261,6 +270,12 @@ onBeforeUnmount(() => {
 .intro-loader.is-revealing {
   background-color: transparent;
   pointer-events: none;
+}
+
+/* Not the visit's first page: nothing to show. It stays mounted only to hold
+   the page's restored scroll until the header has loaded. */
+.intro-loader.is-skipped {
+  display: none;
 }
 
 .intro-loader.is-content-exit .intro-loader__mark,

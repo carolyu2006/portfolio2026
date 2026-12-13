@@ -15,6 +15,23 @@
             </div> -->
 
                     <div class="project-container">
+                        <section class="project-item" id="agentDesk">
+                            <a class="project-item-container" href="/projects/agentdesk">
+                                <h4>2026</h4>
+                                <h2 class="project-item-title">Agent Desk</h2>
+                                <h3>Designer &amp; Developer</h3>
+                                <p>A mixed-reality desk for working with AI agents: one bird per project, screens all around you, and hands and voice to hand out work.</p>
+                                <video class="project-item-image" src="/assets/images/covers/agentdesk.mp4"
+                                    poster="/assets/images/covers/agentdesk.webp" autoplay muted loop playsinline preload="metadata"></video>
+                            </a>
+                            <div class="project-item-side" style="border-left: 4px solid #F4A6C8;">
+                                <p>XR</p>
+                                <p>AI Agents</p>
+                                <p>Meta Quest 3S</p>
+                                <p>Unity</p>
+                            </div>
+                        </section>
+
                         <section class="project-item" id="wechatChannels">
                             <a class="project-item-container" href="/projects/wechatchannels">
                                 <h4>2026</h4>
@@ -35,8 +52,8 @@
                             <a class="project-item-container" href="/projects/intertabs">
                                 <h4>2025</h4>
                                 <h2 class="project-item-title">interTabs</h2>
-                                <h3>Product designer & Frontend Developer</h3>
-                                <p>An AI-powered Chrome Extension that manage tabs.</p>
+                                <h3>Product Designer & Frontend Developer</h3>
+                                <p>An AI-powered Chrome extension that turns tab overload into organized, reusable sessions.</p>
                                 <img class="project-item-image" src="/assets/images/covers/intertabs.webp" alt="interTabs">
                             </a>
                             <div class="project-item-side" style="border-left: 4px solid #FFB0A3;">
@@ -51,7 +68,7 @@
                             <a class="project-item-container" href="/projects/albertplus">
                                 <h4>2025</h4>
                                 <h2 class="project-item-title">Albert Plus</h2>
-                                <h3>UIUX Designer & Developer</h3>
+                                <h3>UI/UX Designer & Developer</h3>
                                 <p>The next-generation companion for NYU's Albert course registration system with better user experience and features.</p>
                                 <video class="project-item-image" src="/assets/images/covers/albertplus.mp4"
                                     poster="/assets/images/covers/albertplus.webp" autoplay muted loop playsinline preload="metadata"></video>
@@ -67,7 +84,7 @@
                             <a class="project-item-container" href="/projects/paletteu">
                                 <h4>2025</h4>
                                 <h2 class="project-item-title">Palette U</h2>
-                                <h3>Product designer & Full Stack Developer</h3>
+                                <h3>Product Designer & Full Stack Developer</h3>
                                 <p>A website to record your memories and store them in your 3D memory palace.</p>
                                 <video class="project-item-image" src="/assets/images/covers/paletteu.mp4"
                                     poster="/assets/images/covers/paletteu.webp" autoplay muted loop playsinline preload="metadata"></video>
@@ -87,8 +104,8 @@
                             <a class="project-item-container" href="/projects/mbtiidealpartner">
                                 <h4>2025</h4>
                                 <h2 class="project-item-title">MBTI Ideal Partner</h2>
-                                <h3>Product designer & Full Stack Developer</h3>
-                                <p>An interactive Wechat Mini Program that helps users find their ideal MBTI partner.</p>
+                                <h3>Product Designer & Full Stack Developer</h3>
+                                <p>An interactive WeChat Mini Program that matches users with their ideal MBTI partner — 1,500+ users and 500+ likes.</p>
                                 <video class="project-item-image" src="/assets/images/covers/mbti.mp4"
                                     poster="/assets/images/covers/mbti.webp" autoplay muted loop playsinline preload="metadata"></video>
                             </a>
@@ -134,12 +151,13 @@
                         </section>
 
                         <section class="project-item" id="dreammail">
-                            <a class="project-item-container" href="https://devpost.com/software/dreamail" target="_blank" rel="noopener noreferrer">
+                            <a class="project-item-container" href="/projects/dreammail">
                                 <h4>2026</h4>
                                 <h2 class="project-item-title">DREAMMAIL</h2>
                                 <h3>Designer & Developer</h3>
                                 <p>A spatial AR interface for everyday digital tools, powered by AI-driven interaction.</p>
-                                <img class="project-item-image" src="/assets/images/covers/dreamail.webp" alt="DREAMMAIL">
+                                <video class="project-item-image" src="/assets/images/covers/dreamail.mp4"
+                                    poster="/assets/images/covers/dreamail.webp" autoplay muted loop playsinline preload="metadata"></video>
                             </a>
                             <div class="project-item-side" style="border-left: 4px solid #B8A0FF;">
                                 <p>XR</p>
@@ -150,7 +168,7 @@
                         </section>
 
                         <section class="project-item" id="cosmaSense">
-                            <a class="project-item-container">
+                            <a class="project-item-container" href="/projects/cosmasense">
                                 <h4>2026</h4>
                                 <h2 class="project-item-title">Cosma Sense</h2>
                                 <h3>Product Designer</h3>
@@ -198,7 +216,7 @@
 
             </div>
         </div>
-        <AppFooter />
+  <SiteFooter />
 </template>
 
 <script setup>
@@ -210,8 +228,7 @@ useHead({
     { rel: 'stylesheet', href: '/css/projects.css' }
   ],
   script: [
-    { src: '/js/script.js', body: true },
-    { src: '/js/projects.js', body: true }
+    { src: '/js/script.js', body: true }
   ]
 });
 </script>

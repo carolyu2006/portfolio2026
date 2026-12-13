@@ -1,20 +1,27 @@
 <template>
 <AppHeader />
-        <img class="hero-image" src="/assets/images/projects/intertabs/cover2.webp" alt="interTabs">
 
         <div class="content">
+            <!-- Cover, at the very top of the page. -->
+            <img class="hero-image" src="/assets/images/projects/intertabs/cover2.webp" alt="interTabs">
+
             <div class="project-header-container">
                 <div class="project-header">
-                    <h4 class="tag" style="background-color: #FFB0A3;">2025</h4>
-
+                    <p class="project-year">2025</p>
                     <h1>interTabs</h1>
-                    <h3>An AI-powered Chrome Extension that manage tabs.</h3>
-                    <h3 style="color: #ff6952;" font-weight="bold">1st Place & Best UI/UX at HOF Hack 2025</h3>
+                    <h3>An AI-powered Chrome extension that manages your tabs.</h3>
+                    <h3 class="project-award">1st Place & Best UI/UX at HOF Hack 2025</h3>
                 </div>
                 <div class="button-container">
-                    <button class="button" onclick="window.location.href='https://www.intertabs.com/'"
-                        target="_blank">View
-                        Official Website</button>
+                    <a class="icon-link" href="https://www.intertabs.com/" target="_blank" rel="noopener"
+                        aria-label="View official website" title="View official website">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 4h6v6" />
+                            <path d="M20 4 10 14" />
+                            <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                        </svg>
+                    </a>
                     <!-- <button class="button"
                         onclick="window.location.href='https://chromewebstore.google.com/detail/intertabs/ggofillocibganndbabgcplbefnhadao'"
                         target="_blank">Get Extension</button>
@@ -25,68 +32,65 @@
 
             <div class="key-info">
                 <div class="key-info-item">
-                    <h3>TIMELINE</h3>
+                    <h3>Timeline</h3>
                     <p>MAY 2025 - AUG 2025</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>TEAM</h3>
+                    <h3>Team</h3>
                     <p>4 members</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>ROLE</h3>
+                    <h3>Role</h3>
                     <p>Lead Designer & Frontend Developer</p>
 
                 </div>
                 <div class="key-info-item">
-                    <h3>SKILLS</h3>
+                    <h3>Skills</h3>
                     <p>Figma, HTML, CSS, JavaScript, Adobe After Effects</p>
                 </div>
             </div>
+
+
             <!-- Overview -->
             <section>
                 <h2>OVERVIEW</h2>
-                <h3 class="overview-intro">Developed at the HOF Hack 2025 as a team of 4, winning the 1st Place, Best UI/UX, and Best Beginner Hack. <br>Later published to chrome web store and launched by
+                <p class="story overview-intro">Built at HOF Hack 2025 by a team of 4, winning <span class="kw">1st Place, Best UI/UX and Best Beginner Hack</span>. <br>Later launched on the Chrome Web Store by
                     <a href="https://interfinity.tech/" target="_blank"
-                        style="color: #ff6952; font-size: 18px; font-family: 'GajrajOne', sans-serif;">interfinity
+                        style="color: var(--kw); font-size: 18px; font-family: var(--font-display); font-weight: 600;">interfinity
                         Limited</a>.
-                </h3>
-                <p>Several of my accomplishments included:</p>
+                </p>
+                
 
                 <div class="overview-container">
                     <div class="overview-card-container">
-                        <div class="overview-card" style="background-color: #fff2f0;">
+                        <div class="overview-card">
                             <div class="overview-card-title">
                                 <h4>01</h4>
                                 <h3>Design & Prototype</h3>
                             </div>
-                            <p>Designing the Visual and UIUX of the extension and website.
-                            </p>
+                            <p>Extension and website UI.</p>
                         </div>
-                        <div class="overview-card" style="background-color: #fff2f0;">
+                        <div class="overview-card">
                             <div class="overview-card-title">
                                 <h4>02</h4>
                                 <h3> Frontend Dev</h3>
                             </div>
-                            <p>Developing the front end of the landing page.
-                            </p>
+                            <p>Built the landing page.</p>
                         </div>
-                        <div class="overview-card" style="background-color: #fff2f0;">
+                        <div class="overview-card">
                             <div class="overview-card-title">
                                 <h4>03</h4>
                                 <h3>Marketing</h3>
 
                             </div>
-                            <p>Participate in promotion and production of marketing materials, including product videos.
-                            </p>
+                            <p>Launch materials and product videos.</p>
                         </div>
-                        <div class="overview-card" style="background-color: #fff2f0;">
+                        <div class="overview-card">
                             <div class="overview-card-title">
                                 <h4>04</h4>
                                 <h3>Design Research</h3>
                             </div>
-                            <p>Conducted design research to understand the user needs and pain points, and conceptualize
-                                solutions.
-                            </p>
+                            <p>User needs and pain points.</p>
                         </div>
                     </div>
                     <div class="overview-image-container"
@@ -98,18 +102,17 @@
             </section>
             <!-- Problem statement -->
             <div class="problem-statement-container">
-                <div class="problem-statement" style="background-color: #FFB0A3;">
+                <div class="problem-statement">
+                    <span class="statement-label">Research question</span>
                     <h3>How can we help browser users to manage tabs more efficiently?</h3>
-                    <p><b>Target Audience:</b> <span style="margin-left: 10px;">Students, teachers, office workers,
-                            researhcers, any browser user.</span></p>
+                    <p class="statement-note"><b>Target audience:</b> students, office workers, researchers.</p>
                 </div>
             </div>
 
             <!-- Problem research -->
             <section>
                 <h2>PROBLEMS</h2>
-                <h3>I interviewed 20+ browser users from different fields and age groups. The problems are interrelated
-                    and form a bad cycle:</h3>
+                <p class="story">I <span class="kw">interviewed 20+ browser users</span>. Three problems feed each other:</p>
                 <div class="analysis-block"
                     style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
                     <div class="analysis-items-grid">
@@ -143,16 +146,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>Save Tabs as Sessions </h3>
-                            <p>Save your tabs as a Session you can reopen anytime. Create separate Sessions for
-                                different tasks to keep your workflow organized. </p>
-                            <ul class="feature-reasoning-list">
-                                <li class="feature-reasoning"><span class="feature-reasoning-label">Added from
-                                        research</span></li>
-                                <li class="feature-reasoning">Users said they avoid closing tabs they still need later
-                                </li>
-                                <li class="feature-reasoning">Sessions reduce the fear of losing important pages</li>
-                                <li class="feature-reasoning">Keeps project-based workflows easy to return to</li>
-                            </ul>
+                            <p>Save open tabs as a Session and reopen it anytime, so you never have to close tabs you’ll need later.</p>
                         </div>
                     </div>
 
@@ -162,18 +156,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>Smart Labeling </h3>
-                            <p>Automatically label your Sessions based on their content. AI suggests names for tab
-                                groups based on their content, and automatically label them—you can edit them anytime.
-                            </p>
-                            <ul class="feature-reasoning-list">
-                                <li class="feature-reasoning"><span class="feature-reasoning-label">Added from
-                                        research</span></li>
-                                <li class="feature-reasoning">People struggled to find the right tab once too many were
-                                    open</li>
-                                <li class="feature-reasoning">AI-generated labels make saved groups easier to scan and
-                                    recognize</li>
-                                <li class="feature-reasoning">Makes reopening the right session faster</li>
-                            </ul>
+                            <p>AI names each Session from its content, so the right tab is easy to find. Edit anytime.</p>
                         </div>
                     </div>
                     <div class="features-container">
@@ -182,18 +165,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>Start New Sessions with AI </h3>
-                            <p>If the user has a window that have large amount of tabs, interTabs will use AI to sort
-                                the tabs into oganized sections for the user.</p>
-                            <ul class="feature-reasoning-list">
-                                <li class="feature-reasoning"><span class="feature-reasoning-label">Added from
-                                        research</span></li>
-                                <li class="feature-reasoning">Tab overload slows down both the user and their device
-                                </li>
-                                <li class="feature-reasoning">AI splits a crowded window into meaningful groups
-                                    automatically</li>
-                                <li class="feature-reasoning">Removes heavy manual work at the moment users feel most
-                                    overwhelmed</li>
-                            </ul>
+                            <p>AI sorts a crowded window into groups, before tab overload slows you and your device down.</p>
                         </div>
                     </div>
                     <div class="features-container">
@@ -202,15 +174,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>One-click Organize </h3>
-                            <p>Have countless tabs open? Intelligently organize them into Sessions with one click.</p>
-                            <ul class="feature-reasoning-list">
-                                <li class="feature-reasoning"><span class="feature-reasoning-label">Added from
-                                        research</span></li>
-                                <li class="feature-reasoning">The solution needed to feel clear and simple</li>
-                                <li class="feature-reasoning">Not like another complex tab manager</li>
-                                <li class="feature-reasoning">One-click organizing gives an immediate way to recover
-                                    from browser chaos</li>
-                            </ul>
+                            <p>Every open tab into Sessions in one click, simpler than other tab managers.</p>
                         </div>
                     </div>
                 </div>
@@ -219,7 +183,7 @@
             <!-- Impact -->
             <section>
                 <h2>IMPACT</h2>
-                <h3>interTabs was featured and recognized across launch platforms.</h3>
+                <p class="story">Featured across launch platforms.</p>
                 <div class="impact-badges">
                     <a href="https://fazier.com/launches/intertabs" target="_blank" rel="noopener noreferrer"
                         class="impact-badge" aria-label="interTabs on Fazier – #1 Product of the Day">
@@ -274,31 +238,23 @@
                 <br>
 
                 <h3>MARKET RESEARCH</h3>
-                <p>
-                    I researched on the existing tab managing chrome extensions and found that none can sort tabs in a
-                    convenient and smart way.
-                </p>
+                <p>No existing extension sorted tabs simply and smartly.</p>
                 <img class="project-wide-image" src="/assets/images/projects/intertabs/research1.webp"
                     alt="design research" style="background-color: #f8f8f8;">
                 <br>
                 <br>
 
                 <div class="problem-statement-container">
-                    <div class="problem-statement" style="background-color: #FFB0A3;">
-                        <h3><b style="margin-right: 10px;">Conclusion:</b> Create a clear and simple tool that helps
-                            users
-                            manage tabs by customizing to groups according to their needs.</h3>
+                    <div class="problem-statement">
+                        <span class="statement-label">Key finding</span>
+                        <h3>A simple tool that groups tabs the way each user needs.</h3>
                     </div>
                 </div>
                 <br>
 
                 <br>
-                <h3>Prototyping, testing, and iterating on the design.</h3>
-                <p>
-                    From early product thinking in Figma to prototype reviews and real-world testing, I iterated on the
-                    information architecture, interaction flow, and visual system before finalizing the extension
-                    experience.
-                </p>
+                <h3>Prototype, test, iterate.</h3>
+                <p>From Figma to real-world testing, I iterated on structure, flow and visuals.</p>
 
                 <div class="process-layout">
                     <div class="process-figma">
@@ -328,108 +284,50 @@
 
                 <br>
                 <h2>DESIGN DECISIONS</h2>
-                <p>I rethought how tab management should work from the ground up, deciding on what features to include
-                    and what to cut.</p>
+                <p class="story">What to build, and what to cut.</p>
 
-                <p><b style="margin-right: 10px;">The core design focus were:</b></p>
-
-                <div style="display: flex; flex-direction: row; gap: 24px; margin-top: 32px;">
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #fff2f0;">
-                        <span
-                            style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff6952;">01</span>
-                        <h3 style="margin: 0;">Information Architecture</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">Rather than
-                            presenting tabs as a flat linear list, I introduced hierarchical grouping — tabs have
-                            structure and logical relationships, not just order. This was the core shift that made
-                            interTabs feel fundamentally different from native tab management.</p>
+                <div class="card-row">
+                    <div class="overview-card">
+                        <div class="overview-card-title"><h4>01</h4><h3>Information Architecture</h3></div>
+                        <p>Tabs in groups, not one flat list.</p>
                     </div>
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #fff2f0;">
-                        <span
-                            style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff6952;">02</span>
-                        <h3 style="margin: 0;">Reducing Switching Cost</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">The design
-                            prioritises fast location — getting users to the right tab immediately without hunting.
-                            Visual distinction and structural grouping let users scan and identify targets at a glance,
-                            cutting the time lost bouncing between tabs.</p>
+                    <div class="overview-card">
+                        <div class="overview-card-title"><h4>02</h4><h3>Reducing Switching Cost</h3></div>
+                        <p>Find the right tab at a glance.</p>
                     </div>
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #fff2f0;">
-                        <span
-                            style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff6952;">03</span>
-                        <h3 style="margin: 0;">Lightweight &amp; Non-Intrusive</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">Because
-                            interTabs is a high-frequency tool, I kept the interface intentionally restrained. No visual
-                            noise, no unnecessary prompts — users stay focused on their actual work, not on managing the
-                            manager.</p>
+                    <div class="overview-card">
+                        <div class="overview-card-title"><h4>03</h4><h3>Lightweight &amp; Non-Intrusive</h3></div>
+                        <p>No visual noise, no extra prompts.</p>
                     </div>
                 </div>
                 <br>
 
-                <p><b style="margin-right: 10px;">What got cut:</b> Early concepts included deep customization for how
-                    AI groups tabs, and push notifications reminding users to save open sessions before closing. Both
-                    were dropped — they added friction to an experience that needed to feel effortless.</p>
+                <p><b style="margin-right: 10px;">What got cut:</b> custom AI grouping rules and save-before-close reminders. Both added friction.</p>
 
             </section>
             <section>
-                <h2>Video Demo</h2>
+                <h2>VIDEO DEMO</h2>
                 <iframe src="https://www.youtube.com/embed/2bHR0zIa2yA" title="YouTube video player" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
                 </iframe>
             </section>
 
-            <!-- Reflection -->
-            <section>
-                <h2>REFLECTION</h2>
-                <h3>Building interTabs clarified something I'll carry into every project: the real challenge in
-                    productivity design isn't adding capability — it's reducing cognitive load.</h3>
-
-                <div class="analysis-items-grid" style="margin-top: 32px;">
-                    <div class="analysis-item" style="border-left: 4px solid #FFB0A3;">
-                        <h3>The Core Tradeoff</h3>
-                        <p>More features mean more control — but also a steeper learning curve. I chose to protect the
-                            simplicity of the core experience first. A tool people actually use daily is worth more than
-                            a fully-featured one that feels like a chore.</p>
+            <section id="takeaways">
+                <h2>TAKEAWAYS</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">01</span><h3>The core tradeoff</h3>
+                        <p>A simple tool used daily beats a full-featured one that feels like a chore.</p>
                     </div>
-                    <div class="analysis-item" style="border-left: 4px solid #FFB0A3;">
-                        <h3>Design Value = Faster Decisions</h3>
-                        <p>The value of design here wasn't making things look clean — it was helping users make faster
-                            decisions. Every layout choice, every label, every grouping was evaluated by one question:
-                            does this help the user decide <em>less</em>?</p>
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">02</span><h3>Design value = faster decisions</h3>
+                        <p>Every choice had to help the user decide less.</p>
                     </div>
-                </div>
-            </section>
-
-
-
-            <section class="next-project-section">
-                <h1 style="font-size: 24px;">More Projects</h1>
-                <div class="next-projects-container">
-                    <a class="next-project-card" href="/projects/ai-brand-kit">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/ai-brand-kit.webp" alt="AI Brand Kit">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AI Brand Kit</h2>
-                            <p>Training AI for brand content automation by creating a skill and a LoRA.</p>
-                        </div>
-                    </a>
-                    <a class="next-project-card" href="/projects/aigc-video-automation">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/aigc-video-automation.webp" alt="AIGC Video Automation">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AIGC Video Automation</h2>
-                            <p>Turning product information and cultural trends into scalable e-commerce video ads.</p>
-                        </div>
-                    </a>
                 </div>
             </section>
         </div>
-
-        <AppFooter />
+  <SiteFooter />
 </template>
 
 <script setup>

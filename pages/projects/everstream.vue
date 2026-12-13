@@ -1,12 +1,13 @@
 <template>
-<AppHeader hero="dark" />
-        <img class="hero-image" src="/assets/images/projects/everstream/cover.webp" alt="Everstream">
+<AppHeader />
 
         <div class="content">
+            <!-- Cover, at the very top of the page. -->
+            <img class="hero-image" src="/assets/images/projects/everstream/cover.webp" alt="Everstream">
+
             <div class="project-header-container">
                 <div class="project-header">
-                    <h4 class="tag" style="background-color: #a4d7f4;">2025</h4>
-
+                    <p class="project-year">2025</p>
                     <h1>Everstream</h1>
                     <h3>A 2D game depicting the journey of the four seasons along a stream.</h3>
                 </div>
@@ -25,67 +26,63 @@
 
             <div class="key-info">
                 <div class="key-info-item">
-                    <h3>TIMELINE</h3>
+                    <h3>Timeline</h3>
                     <p>Oct 2025 - Jan 2026</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>TEAM</h3>
+                    <h3>Team</h3>
                     <p>Personal Project</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>ROLE</h3>
+                    <h3>Role</h3>
                     <p>Game Designer & Developer & Music Artist</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>SKILLS</h3>
+                    <h3>Skills</h3>
                     <p>Unity, C#, Figma, Adobe Illustrator, </p>
                 </div>
             </div>
+
+
             <!-- Overview -->
             <section>
+                <h2>OVERVIEW</h2>
+                <p class="story overview-intro">Final project for <span class="kw">NYU Game Center's Game Development</span> course.</p>
                 <div class="overview-container">
                     <div>
-                        <h2>OVERVIEW</h2>
-
-                        <h3 class="overview-intro">Final Project for NYU Game Center's Game Development Course.</h3>
                         <!-- <div class="overview-container"> -->
                         <div class="overview-accomplishments">
-                            <p>Several of my accomplishments included:</p>
+                            
 
                             <div class="overview-card-container">
-                                <div class="overview-card" style="background-color: #ccecff;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>01</h4>
                                         <h3>Development</h3>
                                     </div>
-                                    <p>Developing the game using Unity and C#.
-                                    </p>
+                                    <p>Unity and C#.</p>
                                 </div>
-                                <div class="overview-card" style="background-color: #ccecff;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>02</h4>
                                         <h3>Music</h3>
                                     </div>
-                                    <p>Creating the original music and sound effects for the game with Guitar and
-                                        GarageBand.
-                                    </p>
+                                    <p>Original music on guitar and GarageBand.</p>
                                 </div>
-                                <div class="overview-card" style="background-color: #ccecff;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>03</h4>
                                         <h3>Art</h3>
 
                                     </div>
-                                    <p>Creating the original art for the game with Adobe Illustrator and Figma.
-                                    </p>
+                                    <p>Original art in Illustrator and Figma.</p>
                                 </div>
-                                <div class="overview-card" style="background-color: #ccecff;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>04</h4>
                                         <h3>Game UI Design</h3>
                                     </div>
-                                    <p>Designing the game UI with Figma.
-                                    </p>
+                                    <p>Game UI in Figma.</p>
                                 </div>
                             </div>
                         </div>
@@ -100,14 +97,14 @@
 
             <!-- video -->
             <section>
-                <h2>Final Demo</h2>
+                <h2>FINAL DEMO</h2>
                 <iframe src="https://www.youtube.com/embed/MlhcxK95jvM" title="YouTube video player" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
                 </iframe>
             </section>
             <section>
-                <h2>Game UI</h2>
+                <h2>GAME UI</h2>
                 <div class="two-column-container">
                     <img src="/assets/images/projects/everstream/ui1.webp" alt="Game UI">
                     <img src="/assets/images/projects/everstream/ui4.webp" alt="Game UI">
@@ -182,32 +179,21 @@
                 </div>
             </section>
 
-            <section class="next-project-section">
-                <h1 style="font-size: 24px;">More Projects</h1>
-                <div class="next-projects-container">
-                    <a class="next-project-card" href="/projects/wechatchannels">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/wechat.webp" alt="WeChat Channels">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>WeChat Channels</h2>
-                            <p>Reimagining video creation with AI for the Tencent WeChat Channels team.</p>
-                        </div>
-                    </a>
-                    <a class="next-project-card" href="/projects/ai-brand-kit">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/ai-brand-kit.webp" alt="AI Brand Kit">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AI Brand Kit</h2>
-                            <p>Training AI for brand content automation by creating a skill and a LoRA.</p>
-                        </div>
-                    </a>
+            <section id="takeaways">
+                <h2>TAKEAWAYS</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">01</span><h3>One system, four moods</h3>
+                        <p>Same mechanics; each season has its own palette and music.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">02</span><h3>Art, code and sound together</h3>
+                        <p>Doing art, code and music myself kept the pace calm.</p>
+                    </div>
                 </div>
             </section>
         </div>
-
-        <AppFooter />
+  <SiteFooter />
 </template>
 
 <script setup>

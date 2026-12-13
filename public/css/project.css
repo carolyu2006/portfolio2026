@@ -33,17 +33,22 @@ iframe {
 }
 
 .hero-image {
-    /* Full-bleed, but never cropped: the cover keeps its own proportions. */
+    /* Cover: at the very top of the page, the width of the content column. */
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    margin: 0;
+    border-radius: 10px;
 }
 
 
 .content {
     /* The 900px floor must still yield to the viewport, or tablet-width screens
        get silently cropped by the body's overflow-x: clip. */
-    width: min(max(60vw, 900px), calc(100vw - 2 * var(--margin-x)));
+    width: min(max(54vw, 840px), calc(100vw - 2 * var(--margin-x)));
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -68,13 +73,32 @@ iframe {
     gap: 40px;
 }
 
+/* Project title block: same subtitle width and rhythm on every project page,
+   whether or not the page has buttons beside it. */
+.project-header {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-header h3 {
+    font-size: 22px;
+    line-height: 1.45;
+    margin: 16px 0 0;
+    color: var(--color-foreground);
+}
+
+/* A second line (e.g. an award) sits close under the first. */
+.project-header h3 + h3 {
+    margin-top: 4px;
+}
+
 .tag {
     font-size: 16px;
     letter-spacing: 1px;
     /* color: var(--color-background);
     background-color: var(--color-foreground); */
     color: var(--color-foreground);
-    background-color: var(--color-primary-light);
+    background-color: var(--theme, var(--color-primary));
     margin-bottom: 20px;
     padding: 2px 10px;
     display: inline-block;
@@ -133,36 +157,50 @@ iframe {
 .key-info {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 26px 40px;
+    gap: 22px 40px;
     width: 100%;
-    /* background-color: var(--color-primary-light); */
-    padding: 20px 0px;
-    border-bottom: 2px solid var(--color-foreground);
-    border-top: 2px solid var(--color-foreground);
+    padding: 26px 0 0;
+    border-top: 1px solid var(--color-line);
     box-sizing: border-box;
 }
 
 .key-info-item {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
     width: auto;
     min-width: 0;
 }
 
 .key-info-item h3 {
-    font-family: 'ArchivoBlack', sans-serif;
-    margin-bottom: 0px;
-}
-
-.key-info-item p {
-    font-size: 16px;
-    font-weight: 400;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--color-foreground);
 }
 
-section h2 {
-    font-size: 24px;
+.key-info-item p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--color-foreground);
+}
+
+/* Section headings (OVERVIEW, PROBLEMS, TAKEAWAYS...). */
+.content h2 {
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .content h2 {
+        font-size: 26px;
+    }
 }
 
 
@@ -207,16 +245,43 @@ section h2 {
     width: 100%;
 }
 
+/* Every project page uses the site's own pink and green for its UI (tags,
+   banners, card panels, numbers), not a colour per project. Pink leads; green
+   marks conclusions. Text stays black: highlighted words (--kw)
+   are set apart by weight, not colour. */
+.content {
+    --theme: var(--color-primary);
+    --kw: var(--color-foreground);
+    --green: var(--color-green-secondary);
+    --green-light: color-mix(in srgb, var(--color-green-primary) 55%, #fff);
+}
+
+/* Square cards (overview, design decisions, takeaways, impact, problem notes,
+   insight cards): white with a thin black border and square corners, a big
+   black number, a bold black title, and grey text under it. */
+.content {
+    --card-bg: #fff;
+    --card-border: 2px solid var(--color-foreground);
+    --card-num: var(--color-foreground);
+    --card-title: var(--color-foreground);
+    --card-text: var(--color-gray);
+}
+
 .overview-card {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    width: 40%;
-    padding: 20px;
+    gap: 8px;
+    box-sizing: border-box;
+    width: calc(50% - 10px);
+    padding: 20px 20px 22px;
+    background-color: var(--card-bg);
 }
 
-.overview-card p {
-    color: var(--color-gray);
+.content .overview-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--card-text);
 }
 
 .overview-image-container {
@@ -244,25 +309,107 @@ section h2 {
     font-size: 14px;
 }
 
-/* AIGC overview: shared overview-container layout, with a 9:16 video where the
-   other project pages use a landscape image. */
-.aigc-overview .overview-image-container {
-    flex: 0 0 auto;
-    width: 300px;
+/* AIGC overview video player: the main 9:16 video with the list of
+   videos beside it; each option says what format the video tests. */
+.aigc-player {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 380px);
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    margin-top: 12px;
 }
 
-.aigc-overview .overview-video-preview {
+.aigc-player-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aigc-player-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     width: 100%;
-    max-height: none;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-foreground);
+    font: inherit;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.aigc-player-option img {
+    flex: 0 0 auto;
+    width: 54px;
     aspect-ratio: 9 / 16;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 6px;
+    background: #1f1f1f;
+}
+
+.aigc-player-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.aigc-player-option-format {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--kw, var(--color-gray));
+}
+
+.aigc-player-option-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.aigc-player-option-desc {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-gray);
+}
+
+.aigc-player-option:hover {
+    opacity: 0.9;
+    background: transparent;
+    color: var(--color-foreground);
+}
+
+.aigc-player-option.is-active,
+.aigc-player-option.is-active:hover {
+    opacity: 1;
+    background: var(--card-bg);
+    border-color: var(--theme);
+}
+
+.aigc-player-option:focus-visible {
+    outline: 2px solid #2C2C2C;
+    outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
-    .aigc-overview .overview-image-container {
+    .aigc-player {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 20px;
+    }
+
+    .aigc-player .solution-video-stage {
         width: min(100%, 280px);
-        align-self: center;
     }
 }
 
@@ -273,7 +420,8 @@ section h2 {
 
 .goal-section-label {
     margin: 30px 0 16px;
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -298,7 +446,7 @@ section h2 {
     background:
         linear-gradient(180deg, #fffaf3 0%, #fff 58%),
         #fff;
-    box-shadow: 5px 5px 0 #FFBA70;
+    box-shadow: 5px 5px 0 var(--theme);
 }
 
 .goal-metric-graphic {
@@ -329,7 +477,8 @@ section h2 {
 
 .goal-metric-copy h4 {
     margin: 0;
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 20px;
     font-weight: 400;
     line-height: 1.25;
@@ -380,7 +529,7 @@ section h2 {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #FFBA70;
+    background: var(--theme);
 }
 
 .goal-difficulty-text {
@@ -553,20 +702,116 @@ html.media-lightbox-open body {
     }
 }
 
-.overview-card-title {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    align-items: center;
-    justify-content: flex-start;
+/* A row of numbered cards outside the overview (design decisions, reflection).
+   Same card as the overview, just laid out as an even grid. */
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 24px;
 }
 
-.overview-card h4 {
-    font-family: 'ArchivoBlack', sans-serif;
-    font-size: 20px;
-    margin: 0;
-    color: var(--color-foreground);
+.card-row > .overview-card {
+    width: auto;
+    box-sizing: border-box;
+}
 
+/* Takeaways at the end of every project page: 2×1 or 2×2 cards. */
+.takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.takeaway-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 26px 28px 30px;
+    border-radius: 0;
+    background-color: var(--card-bg);
+}
+
+/* The big number shared by takeaway and overview cards. */
+.takeaway-num,
+.overview-card h4 {
+    display: block;
+    margin: 0 0 6px;
+    /* The display face (see --font-display in styles.css). */
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--card-num);
+}
+
+.takeaway-card .takeaway-num {
+    margin-bottom: 0;
+}
+
+.takeaway-card h3 {
+    margin: 0 !important;
+    font-size: 28px;
+    font-weight: 400;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--card-title);
+}
+
+.content .takeaway-card p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--card-text);
+}
+
+@media (max-width: 768px) {
+    .takeaway-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .takeaway-card {
+        padding: 22px 20px 24px;
+    }
+
+    .takeaway-num {
+        font-size: 20px;
+    }
+
+    .takeaway-card h3 {
+        font-size: 22px;
+    }
+}
+
+.overview-card-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Overview cards are smaller, so their number is a size down. */
+.overview-card h4 {
+    margin-bottom: 6px;
+    font-size: 20px;
+}
+
+.content .overview-card h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 400;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--card-title);
 }
 
 .overview-container img {
@@ -580,17 +825,65 @@ html.media-lightbox-open body {
 
 }
 
+/* Research question, goal and key finding: a black rule on the left, a small
+   grey label, then the statement in large bold type. No box. */
 .problem-statement {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 20px 30px;
-    border-radius: 10px;
+    padding: 4px 0 4px 28px;
+    border-left: 4px solid var(--color-foreground);
+    border-radius: 0;
+    background: none;
 }
 
-.problem-statement h3 {
-    font-size: 21px;
+.statement-label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-gray);
 }
+
+.content .problem-statement h3 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 400;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+}
+
+.content .problem-statement .statement-note {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-gray);
+}
+
+.content .problem-statement .statement-note b {
+    color: var(--color-foreground);
+    font-weight: 400;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .problem-statement {
+        padding-left: 18px;
+    }
+
+    .content .problem-statement h3 {
+        font-size: 22px;
+    }
+}
+
+/* An award line under the subtitle (interTabs). */
+.project-header .project-award {
+    color: var(--kw);
+}
+
 
 /* Reusable case-study presentation patterns. */
 .wechat-accent {
@@ -629,7 +922,7 @@ html.media-lightbox-open body {
     border-right: 1px solid var(--color-foreground);
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 14px;
     font-weight: 500;
     line-height: 1.2;
@@ -894,12 +1187,13 @@ html.media-lightbox-open body {
     flex-direction: column;
     gap: 10px;
     padding-left: 20px;
-    border-left: 4px solid #FFBA70;
+    border-left: 4px solid var(--theme);
 }
 
 .reflection-item h3 {
     margin: 0;
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 18px;
     font-weight: 400;
     letter-spacing: -0.02em;
@@ -1068,31 +1362,6 @@ html.media-lightbox-open body {
     line-height: 1.5;
 }
 
-.feature-description .feature-reasoning-list {
-    margin: 18px 0 0;
-    padding-left: 20px;
-}
-
-.feature-description .feature-reasoning {
-    font-size: 0.95rem;
-    color: #5d5d5d;
-    line-height: 1.5;
-}
-
-.feature-description .feature-reasoning-label {
-    color: var(--color-foreground);
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.feature-description .feature-reasoning-list li:first-child {
-    list-style: none;
-    margin-left: -20px;
-    margin-bottom: 4px;
-}
-
 .feature-item {
     display: flex;
     flex-direction: column;
@@ -1135,7 +1404,7 @@ html.media-lightbox-open body {
 
 .skill-info { flex: 1; min-width: 0; }
 .skill-title { margin: 0; }
-.skill-num { color: #FFB0A3; font-variation-settings: 'wght' 700; margin-right: 10px; }
+.skill-num { color: var(--color-foreground); font-weight: 700; margin-right: 10px; }
 .skill-info .skill-summary { margin: 10px 0 0; font-size: 20px; color: var(--color-foreground); line-height: 1.4; }
 .skill-info .skill-steps-label { margin: 20px 0 6px; font-size: 17px; color: var(--color-foreground); }
 .skill-steps { margin: 0; padding-left: 18px; }
@@ -1148,9 +1417,16 @@ html.media-lightbox-open body {
 .skill-visuals-h5 { grid-template-columns: 1fr; }
 
 .impact-cards { display: flex; gap: 20px; width: 100%; margin-top: 20px; }
-.impact-cards > div { flex: 1; background: #fff2f0; padding: 20px; }
-.impact-cards h3 { margin: 0; }
-.impact-cards p { color: var(--color-gray); margin: 10px 0 0; }
+.impact-cards > div { flex: 1; background: var(--card-bg); padding: 22px 22px 24px; }
+.content .impact-cards h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--card-title);
+}
+.content .impact-cards p { color: var(--card-text); margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
 .impact-note { font-size: 14px !important; color: var(--color-gray); margin: 0; }
 
 .impact-flow {
@@ -1184,7 +1460,8 @@ html.media-lightbox-open body {
 }
 
 .impact-stat-value {
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     /* 46px is the largest "400+" that still clears the narrowest card column. */
     font-size: clamp(30px, 3.2vw, 46px);
     line-height: 1;
@@ -1197,7 +1474,7 @@ html.media-lightbox-open body {
 }
 
 .impact-stat-label {
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     line-height: 1.35;
     color: var(--color-gray);
@@ -1212,7 +1489,8 @@ html.media-lightbox-open body {
     width: 18px;
     transform: translateY(-50%);
     color: var(--color-foreground);
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 20px;
     text-align: center;
 }
@@ -1223,17 +1501,13 @@ html.media-lightbox-open body {
 .process-step { width: 100%; }
 .process-step + .process-step { border-top: 1px solid #ececec; padding-top: 40px; }
 .process-step h3 { margin: 0 0 14px; }
-.process-step-num { color: #FFB0A3; font-variation-settings: 'wght' 700; margin-right: 10px; }
+.process-step-num { color: var(--color-foreground); font-weight: 700; margin-right: 10px; }
 .process-step p { margin: 0 0 14px; font-size: 17px; color: var(--color-foreground); line-height: 1.7; }
-/* Emphasis in the step-number salmon (#FFB0A3), darkened: the tint itself sits
-   at 1.75:1 on white and is unreadable as inline text, so this keeps its exact
-   hue at 3.6:1. Gabarito is a variable font whose @font-face declares a single
-   weight, so font-weight: 700 would be synthesized - drive the wght axis
-   instead. */
+/* Emphasis in --kw (black), carried by weight. */
 .process-step p strong {
     font-weight: 400;
-    font-variation-settings: 'wght' 700;
-    color: #E45A44;
+    font-weight: 700;
+    color: var(--kw);
 }
 /* Standalone prose gets a readable measure; figures and the split still span the
    full step width, so the block stays aligned with the other sections. */
@@ -1307,10 +1581,10 @@ html.media-lightbox-open body {
 }
 
 .solution-mindmap-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
-    gap: clamp(16px, 2vw, 24px);
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
     width: 100%;
     margin-top: 16px;
 }
@@ -1318,41 +1592,22 @@ html.media-lightbox-open body {
 .solution-mindmap {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    align-self: start;
+    align-items: center;
+    text-align: center;
+    width: 100%;
     box-sizing: border-box;
 }
 
 .solution-mindmap-intro {
-    max-width: 560px;
+    max-width: 640px;
     margin: 0 0 28px;
 }
 
 .solution-mindmap-image {
     display: block;
     width: 100%;
-    max-width: 560px;
+    max-width: 640px;
     height: auto;
-}
-
-/* Stretches to the full height of the mindmap so the sticky video column
-   stays pinned for the whole scroll of the diagram, then scrolls away with it. */
-.solution-mindmap-aside {
-    align-self: stretch;
-    min-height: 100%;
-}
-
-.solution-mindmap-videos {
-    position: sticky;
-    /* Centre the ~713px stack in the viewport, with a floor that keeps it clear
-       of the fixed header on short screens. */
-    top: max(88px, calc((100vh - 715px) / 2));
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    /* Never taller than the viewport, so the sticky column is fully visible. */
-    width: min(100%, 320px, max(210px, calc((100vh - 270px) * 0.5625)));
-    margin-left: auto;
 }
 
 .solution-mindmap-video {
@@ -1420,49 +1675,6 @@ html.media-lightbox-open body {
     .solution-video-nav {
         opacity: 1;
     }
-}
-
-.solution-mindmap-video-row {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-}
-
-.solution-video-thumb {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    overflow: hidden;
-    background: #1f1f1f;
-    cursor: pointer;
-    opacity: 0.55;
-    transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.solution-video-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.solution-video-thumb:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
-}
-
-.solution-video-thumb.is-active {
-    opacity: 1;
-    box-shadow: 0 0 0 2px #FFBA70;
-}
-
-.solution-video-thumb:focus-visible {
-    outline: 2px solid #2C2C2C;
-    outline-offset: 2px;
 }
 
 .one-column-container {
@@ -1594,7 +1806,8 @@ html.media-lightbox-open body {
 }
 
 .next-project-card .next-project-content h2 {
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 24px;
     margin: 0;
     color: var(--color-foreground);
@@ -1665,7 +1878,7 @@ html.media-lightbox-open body {
 .interview-insight-card {
     background-color: #f8f8f8;
     border-radius: 12px;
-    padding: 28px 24px;
+    padding: 22px 20px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -1716,11 +1929,10 @@ html.media-lightbox-open body {
 
 /* ── Project side navigation ─────────────────────────────── */
 
+/* Square marker turns into a diamond when its section becomes active. */
 @keyframes sidenav-dot-pop {
-    0%   { transform: scale(1); }
-    45%  { transform: scale(2.2); }
-    70%  { transform: scale(1.4); }
-    100% { transform: scale(1.6); }
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(45deg); }
 }
 
 .project-sidenav {
@@ -1763,7 +1975,7 @@ html.media-lightbox-open body {
 .project-sidenav-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius: 0;
     border: 1.5px solid var(--color-gray-light);
     background: transparent;
     flex-shrink: 0;
@@ -1789,7 +2001,7 @@ html.media-lightbox-open body {
 .project-sidenav-item.active .project-sidenav-dot {
     background: var(--color-foreground);
     border-color: var(--color-foreground);
-    animation: sidenav-dot-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: sidenav-dot-pop 0.35s ease-out forwards;
 }
 
 .project-sidenav-item.active .project-sidenav-label {
@@ -1799,6 +2011,17 @@ html.media-lightbox-open body {
 /* hover */
 .project-sidenav-item:hover .project-sidenav-dot {
     border-color: var(--color-foreground);
+}
+
+.project-sidenav-item:not(.active):hover .project-sidenav-dot {
+    transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-sidenav-item.active .project-sidenav-dot {
+        animation: none;
+        transform: rotate(45deg);
+    }
 }
 
 .project-sidenav-item:hover .project-sidenav-label {
@@ -1833,10 +2056,6 @@ html.media-lightbox-open body {
         box-sizing: border-box;
         width: calc(50% - 10px);
     }
-
-    .aigc-overview .overview-image-container {
-        align-self: center;
-    }
 }
 
 @media (max-width: 768px) {
@@ -1857,7 +2076,7 @@ html.media-lightbox-open body {
     }
 
     .project-header h3 {
-        font-size: 17px;
+        font-size: 18px;
     }
 
     /* Match the impact cards, which are already border-box; without this the
@@ -1870,13 +2089,8 @@ html.media-lightbox-open body {
     /* On phones the hero becomes an inset card aligned to the text column, and
        crops to 4:3 — the 2.39:1 cover is a letterbox sliver at this width. */
     .hero-image {
-        /* The mobile bar is opaque, so clear it instead of letting it cover
-           the top of a now much shorter hero (15px offset + 54px bar). */
-        margin: 69px auto 0;
-        width: calc(100% - 2 * var(--margin-x));
         aspect-ratio: 4 / 3;
-        object-fit: cover;
-        border-radius: 14px;
+        border-radius: 8px;
     }
 
     .figma-prototype {
@@ -1923,6 +2137,12 @@ html.media-lightbox-open body {
         flex-direction: column;
     }
 
+    /* MBTI keeps its cards and phone screenshot in one row; stack them too. */
+    .overview-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
     /* Was calc(100% - 40px) to fake border-box against the 20px padding; now that
        the card is border-box, 100% gives the same full-bleed edge. The scoped
        selector is repeated to outrank the 2-up tablet rule above. */
@@ -1946,27 +2166,6 @@ html.media-lightbox-open body {
 
     .solution-demo-video {
         align-self: center;
-    }
-
-    .solution-mindmap-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
-    .solution-mindmap {
-        align-items: center;
-    }
-
-    .solution-mindmap-aside {
-        align-self: auto;
-        min-height: 0;
-    }
-
-    .solution-mindmap-videos {
-        position: static;
-        margin-left: auto;
-        margin-right: auto;
-        width: min(100%, 300px);
     }
 
     .impact-flow {
@@ -2026,3 +2225,467 @@ html.media-lightbox-open body {
         width: 100%;
     }
 }
+
+
+/* Story paragraphs: short prose instead of card grids. Key phrases are
+   colored with the page accent (set --kw on .content per project). */
+.content p.story {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--color-foreground);
+}
+
+
+.kw {
+    color: var(--kw, var(--color-primary-dark));
+    font-weight: 600;
+}
+
+/* Problems: those with a screenshot sit in a grid; the rest follow as
+   paragraphs with a bold lead-in (p.problem-line). */
+.problem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.problem-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid #ececec;
+}
+
+.problem-item h3 {
+    margin: 0 0 6px !important;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.content .problem-item p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-gray);
+}
+
+.content p.problem-line {
+    margin: 0 0 12px;
+}
+
+.content p.problem-line strong {
+    font-weight: 400;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .problem-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Square icon link in the project header (e.g. official website). */
+.icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    box-sizing: border-box;
+    border: 2px solid var(--color-foreground);
+    background-color: var(--color-white);
+    color: var(--color-foreground);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-link:hover,
+.icon-link:focus-visible {
+    background-color: var(--color-foreground);
+    color: var(--color-white);
+}
+
+.button-container:has(> .icon-link) {
+    align-items: flex-end;
+}
+
+/* Text side of an overview row fills whatever the image leaves. */
+.overview-container > .overview-content-container,
+.overview-container > .overview-accomplishments,
+.overview-container > .overview-card-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.problem-grid + p.story {
+    margin-top: 24px;
+}
+
+/* Project title block as a grid: the title with the button(s) beside it
+   bottom-aligned to the title, then the subtitle(s) full width underneath. */
+.project-header-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    /* The base rule's 40px gap would also apply between rows; the tag,
+       title and subtitle set their own spacing with margins. */
+    gap: 0 40px;
+    align-items: end;
+}
+
+.project-header {
+    display: contents;
+}
+
+.project-header > * {
+    grid-column: 1 / -1;
+}
+
+.project-header > .project-year {
+    grid-row: 1;
+}
+
+.project-header > h1 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.project-header-container > .button-container {
+    grid-column: 2;
+    /* Bottom-aligned beside the title; a tall stack of buttons grows upward. */
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .project-header-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-header-container > .button-container {
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 20px;
+    }
+}
+
+/* Phone screens on one side, the explanation beside them. */
+.phone-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    width: 100%;
+    margin-top: 32px;
+}
+
+.phone-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+}
+
+.phone-row-media {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.phone-row-media img {
+    display: block;
+    width: min(200px, calc(50% - 8px));
+    height: auto;
+}
+
+.phone-row-text h3 {
+    margin: 0 0 10px !important;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.content .phone-row-text p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-gray);
+}
+
+@media (max-width: 768px) {
+    .phone-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .phone-rows {
+        gap: 48px;
+    }
+}
+
+.content h3.part-heading {
+    margin: 56px 0 0 !important;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-foreground);
+}
+
+.phone-row-label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--kw, var(--color-gray));
+}
+
+/* Solution split into clearly labeled parts. */
+.solution-part {
+    width: 100%;
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 2px solid var(--color-foreground);
+}
+
+.solution-part-num {
+    display: inline-block;
+    padding: 2px 10px;
+    background-color: var(--theme, var(--color-primary-light));
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+}
+
+.content h3.solution-part-title {
+    margin: 12px 0 8px !important;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.15;
+    color: var(--color-foreground);
+}
+
+.feature-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.feature-label {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--kw, var(--color-gray));
+}
+
+.feature-block h3 {
+    margin: 0 0 8px !important;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.content .feature-block p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-gray);
+}
+
+.feature-block img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .content h3.solution-part-title {
+        font-size: 26px;
+    }
+}
+
+/* H3 subtitles inside sections (step, feature, problem and insight titles):
+   bold body face, with any step number in the display face like the card
+   numbers. The header subtitle, key-info labels, banners and card titles keep
+   their own styles. */
+.content .skill-title,
+.content .process-step h3,
+.content .issue-item h3,
+.content .problem-item h3,
+.content .feature-description h3,
+.content .feature-block h3,
+.content .analysis-item h3,
+.content .process-section h3,
+.content .interview-insight-card h3,
+.content section > h3 {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.content .skill-num,
+.content .process-step-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-foreground);
+    margin-right: 12px;
+}
+
+/* Every card shares one frame: white, thin black border, square corners. */
+.content .overview-card,
+.content .takeaway-card,
+.content .impact-cards > div,
+.content .interview-insight-card {
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border: var(--card-border);
+    border-radius: 0;
+}
+
+/* ---- Project header in the pop-open format --------------------------------
+   Year, title with a soft pink marker under it, grey subtitle, a thin rule,
+   the details, then the cover. */
+.content > .hero-image:first-child,
+.content > .project-header-container:first-child {
+    /* .content already starts 60px down; this clears the fixed header. */
+    margin-top: 56px;
+}
+
+/* The cover sits at the very top; the title follows it closer than the gap
+   between sections. */
+.content > .hero-image + .project-header-container {
+    margin-top: -52px;
+}
+
+.project-year {
+    margin: 0 0 14px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-gray);
+}
+
+.project-header > h1 {
+    justify-self: start;
+    margin: 0;
+    font-size: clamp(44px, 5.6vw, 72px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+}
+
+.content .project-header h3 {
+    max-width: 560px;
+    color: var(--color-gray);
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+/* The title, details and cover read as one block, tighter than the gap
+   between sections (phones already use a smaller gap). */
+@media (min-width: 769px) {
+    .content > .project-header-container + .key-info {
+        margin-top: -56px;
+    }
+}
+
+/* ---- Embedded in the home page's pop-open panel (?embed=1) ----------------
+   No site header (AppHeader skips itself) and no section side-nav; the page
+   starts close to the panel's top edge. */
+html.is-embed .project-sidenav {
+    display: none !important;
+}
+
+html.is-embed .content > .hero-image:first-child,
+html.is-embed .content > .project-header-container:first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .content > .hero-image:first-child,
+    .content > .project-header-container:first-child {
+        margin-top: 40px;
+    }
+
+    html.is-embed .content > .hero-image:first-child,
+    html.is-embed .content > .project-header-container:first-child {
+        margin-top: 0;
+    }
+
+    .content > .hero-image + .project-header-container {
+        margin-top: -28px;
+    }
+}
+
+/* ---- Project details as a paper label --------------------------------------
+   Timeline, team, role and skills read like the typed label Le Labo fixes to
+   each bottle (same look as components/PaperLabel.vue): a ruled box, typed
+   rows split by dotted lines, the detail name on the left and its value on
+   the right. Comes last so it wins over the grid layouts above. */
+.key-info {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    padding: 18px 20px 14px;
+    border: 1px solid var(--color-foreground);
+    background: var(--color-background);
+    box-sizing: border-box;
+}
+
+.key-info::before {
+    content: 'Project details';
+    display: block;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-foreground);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+}
+
+.key-info .key-info-item {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    width: auto;
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--color-foreground);
+}
+
+.key-info .key-info-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.key-info .key-info-item h3,
+.key-info .key-info-item p {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-transform: lowercase;
+    color: var(--color-foreground);
+}
+
+.key-info .key-info-item h3 {
+    flex: none;
+}
+
+.key-info .key-info-item p {
+    text-align: right;
+    text-transform: none;
+}
+
+

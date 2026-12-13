@@ -1,35 +1,32 @@
-@font-face {
-    font-family: 'ArchivoBlack';
-    src: url('../assets/fonts/ArchivoBlack.ttf') format('truetype');
-    font-weight: 900;
-    font-style: bold;
-}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
 
-@font-face {
-    font-family: 'Gabarito';
-    src: url('../assets/fonts/Gabarito.ttf') format('truetype');
-}
-
-@font-face {
-    font-family: 'GajrajOne';
-    src: url('../assets/fonts/GajrajOne.ttf') format('truetype');
-}
+/* Brand, after Le Labo: a condensed gothic for names, titles and nav (always
+   upper case), a typewriter face for "typed label" details, and plain
+   Helvetica for small reading text. Le Labo's own Bell Gothic and Magda are
+   licensed; Barlow Condensed and Courier Prime stand in for them. */
 
 :root {
-    --color-background: #fff;
-    --color-foreground: #2C2C2C;
-    --color-black: #2C2C2C;
+    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-mono: 'Courier Prime', 'Courier New', monospace;
+    --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* Monochrome: white paper, charcoal ink, a pale grey for panels and the
+       footer, and kraft-paper beige for the rare accent. */
+    --color-background: #ffffff;
+    --color-surface: #f5f6f4;
+    --color-line: #e1e1de;
+    --color-foreground: #333333;
+    --color-black: #333333;
     --color-white: #fff;
 
+    --color-gray: #6f6f6f;
+    --color-gray-light: #a3a3a0;
 
-    --color-gray: #656565;
-    --color-gray-light: #979797;
-
-    --color-primary-dark: #e2737c;
-    --color-primary-dark2: #f29aa1;
-    --color-primary: #FFB3B9;
-    --color-primary-light: #ffe1e3;
-    --color-warm-accent: #ffe4c2;
+    --color-primary-dark: #8c8273;
+    --color-primary-dark2: #b3a894;
+    --color-primary: #d6cdbf;
+    --color-primary-light: #ece7df;
+    --color-warm-accent: #ece7df;
     --color-green-primary: #A5C796;
     --color-green-secondary: #76A164;
 
@@ -125,6 +122,7 @@ body {
     /* margin-top: 190px; */
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
     /* clip, not hidden: hidden turns body into a scroll container and breaks
        position: sticky inside the page. */
     overflow-x: clip;
@@ -134,7 +132,7 @@ body {
 .main-content {
     background-color: transparent;
     color: var(--color-foreground);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     margin: var(--margin-y) var(--margin-x);
     margin-top: 180px;
     padding: 0;
@@ -150,7 +148,8 @@ header {
 }
 
 header h1 {
-    font-family: 'GajrajOne', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 54px;
     margin: 10px 0;
     background-color: transparent;
@@ -170,11 +169,12 @@ header h1 {
 }
 
 .main-header::before {
+    /* Solid white bar with a hairline under it, as on Le Labo. */
     content: '';
     position: absolute;
     inset: 0;
     background-color: var(--color-background);
-    opacity: var(--header-bg-opacity);
+    border-bottom: 1px solid var(--color-line);
     z-index: -1;
     pointer-events: none;
 }
@@ -233,7 +233,7 @@ header h1 {
 }
 
 a {
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     text-decoration: none;
     color: var(--color-foreground);
     font-size: 16px;
@@ -244,26 +244,31 @@ a {
 }
 
 h1 {
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 54px;
     margin: 10px 0;
     background-color: transparent;
-    letter-spacing: 0px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     color: var(--color-foreground);
 
 }
 
 h2 {
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 54px;
     margin: 0;
     margin-bottom: 5px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     color: var(--color-foreground);
 
 }
 
 h3 {
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 20px;
     font-weight: 400;
     margin: 0;
@@ -272,7 +277,8 @@ h3 {
 }
 
 h4 {
-    font-family: 'GajrajOne', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 18px;
     color: var(--color-primary);
     margin: 0;
@@ -283,7 +289,7 @@ p {
     margin: 0;
     font-size: 16px;
     color: var(--color-foreground);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     line-height: 1.2;
     /* margin-bottom: 25px; */
 }
@@ -292,7 +298,7 @@ li {
     margin: 0;
     font-size: 16px;
     color: var(--color-foreground);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     line-height: 1.2;
     /* margin-bottom: 25px; */
 }
@@ -309,7 +315,7 @@ button {
     padding: 10px 20px;
     margin: 0px;
     font-size: 16px;
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -339,33 +345,99 @@ button:hover {
 }
 
 .header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    /* Wordmark left, nav in the true centre, contact right. */
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
     height: 100%;
-    padding: calc(var(--margin-y) - 8px) var(--margin-x) 18px var(--margin-x);
+    padding: 0 var(--margin-x);
+}
+
+/* The wordmark sits in its own cell, boxed off by a hairline. */
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    padding: 10px 28px 10px 0;
+    border-right: 1px solid var(--color-line);
+}
+
+/* Contact icons in their own cell on the right, boxed off like the wordmark. */
+.header-contact {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 18px;
+    padding: 10px 0 10px 28px;
+    border-left: 1px solid var(--color-line);
+}
+
+.header-contact a {
+    display: inline-flex;
+    color: var(--color-foreground);
+    transition: color 0.2s ease;
+}
+
+.header-contact a:hover {
+    color: var(--color-primary-dark);
+}
+
+.header-contact svg {
+    width: 18px;
+    height: 18px;
+}
+
+.header-link .logo {
+    display: none;
+}
+
+.header-wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.header-title sup {
+    margin-left: 1px;
+    font-size: 0.45em;
+    vertical-align: super;
+}
+
+.header-subline {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-foreground);
+    white-space: nowrap;
 }
 
 .header-middle {
+    /* Centred between the wordmark and the contact cell. */
     display: flex;
     align-items: center;
-    gap: 25px;
-    margin-top: 30px;
+    justify-self: center;
+    gap: 26px;
 }
 
 .header-middle a {
     display: inline-block;
     position: relative;
     padding-bottom: 2px;
-    font-size: 14px;
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-foreground);
     border-bottom: 2px solid transparent;
-
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .header-middle a:hover,
 .header-middle a.active {
-    border-bottom: 2px solid var(--color-foreground);
+    color: var(--color-foreground);
+    border-bottom-color: var(--color-foreground);
 }
 
 .nav-play-hint {
@@ -376,7 +448,7 @@ button:hover {
     width: 180px;
     height: 108px;
     color: var(--color-foreground);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 16px;
     font-weight: 500;
     line-height: 1.15;
@@ -493,9 +565,17 @@ button:hover {
 
 
 .header-title {
-    font-family: 'ArchivoBlack', sans-serif;
-    font-size: 20px;
-    padding-top: 10px
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 0.85;
+    letter-spacing: 0.01em;
+}
+
+.header-link .logo {
+    height: 26px;
+    width: auto;
 }
 
 .header-link {
@@ -840,7 +920,7 @@ button:hover {
 }
 
 .menu-dropdown-content-links a {
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 20px;
     color: var(--color-black);
     text-decoration: none;
@@ -992,7 +1072,8 @@ footer {
 .footer-email {
     font-size: 24px;
     color: var(--color-black);
-    font-family: 'GajrajOne', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
 }
 
 .footer-email:hover {
@@ -1015,7 +1096,8 @@ footer {
 .footer-content-right-title {
     font-size: 48px;
     color: var(--color-black);
-    font-family: 'GajrajOne', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
 }
 
 .footer-content-right-description {
@@ -1058,7 +1140,7 @@ footer {
     top: 50%;
     transform: translateY(-50%);
     white-space: nowrap;
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 14px;
     color: var(--color-black);
     opacity: 0;
@@ -1273,7 +1355,7 @@ footer {
     }
 
     .footer-phone-links a {
-        font-family: 'Gabarito', sans-serif;
+        font-family: var(--font-body);
         font-size: 16px;
         color: var(--color-black);
         text-decoration: none;
@@ -1300,7 +1382,8 @@ footer {
     }
 
     .footer-phone-name {
-        font-family: 'GajrajOne', sans-serif;
+        font-family: var(--font-display);
+        font-weight: 600;
         font-size: 32px;
         color: var(--color-black);
         margin: 0;
@@ -1368,7 +1451,6 @@ footer {
         align-items: center;
         justify-content: space-between;
         padding: 10px var(--margin-x);
-        margin-top: 15px;
         position: relative;
         z-index: 1002;
     }
@@ -1435,7 +1517,7 @@ footer {
     }
 
     .header-mobile-nav .nav-link {
-        font-family: 'Gabarito', sans-serif;
+        font-family: var(--font-body);
         font-size: 22px;
         color: var(--color-black);
         text-decoration: none;
@@ -1531,3 +1613,4 @@ footer {
     opacity: 0;
     transform: translateY(28px);
 }
+

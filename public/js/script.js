@@ -184,10 +184,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         item.addEventListener('click', e => {
             e.preventDefault();
-            const top = section.getBoundingClientRect().top + window.scrollY - 100;
-            window.scrollTo({ top, behavior: 'smooth' });
+            scrollToSection(section);
         });
     });
+
+    // These pages are media-heavy, so a section can move while a long smooth
+    // scroll is still travelling and the page lands short of the heading.
+    // Re-measure once the scroll stops and close the gap, unless the reader has
+    // taken over the scroll in the meantime.
+    const SECTION_OFFSET = 100;
+    let scrollToken = 0;
+
+    function scrollToSection(section) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const targetTop = () => Math.max(section.getBoundingClientRect().top + window.scrollY - SECTION_OFFSET, 0);
+        window.scrollTo({ top: targetTop(), behavior: reduced ? 'auto' : 'smooth' });
+
+        const token = ++scrollToken;
+        const cancel = () => { scrollToken++; };
+        const events = ['wheel', 'touchstart', 'keydown'];
+        events.forEach(type => window.addEventListener(type, cancel, { once: true, passive: true }));
+
+        const finish = () => {
+            events.forEach(type => window.removeEventListener(type, cancel));
+            if (token !== scrollToken) return;
+            const drift = section.getBoundingClientRect().top - SECTION_OFFSET;
+            if (Math.abs(drift) > 2) window.scrollTo({ top: targetTop(), behavior: 'auto' });
+            updateActiveSection();
+        };
+
+        const timer = setTimeout(finish, 900);
+        if ('onscrollend' in window) {
+            window.addEventListener('scrollend', () => { clearTimeout(timer); finish(); }, { once: true });
+        }
+    }
 
     // Position absolutely to start, aligned with the h1
     nav.style.position = 'absolute';
@@ -222,54 +252,45 @@ document.addEventListener('DOMContentLoaded', () => {
         setActive(idx);
     }
 
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    window.addEventListener('resize', updateActiveSection);
     updateActiveSection();
 
-    const h1 = document.querySelector('.content h1');
     const footer = document.querySelector('footer');
     const footerMargin = 24;
 
-    // Get the h1's top position relative to the document (stable after layout)
-    function getH1DocTop() {
-        if (!h1) return 0;
-        return h1.getBoundingClientRect().top + window.scrollY;
-    }
+    // Pinned to the bottom-left corner of the window the whole time; once the
+    // footer scrolls into view it rides up just above it instead of covering it.
+    const bottomGap = 40;
 
     function updateSidenavPosition() {
         const navHeight = nav.offsetHeight;
-        const viewportHeight = window.innerHeight;
-        const scrollY = window.scrollY;
-        const h1DocTop = getH1DocTop();
+        let top = window.innerHeight - navHeight - bottomGap;
 
-        // The scroll position at which the nav reaches viewport center
-        const stickyThreshold = h1DocTop - viewportHeight / 2 + navHeight / 2;
-
-        if (scrollY < stickyThreshold) {
-            // Scroll with the page — keep nav at h1 level
-            nav.style.position = 'absolute';
-            nav.style.top = h1DocTop + 'px';
-            nav.style.transform = 'none';
-        } else {
-            // Fixed and centered
-            nav.style.position = 'fixed';
-            nav.style.top = '50%';
-            nav.style.transform = 'translateY(-50%)';
-
-            // Move the navigation above the footer as soon as it enters view.
-            if (footer) {
-                const footerTop = footer.getBoundingClientRect().top;
-                const centeredNavBottom = viewportHeight / 2 + navHeight / 2;
-                if (footerTop < centeredNavBottom + footerMargin) {
-                    nav.style.top = (footerTop - navHeight - footerMargin) + 'px';
-                    nav.style.transform = 'none';
-                }
-            }
+        if (footer) {
+            const footerTop = footer.getBoundingClientRect().top;
+            top = Math.min(top, footerTop - navHeight - footerMargin);
         }
+
+        nav.style.position = 'fixed';
+        nav.style.top = top + 'px';
+        nav.style.transform = 'none';
     }
 
-    window.addEventListener('scroll', updateSidenavPosition, { passive: true });
-    window.addEventListener('resize', updateSidenavPosition, { passive: true });
+    function refresh() {
+        updateActiveSection();
+        updateSidenavPosition();
+    }
+
+    window.addEventListener('scroll', refresh, { passive: true });
+    window.addEventListener('resize', refresh, { passive: true });
+
+    // The covers and screenshots on these pages finish loading after
+    // DOMContentLoaded and push the h1 down with them. Without this the nav
+    // keeps the position it measured against a half-laid-out page and only
+    // snaps into place once the reader happens to scroll.
+    window.addEventListener('load', refresh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    if (window.ResizeObserver) new ResizeObserver(refresh).observe(document.body);
+
     updateSidenavPosition();
 });
 

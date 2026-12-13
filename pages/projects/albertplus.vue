@@ -1,21 +1,26 @@
 <template>
 <AppHeader />
-        <img class="hero-image" src="/assets/images/projects/albertplus/cover.webp" alt="Albert Plus">
 
         <div class="content">
+            <!-- Cover, at the very top of the page. -->
+            <img class="hero-image" src="/assets/images/projects/albertplus/cover.webp" alt="Albert Plus">
+
             <div class="project-header-container">
                 <div class="project-header">
-                    <h4 class="tag" style="background-color: #EEE2FF;">2025</h4>
-
+                    <p class="project-year">2025</p>
                     <h1>Albert Plus</h1>
-                    <h3>A redesigned companion for NYU’s Albert — integrating course search, bulletin information, and
-                        timetable planning into one connected flow so students can make registration decisions faster
-                        and with less stress.</h3>
+                    <h3>Redesigning NYU Albert so course search and planning happen in one flow.</h3>
                 </div>
                 <div class="button-container">
-                    <button class="button" onclick="window.location.href='https://www.intertabs.com/'"
-                        target="_blank">View
-                        Official Website</button>
+                    <a class="icon-link" href="https://www.intertabs.com/" target="_blank" rel="noopener"
+                        aria-label="View official website" title="View official website">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 4h6v6" />
+                            <path d="M20 4 10 14" />
+                            <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                        </svg>
+                    </a>
                     <!-- <button class="button"
                         onclick="window.location.href='https://chromewebstore.google.com/detail/intertabs/ggofillocibganndbabgcplbefnhadao'"
                         target="_blank">Get Extension</button>
@@ -26,70 +31,67 @@
 
             <div class="key-info">
                 <div class="key-info-item">
-                    <h3>TIMELINE</h3>
+                    <h3>Timeline</h3>
                     <p>Sep 2025 - Dec 2025</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>TEAM</h3>
+                    <h3>Team</h3>
                     <p>Case study w/ Charles Zhang</p>
                     <p>Tech@NYU Dev Team</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>ROLE</h3>
+                    <h3>Role</h3>
                     <p>Designer & Frontend Developer</p>
 
                 </div>
                 <div class="key-info-item">
-                    <h3>SKILLS</h3>
+                    <h3>Skills</h3>
                     <p> Figma, Typescript, Next.js, Convex </p>
                 </div>
             </div>
 
-            <!-- Problem statement -->
-            <div class="problem-statement-container">
-                <div class="problem-statement" style="background-color: #EEE2FF;">
-                    <h3>How can NYU students search courses and plan their degree more efficiently?</h3>
-                    <p><b>Target Audience:</b> <span style="margin-left: 10px;">NYU Students.</span></p>
-                </div>
-            </div>
 
-            <!-- Problem research -->
+
             <section>
-                <h2>PROBLEMS</h2>
-                <h3>The current Albert system has four key pain points that consistently frustrate students during
-                    registration.</h3>
-                <div class="analysis-block">
-                    <div class="analysis-images">
-                        <img src="/assets/images/projects/albertplus/issue.webp"
-                            alt="Albert current UI – course search modal">
-                        <img src="/assets/images/projects/albertplus/issue2.webp"
-                            alt="Albert current UI – course detail view">
-                    </div>
-                    <div class="analysis-items-grid">
-                        <div class="analysis-item analysis-item-bad">
-                            <h3>Messy UI/UX</h3>
-                            <p>Cluttered and outdated — too many clicks, dense text with no visual hierarchy, and pop-up
-                                modals that hinder scanning.</p>
-                        </div>
-                        <div class="analysis-item analysis-item-bad">
-                            <h3>Hard to Search &amp; Find Courses</h3>
-                            <p>15+ filter dropdowns return plain text lists with no way to compare sections, professors,
-                                or timings side by side.</p>
-                        </div>
-                        <div class="analysis-item analysis-item-bad">
-                            <h3>No Course Planning Support</h3>
-                            <p>No built-in way to track degree requirements or see what courses still need to be
-                                completed.</p>
-                        </div>
-                        <div class="analysis-item analysis-item-bad">
-                            <h3>Can’t Preview Calendar</h3>
-                            <p>No calendar preview before committing — students can’t spot conflicts or build a balanced
-                                schedule without registering first.</p>
-                        </div>
-                    </div>
-                </div>
+                <h2>OVERVIEW</h2>
+                <p class="story">Registering on NYU’s Albert is harder than it should be. After <span class="kw">interviewing 20+ students</span>, I put <span class="kw">search, course details and the timetable in one flow</span>.</p>
             </section>
 
+            <section>
+                <h2>PROBLEMS</h2>
+                <div class="problem-grid">
+                    <div class="problem-item">
+                        <img src="/assets/images/projects/albertplus/issue.webp" alt="Albert course search with 15+ filter dropdowns">
+                        <h3>Search Is a Maze</h3>
+                        <p>Fifteen dropdowns, then a plain text list.</p>
+                    </div>
+                    <div class="problem-item">
+                        <img src="/assets/images/projects/albertplus/issue2.webp" alt="Albert course detail in a pop-up">
+                        <h3>Too Much Noise</h3>
+                        <p>Dense text and pop-ups on every course.</p>
+                    </div>
+                </div>
+                <p class="story problem-line"><strong>No Plan Ahead.</strong> No way to see what’s left to take.</p>
+                <p class="story problem-line"><strong>No Calendar Preview.</strong> Clashes show up only after registering.</p>
+            </section>
+
+            <section>
+                <h2>PRODUCT RESEARCH</h2>
+                <p class="story">Students built their own fixes. I studied the two most used.</p>
+                <div class="problem-grid">
+                    <div class="problem-item">
+                        <img src="/assets/images/projects/albertplus/issue3.webp" alt="Einstein course search and course detail">
+                        <h3>Einstein (NYU)</h3>
+                        <p>Cleaner list and a built-in timetable, but loud cards and no conflict warnings.</p>
+                    </div>
+                    <div class="problem-item">
+                        <img src="/assets/images/projects/albertplus/issue-5.webp" alt="Paper four-year plan">
+                        <h3>Paper (Northwestern)</h3>
+                        <p>Smart drag-and-drop planning, but dense screens that feel like two products.</p>
+                    </div>
+                </div>
+                <p class="story">Students want <span class="kw">planning and scheduling together</span>. Neither tool connects them.</p>
+            </section>
 
             <!-- Features -->
             <section id="features">
@@ -103,8 +105,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>Smart Course Search</h3>
-                            <p>Easy to find courses by navigating easily through school and major. Have filters and
-                                search bar to help you find the course you want.</p>
+                            <p>Browse by school and major, or search and filter.</p>
                         </div>
                     </div>
 
@@ -116,8 +117,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>AI-powered course detail & Save courses</h3>
-                            <p>Clearly sees all course info and get AI summary of the course. Save courses to your
-                                account and access them anytime.</p>
+                            <p>All course info in one place, with an AI summary.</p>
                         </div>
                     </div>
 
@@ -129,8 +129,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>Time Table Builder</h3>
-                            <p>Build your own time table by adding courses and see how it looks like. You can save
-                                multiple time tables and compare different course plans.</p>
+                            <p>Build and compare schedules side by side.</p>
                         </div>
                     </div>
 
@@ -142,9 +141,7 @@
                         </div>
                         <div class="feature-description">
                             <h3>4 Year Plan Builder</h3>
-                            <p>Build your own 4 year plan by adding courses and see how it looks like. You can also see
-                                the bulletin requirements of your major and minors and see if you are on track to
-                                graduate.</p>
+                            <p>Plan four years and check you’re on track to graduate.</p>
                         </div>
                     </div>
                 </div>
@@ -158,277 +155,22 @@
                     loading="lazy" allowfullscreen></iframe>
             </section>
 
-            <!-- Process & Visual Design -->
-            <section class="process-section">
-                <h2>PROCESS</h2>
-                <br>
-                <h3>USER RESEARCH</h3>
-                <p>I interviewed 20+ NYU students to understand how they really feel about the course selection system.
-                    </p>
-                    <!-- <img class="content-wide" src="/assets/images/projects/albertplus/interview.webp" alt="Interview notes from NYU student research" style="margin-top: 20px; border-radius: 10px;"> -->
-                <div class="interview-quotes-grid">
-                    <div class="interview-quote-card">
-                        <span class="interview-quote-mark">"</span>
-                        <p>I have to click through so many pages just to find one course. The interface feels like it
-                            was built in 2005 and never touched since.</p>
-                        <span class="interview-quote-author">— Junior, CAS</span>
+            <section id="takeaways">
+                <h2>TAKEAWAYS</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">01</span><h3>Fragmented flows are the real problem</h3>
+                        <p>Albert has the features. They’re just split across pages.</p>
                     </div>
-                    <div class="interview-quote-card">
-                        <span class="interview-quote-mark">"</span>
-                        <p>There's no good way to compare two sections of the same class. I have to open like five tabs
-                            and flip back and forth.</p>
-                        <span class="interview-quote-author">— Sophomore, Stern</span>
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">02</span><h3>Design as flow reorganization</h3>
+                        <p>Search and schedule side by side make decisions faster.</p>
                     </div>
-                    <div class="interview-quote-card">
-                        <span class="interview-quote-mark">"</span>
-                        <p>I genuinely don't know if I'm on track to graduate. Albert gives me a checklist but I still
-                            have to manually figure it out every semester.</p>
-                        <span class="interview-quote-author">— Senior, Tandon</span>
-                    </div>
-                    <div class="interview-quote-card">
-                        <span class="interview-quote-mark">"</span>
-                        <p>I accidentally enrolled in two classes that overlap because there's no calendar preview. I
-                            didn't find out until the first week of class.</p>
-                        <span class="interview-quote-author">— Junior, Gallatin</span>
-                    </div>
-                </div>
-                <br>
-
-
-                <h3 style="margin-top: 40px;">Existing Alternative — Einstein</h3>
-                <p style="color: var(--color-gray); line-height: 1.6; margin-bottom: 16px;">Einstein is a student-built
-                    tool offering a cleaner course list and timetable builder, but it still falls short in key ways:</p>
-                <div class="analysis-block">
-                    <div class="analysis-images">
-                        <img src="/assets/images/projects/albertplus/issue3.webp" alt="Einstein – course search view">
-                        <img src="/assets/images/projects/albertplus/issue4.webp"
-                            alt="Einstein – timetable planner view">
-                    </div>
-                    <div class="analysis-columns">
-                        <div class="analysis-col analysis-col-good">
-                            <div class="analysis-col-header">
-                                <span class="analysis-col-label">✓ What Works</span>
-                            </div>
-                            <div class="analysis-item analysis-item-good">
-                                <h3>Cleaner Than Albert</h3>
-                                <p>More readable course list with less visual noise than the original Albert interface.
-                                </p>
-                            </div>
-                            <div class="analysis-item analysis-item-good">
-                                <h3>All Course Info in One Place</h3>
-                                <p>Course details, times, professor, and credits are all visible without navigating away
-                                    — easy to scan and compare.</p>
-                            </div>
-                            <div class="analysis-item analysis-item-good">
-                                <h3>Built-in Timetable Builder</h3>
-                                <p>Students can preview their weekly schedule before committing — a useful step the
-                                    original Albert lacks entirely.</p>
-                            </div>
-                        </div>
-                        <div class="analysis-col analysis-col-bad">
-                            <div class="analysis-col-header">
-                                <span class="analysis-col-label">✗ Issues</span>
-                            </div>
-                            <div class="analysis-item analysis-item-bad">
-                                <h3>Visually Overwhelming</h3>
-                                <p>Bright, saturated course cards with no clear logic create a loud patchwork that makes
-                                    scanning harder, not easier.</p>
-                            </div>
-                            <div class="analysis-item analysis-item-bad">
-                                <h3>Hard to Navigate</h3>
-                                <p>Small, unlabelled school filter icons and no clear hierarchy make it hard to move
-                                    from search to selecting and adding a course.</p>
-                            </div>
-                            <div class="analysis-item analysis-item-bad">
-                                <h3>Calendar Feature is Hard to Use</h3>
-                                <p>No conflict or credit-load feedback. Switching between Favorites and numbered
-                                    Schedules is unintuitive and easy to lose track of.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <h3 style="margin-top: 56px;">Existing Alternative — Paper (Northwestern)</h3>
-                <p style="color: var(--color-gray); line-height: 1.6; margin-bottom: 16px;">Paper is a course planning
-                    tool used at Northwestern that introduces smart multi-year planning and a fluid schedule builder —
-                    but its interface works against its own strengths:</p>
-                <div class="analysis-block">
-                    <div class="analysis-images">
-                        <img src="/assets/images/projects/albertplus/issue-6.webp" alt="Paper – 4-year plan view">
-                        <img src="/assets/images/projects/albertplus/issue-5.webp" alt="Paper – schedule builder view">
-                    </div>
-                    <div class="analysis-columns">
-                        <div class="analysis-col analysis-col-good">
-                            <div class="analysis-col-header">
-                                <span class="analysis-col-label">✓ What Works</span>
-                            </div>
-                            <div class="analysis-item analysis-item-good">
-                                <h3>Smart 4-Year Plan</h3>
-                                <p>Drag-and-drop courses into a year-by-year grid makes long-term degree planning
-                                    intuitive and visual — a feature missing from most course tools.</p>
-                            </div>
-                            <div class="analysis-item analysis-item-good">
-                                <h3>Course-to-Schedule Flow</h3>
-                                <p>Searching a course and adding it directly into a live calendar preview is seamless —
-                                    students can spot conflicts before committing.</p>
-                            </div>
-                        </div>
-                        <div class="analysis-col analysis-col-bad">
-                            <div class="analysis-col-header">
-                                <span class="analysis-col-label">✗ Issues</span>
-                            </div>
-                            <div class="analysis-item analysis-item-bad">
-                                <h3>Cluttered, Hard to Read</h3>
-                                <p>Dense information and inconsistent visual hierarchy across Plan and Schedule views
-                                    make it difficult to know where to focus at any given step.</p>
-                            </div>
-                            <div class="analysis-item analysis-item-bad">
-                                <h3>Disconnected Navigation</h3>
-                                <p>Switching between the planning grid and the weekly schedule feels like two separate
-                                    products — no clear through-line guides the user from search to plan to register.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <br> 
-                <br>
-
-                <div class="problem-statement-container">
-                    <div class="problem-statement" style="background-color: #EEE2FF;">
-                        <h3><b style="margin-right: 10px;">Conclusion:</b> Create a clear and simple tool with easy and
-                            smart navigation that helps users
-                            search courses easily and plan their degree more efficiently.</h3>
-                    </div>
-                </div>
-                <br>
-
-                <br>
-                <p>From design system foundations to full hi-fi screens — I built Albert Plus iteratively in Figma,
-                    establishing components, layout patterns, and visual language before moving into refined interface
-                    explorations.</p>
-
-                <!-- Components row (full width) -->
-                <div style="width: 100%; margin-top: 24px; margin-bottom: 24px;">
-                    <img src="/assets/images/projects/albertplus/process-components.webp"
-                        alt="Albert Plus – Figma components and design system" style="width: 100%; height: auto;">
-                </div>
-
-                <!-- Flow + visual identity side by side -->
-                <div style="display: flex; flex-direction: row; align-items: flex-start; gap: 32px; width: 100%;">
-                    <div style="flex: 1 1 0;">
-                        <img src="/assets/images/projects/albertplus/process.webp"
-                            alt="Albert Plus – wireframe and screen iterations" style="width: 100%; height: auto;">
-                    </div>
-                    <div style="flex: 0 0 320px; display: flex; flex-direction: column; gap: 16px;">
-                        <img src="/assets/images/projects/albertplus/visualdesign.webp"
-                            alt="Albert Plus visual design — logo and branding" style="width: 100%; height: auto;">
-                    </div>
-                </div>
-                <br>
-
-                <br>
-                <h3>DESIGN DECISIONS</h3>
-                <p>I didn't treat this as a set of separate features — I designed "search → review → schedule" as one
-                    continuous, connected flow.</p>
-
-                <div style="display: flex; flex-direction: row; gap: 24px; margin-top: 32px;">
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #f4edff;">
-                        <span
-                            style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9B7FD4;">01</span>
-                        <h3 style="margin: 0;">Connecting the Flow</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">Albert
-                            forces students to jump between search, bulletin, and timetable separately. I designed these
-                            as one continuous journey — state carries forward instead of resetting.</p>
-                    </div>
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #f4edff;">
-                        <span
-                            style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9B7FD4;">02</span>
-                        <h3 style="margin: 0;">Pages That Influence Each Other</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">Selecting a
-                            course updates the timetable live. Adjusting a time slot filters the course list back. Users
-                            never re-enter information — the interface keeps everything in sync.</p>
-                    </div>
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #f4edff;">
-                        <span
-                            style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9B7FD4;">03</span>
-                        <h3 style="margin: 0;">See Results, Not Data</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">Core details
-                            surface first; additional context expands on demand. Students see outcomes directly instead
-                            of having to process raw data themselves.</p>
-                    </div>
-                </div>
-                <br>
-
-                <!-- Trade-off -->
-                <span
-                    style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7f5cc3; white-space: nowrap; padding-top: 3px;">Trade-off</span>
-                <p style="font-size: 15px; color: var(--color-gray); line-height: 1.7; margin: 0;">More information
-                    means better decisions — but also higher cognitive cost. I resolved this with layered disclosure:
-                    key details always visible, deeper context revealed on demand.</p>
-            </section>
-
-            <!-- Reflection -->
-            <section>
-                <h2>REFLECTION</h2>
-                <p>This project was a great learning experience for me. I learned a lot about how to create useful tools
-                    with complex user experiences, and how design can be used to create much better workflow and
-                    experience. Really bringing the concepts into practice.</p>
-                <br>
-
-                <h3>Two key takeaways from this project:</h3>
-
-
-                <div style="display: flex; flex-direction: row; gap: 24px; margin-top: 12px;">
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #f7f3ff;">
-                        <h3 style="margin: 0;">Fragmented Flows are the Real Problem</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">Complex
-                            systems feel overwhelming not because they lack features, but because their flows are split
-                            across too many disconnected surfaces. The challenge here was reassembling those pieces into
-                            one natural path.</p>
-                    </div>
-
-                    <div
-                        style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #f7f3ff;">
-                        <h3 style="margin: 0;">Design as Flow Reorganisation</h3>
-                        <p style="color: var(--color-gray); line-height: 1.65; margin: 0; font-size: 14px;">The value
-                            wasn't adding features — it was reordering the sequence. Search, options, and schedule
-                            visible together in sync makes decisions faster and far less stressful.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="next-project-section">
-                <h1 style="font-size: 24px;">More Projects</h1>
-                <div class="next-projects-container">
-                    <a class="next-project-card" href="/projects/aigc-video-automation">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/aigc-video-automation.webp" alt="AIGC Video Automation">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AIGC Video Automation</h2>
-                            <p>Turning product information and cultural trends into scalable e-commerce video ads.</p>
-                        </div>
-                    </a>
-                    <a class="next-project-card" href="/projects/wechatchannels">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/wechat.webp" alt="WeChat Channels">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>WeChat Channels</h2>
-                            <p>Reimagining video creation with AI for the Tencent WeChat Channels team.</p>
-                        </div>
-                    </a>
                 </div>
             </section>
 
         </div>
-
-        <AppFooter />
+  <SiteFooter />
 </template>
 
 <script setup>

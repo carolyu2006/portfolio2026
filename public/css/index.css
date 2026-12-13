@@ -132,7 +132,8 @@ section {
 
 .hero-title {
     font-size: 64px;
-    font-family: 'GajrajOne', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     margin: 0;
     margin-top: -20px;
     margin-bottom: -25px;
@@ -1574,7 +1575,7 @@ body,
     position: absolute;
     z-index: 6;
     color: var(--color-foreground);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 17px;
     font-weight: 500;
     line-height: 1.12;
@@ -1924,7 +1925,7 @@ body,
     border-radius: 50%;
     background-color: var(--color-green-primary);
     color: var(--color-background);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 34px;
     font-weight: 400;
     letter-spacing: 0;
@@ -2923,7 +2924,8 @@ body,
     border-radius: 999px;
     background-color: var(--color-primary);
     color: var(--color-foreground);
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -2993,7 +2995,7 @@ body,
     border: 0;
     background: none;
     color: var(--color-black);
-    font: 16.5px/1 'ArchivoBlack', sans-serif;
+    font: 600 16.5px/1 var(--font-display);
     letter-spacing: 0.66px;
     text-transform: none;
     white-space: nowrap;
@@ -3108,7 +3110,7 @@ body,
     border: 2px solid var(--color-foreground);
     background-color: var(--color-foreground);
     color: var(--color-background);
-    font-family: 'Gabarito', sans-serif;
+    font-family: var(--font-body);
     font-size: 16px;
     font-weight: 400;
     letter-spacing: 1px;
@@ -3606,15 +3608,15 @@ html.intro .hero-side-right {
    one before, with two deliberate pairings: the header comes out with YU / HF,
    and the four tags arrive together.
    Timeline (ms from the loader lifting):
-     0     image grows from the loader's mark   (900, played by IntroLoader.vue)
-     450   YU / HF slides up and the header drops (450)
-     550   the leaves drift in from the right edge alongside the words, the
-           top-left one first (1050), the rest 100 apart from 700 (1200 each)
-     750   CAROL slides down                   (450)
-     600   the fish appears over the image as it lands, above its centre, and
-           swims out to the left (1000)
-     1550  Hello note slides left, once every leaf is on its way (420)
-     1800  the four tags slide right out from behind the image, together (420)
+     0     image grows from the loader's mark   (550, played by IntroLoader.vue)
+     270   YU / HF slides up and the header drops (270)
+     330   the leaves drift in from the right edge alongside the words, the
+           top-left one first (630), the rest 60 apart from 420 (720 each)
+     450   CAROL slides down                   (270)
+     360   the fish appears over the image as it lands, above its centre, and
+           swims out to the left (600)
+     930   Hello note slides left, once every leaf is on its way (250)
+     1080  the four tags slide right out from behind the image, together (250)
    Shifting one step means shifting the delays under it; INTRO_DURATION in
    index.vue is what takes the classes off at the end, so keep it past the last
    piece. */
@@ -3623,54 +3625,54 @@ html.intro .hero-side-right {
    (GROW_DURATION in IntroLoader.vue) and then takes over. */
 html.intro .hero-image {
     animation-name: intro-image-hold;
-    animation-duration: 900ms;
+    animation-duration: 550ms;
     animation-timing-function: steps(1, end);
 }
 
 html.intro .hero-title-container {
     animation-name: intro-emerge;
-    animation-duration: 450ms;
-    animation-delay: 450ms;
+    animation-duration: 270ms;
+    animation-delay: 270ms;
 }
 
 /* One-shot swim, out of the image's centre and up to the left. It sets off
-   while the image is still settling (GROW_DURATION in IntroLoader.vue is 900),
+   while the image is still settling (GROW_DURATION in IntroLoader.vue is 550),
    held hidden by the 0% keyframe until then; fill-mode both then holds the last frame until the intro classes come off
    and the CSS top/left take over. */
 html.intro .hero-fish-icon {
     z-index: 200;
     animation-name: intro-fish-emerge;
-    animation-duration: 1000ms;
-    animation-delay: 600ms;
+    animation-duration: 600ms;
+    animation-delay: 360ms;
     animation-iteration-count: 1;
     animation-fill-mode: both;
 }
 
 html.intro .hero-title-carol {
     animation-name: intro-emerge;
-    animation-duration: 450ms;
-    animation-delay: 750ms;
+    animation-duration: 270ms;
+    animation-delay: 450ms;
 }
 
 html.intro .hero-side {
     animation-name: intro-emerge;
-    animation-duration: 420ms;
-    animation-delay: 1550ms;
+    animation-duration: 250ms;
+    animation-delay: 930ms;
 }
 
 /* The four tags arrive as one block rather than in turn, sliding straight out
    to the right from behind the image (no scale, no vertical travel). */
 html.intro .hero-side-right > a {
     animation-name: intro-slide-out;
-    animation-duration: 420ms;
-    animation-delay: 1800ms;
+    animation-duration: 250ms;
+    animation-delay: 1080ms;
 }
 
 /* Drops in with the first words (YU / HF) rather than waiting for the notes. */
 html.intro .main-header {
     animation-name: intro-header-drop;
-    animation-duration: 450ms;
-    animation-delay: 450ms;
+    animation-duration: 270ms;
+    animation-delay: 270ms;
 }
 
 /* The leaves come from off the right edge instead of from behind the image,
@@ -3678,19 +3680,19 @@ html.intro .main-header {
    settles at the end, each one setting off after the one before it. */
 html.intro .hero .leaf {
     animation-name: intro-drift-in;
-    animation-duration: 1200ms;
+    animation-duration: 720ms;
     animation-timing-function: cubic-bezier(0.18, 0.62, 0.3, 1);
 }
 
 /* The leaves set off with the words rather than after them. The top-left one
    (leaf-6) has the farthest to travel, so it leaves first and a little quicker;
    the rest follow close behind. */
-html.intro .hero .leaf-6 { animation-delay: 550ms; animation-duration: 1050ms; }
-html.intro .hero .leaf-1 { animation-delay: 700ms; }
-html.intro .hero .leaf-3 { animation-delay: 800ms; }
-html.intro .hero .leaf-2 { animation-delay: 900ms; }
-html.intro .hero .leaf-5 { animation-delay: 1000ms; }
-html.intro .hero .leaf-4 { animation-delay: 1100ms; }
+html.intro .hero .leaf-6 { animation-delay: 330ms; animation-duration: 630ms; }
+html.intro .hero .leaf-1 { animation-delay: 420ms; }
+html.intro .hero .leaf-3 { animation-delay: 480ms; }
+html.intro .hero .leaf-2 { animation-delay: 540ms; }
+html.intro .hero .leaf-5 { animation-delay: 600ms; }
+html.intro .hero .leaf-4 { animation-delay: 660ms; }
 
 @keyframes intro-image-hold {
     0% { opacity: 0; }

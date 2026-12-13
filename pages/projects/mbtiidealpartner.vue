@@ -1,14 +1,15 @@
 <template>
 <AppHeader />
-        <img class="hero-image" src="/assets/images/projects/mbti/cover.webp" alt="interTabs">
 
         <div class="content">
+            <!-- Cover, at the very top of the page. -->
+            <img class="hero-image" src="/assets/images/projects/mbti/cover.webp" alt="interTabs">
+
             <div class="project-header-container">
                 <div class="project-header">
-                    <h4 class="tag" style="background-color: #F6ACB4;">2025</h4>
-
+                    <p class="project-year">2025</p>
                     <h1>MBTI Ideal Partner</h1>
-                    <h3>An interactive Wechat Mini Program that helps users find their ideal MBTI partner.</h3>
+                    <h3>A WeChat Mini Program that helps users find their ideal MBTI partner.</h3>
                 </div>
                 <div class="button-container">
                     <button class="button">Try on Wechat</button>
@@ -18,76 +19,66 @@
 
             <div class="key-info">
                 <div class="key-info-item">
-                    <h3>TIMELINE</h3>
+                    <h3>Timeline</h3>
                     <p>FEB 2025 - JUL 2025</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>TEAM</h3>
+                    <h3>Team</h3>
                     <p>1 Artist/Developer, 2 Consultants, 1 Marketing</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>ROLE</h3>
+                    <h3>Role</h3>
                     <p>Project Manager, Development Lead, and Design Lead</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>SKILLS</h3>
+                    <h3>Skills</h3>
                     <p>Figma, WXML, WXSS, JavaScript, Adobe Illustrator</p>
                 </div>
             </div>
 
+
+
             <!-- Overview -->
             <section>
+                <h2>OVERVIEW</h2>
+                <p class="story overview-intro">A WeChat Mini Program that finds your ideal MBTI partner through <span class="kw">playful code and art</span>. <span class="kw">2,000+ users, 500+ likes</span>.
+                        </p>
+                
                 <div class="overview-container">
 
                     <div class="overview-content-container">
-                        <h2>OVERVIEW</h2>
-
-                        <h3 class="overview-intro">Developed a Wechat Mini Program for users to find their ideal MBTI. The program focus on
-                            interactivity through code and art, and how to make user more engaged in the process to
-                            increase the user base. Reaching 1500+ users and 500+ likes.
-                        </h3>
-
-                        <p>My roles and responsibilities included:</p>
                         <div class="overview-content">
 
                             <div class="overview-card-container">
 
-                                <div class="overview-card" style="background-color: #ffedef;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>01</h4>
                                         <h3>Leadership</h3>
                                     </div>
-                                    <p>Leading the team through the research, ideation, design, development, user
-                                        testing,
-                                        and marketing.</p>
+                                    <p>Led the team from research to launch.</p>
                                 </div>
-                                <div class="overview-card" style="background-color: #ffedef;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>02</h4>
                                         <h3>Design</h3>
                                     </div>
-                                    <p>Designing the visual and UIUX of the program, including the character design and
-                                        interactive elements.
-                                    </p>
+                                    <p>Visuals, characters and UI.</p>
                                 </div>
-                                <div class="overview-card" style="background-color: #ffedef;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>03</h4>
                                         <h3>Development</h3>
 
                                     </div>
-                                    <p>Developing the front end of the program, focusing on the interactive of css
-                                        animation
-                                        and transitions.
-                                    </p>
+                                    <p>Front end and CSS animation.</p>
                                 </div>
-                                <div class="overview-card" style="background-color: #ffedef;">
+                                <div class="overview-card">
                                     <div class="overview-card-title">
                                         <h4>04</h4>
                                         <h3>Concept & UX</h3>
                                     </div>
-                                    <p>Shaping the core concept through ideation, user insight, and experience strategy,
-                                        considering psychology and user flow.</p>
+                                    <p>Concept, psychology and flow.</p>
                                 </div>
                             </div>
                             <div class="overview-image-container"
@@ -129,9 +120,7 @@
                     <div>
                         <h2>FRONTEND DESIGN & DEV</h2>
 
-                        <p>Designed and developed the frontend of the program, focusing on the interactive of css
-                            animation and transitions. I strongly considered how to make the interaction flow more
-                            engaging and smooth for the user.</p>
+                        <p>CSS animation keeps the flow playful and smooth.</p>
                         <br>
                         <img src="/assets/images/projects/mbti/dev.webp" alt="visual design">
                     </div>
@@ -148,32 +137,27 @@
                 <p>Leading this project and conteibuting from every parts, from concept, design, development, user testing, and marketing. I strongly connected to each part, and noticed how </p>
             </section> -->
 
-            <section class="next-project-section">
-                <h1 style="font-size: 24px;">More Projects</h1>
-                <div class="next-projects-container">
-                    <a class="next-project-card" href="/projects/ai-brand-kit">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/ai-brand-kit.webp" alt="AI Brand Kit">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AI Brand Kit</h2>
-                            <p>Training AI for brand content automation by creating a skill and a LoRA.</p>
-                        </div>
-                    </a>
-                    <a class="next-project-card" href="/projects/aigc-video-automation">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/aigc-video-automation.webp" alt="AIGC Video Automation">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AIGC Video Automation</h2>
-                            <p>Turning product information and cultural trends into scalable e-commerce video ads.</p>
-                        </div>
-                    </a>
+            <!-- Impact -->
+            <section>
+                <h2>IMPACT</h2>
+                <p class="story"><span class="kw">2,000+ users</span> found their ideal MBTI partner on WeChat.</p>
+            </section>
+
+            <section id="takeaways">
+                <h2>TAKEAWAYS</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">01</span><h3>Interaction makes it shareable</h3>
+                        <p>Game-like steps made people finish and share.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">02</span><h3>Owning every part</h3>
+                        <p>Leading every part showed how decisions connect.</p>
+                    </div>
                 </div>
             </section>
         </div>
-
-        <AppFooter />
+  <SiteFooter />
 </template>
 
 <script setup>

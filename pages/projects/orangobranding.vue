@@ -1,17 +1,19 @@
 <template>
-<AppHeader hero="dark" />
-        <img class="hero-image" src="/assets/images/projects/orango-branding/cover.webp" alt="Orango Branding">
+<AppHeader />
 
         <div class="content">
+            <!-- Cover, at the very top of the page. -->
+            <img class="hero-image" src="/assets/images/projects/orango-branding/cover.webp" alt="Orango Branding">
+
             <div class="project-header-container">
                 <div class="project-header">
-                    <h4 class="tag" style="background-color: #FF8519;">2026</h4>
-
+                    <p class="project-year">2026</p>
                     <h1>Orango Branding</h1>
-                    <h3>Brand identity for a playful web-based social gaming platform.</h3>
-                    <h3>Defining the visual language, typography, and assets that shape Orango’s joyful, social-first experience.</h3>
+                    <h3>Brand identity, type and assets for Orango, a playful social gaming platform.</h3>
                 </div>
             </div>
+
+
 
             <!-- Overview -->
             <section class="full-width-images">
@@ -45,32 +47,21 @@
             </section>
       
 
-            <section class="next-project-section">
-                <h1 style="font-size: 24px;">More Projects</h1>
-                <div class="next-projects-container">
-                    <a class="next-project-card" href="/projects/aigc-video-automation">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/aigc-video-automation.webp" alt="AIGC Video Automation">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AIGC Video Automation</h2>
-                            <p>Turning product information and cultural trends into scalable e-commerce video ads.</p>
-                        </div>
-                    </a>
-                    <a class="next-project-card" href="/projects/wechatchannels">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/wechat.webp" alt="WeChat Channels">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>WeChat Channels</h2>
-                            <p>Reimagining video creation with AI for the Tencent WeChat Channels team.</p>
-                        </div>
-                    </a>
+            <section id="takeaways">
+                <h2>TAKEAWAYS</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">01</span><h3>Simple shapes scale</h3>
+                        <p>One friendly orange works as icon, wordmark and pattern.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">02</span><h3>Design for the whole room</h3>
+                        <p>The brand had to welcome everyone, not just gamers.</p>
+                    </div>
                 </div>
             </section>
         </div>
-
-        <AppFooter />
+  <SiteFooter />
 </template>
 
 <script setup>

@@ -1,15 +1,15 @@
 <template>
 <AppHeader />
-        <video class="hero-image" src="/assets/images/projects/paletteu/cover.mp4" alt="Palette U" autoplay muted loop
-            playsinline preload="metadata"></video>
 
         <div class="content">
+            <!-- Cover, at the very top of the page. -->
+            <video class="hero-image" src="/assets/images/projects/paletteu/cover.mp4" alt="Palette U" autoplay muted loop playsinline preload="metadata"></video>
+
             <div class="project-header-container">
                 <div class="project-header">
-                    <h4 class="tag" style="background-color: #FFA395;">2025</h4>
-
+                    <p class="project-year">2025</p>
                     <h1>Palette U</h1>
-                    <h3>A website to record your memories and store them in your 3D memory palace.</h3>
+                    <h3>A website that stores your memories in a 3D memory palace.</h3>
                 </div>
                 <div class="button-container">
                     <button class="button" onclick="window.location.href='https://youtu.be/i4X9Y0rxINE'"
@@ -21,77 +21,68 @@
 
             <div class="key-info">
                 <div class="key-info-item">
-                    <h3>TIMELINE</h3>
+                    <h3>Timeline</h3>
                     <p>Oct 2025 - Jan 2026</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>TEAM</h3>
+                    <h3>Team</h3>
                     <p>Personal Project</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>ROLE</h3>
+                    <h3>Role</h3>
                     <p>UIUX Designer & Project Manager & Full-Stack Developer & Marketing</p>
                 </div>
                 <div class="key-info-item">
-                    <h3>SKILLS</h3>
+                    <h3>Skills</h3>
                     <p>Three.js, HTML / CSS, JavaScript, Blender, Figma, Express.js, SQL</p>
                 </div>
             </div>
+
+
             <!-- Overview -->
             <section>
+                <h2>OVERVIEW</h2>
+                <p class="story overview-intro">An NYU course project I grew into a full product. My <span class="kw">first Three.js and backend</span> build.
+                        </p>
+                
                 <div class="overview-container">
 
                     <div class="overview-content-container">
-                        <h2>OVERVIEW</h2>
-
-                        <h3 class="overview-intro">As the final project of Networked Media course and Intro to Three.js course at NYU. Later
-                            extended it to a complete personal project. My first three.js and backend development
-                            project.
-                        </h3>
 
 
                     </div>
                     <div>
-                        <p style="margin-bottom: 10px;">My roles and responsibilities included:</p>
 
                         <div class="overview-card-container">
 
-                            <div class="overview-card" style="background-color: #FFC4BB;">
+                            <div class="overview-card">
                                 <div class="overview-card-title">
                                     <h4>01</h4>
                                     <h3>UIUX Design & 3D Modeling</h3>
                                 </div>
-                                <p>
-                                    Designing the Visual and UIUX of the website and logo.
-                                    Creating 3D models of the memory islands using Blender.
-                                </p>
+                                <p>Website UI, logo, and 3D islands in Blender.</p>
                             </div>
-                            <div class="overview-card" style="background-color: #FFECBA;">
+                            <div class="overview-card">
                                 <div class="overview-card-title">
                                     <h4>02</h4>
                                     <h3> Frontend Dev & Three.js</h3>
                                 </div>
-                                <p>Vanilla JavaScript and Three.js for the 3D visualization and interaction. And
-                                    express.js, html, css for the website.
-                                </p>
+                                <p>Three.js visuals and interaction.</p>
                             </div>
-                            <div class="overview-card" style="background-color: #E4F4C5;">
+                            <div class="overview-card">
                                 <div class="overview-card-title">
                                     <h4>03</h4>
                                     <h3>Backend Dev</h3>
 
                                 </div>
-                                <p>Using express.js, mysql to store the user data and the memory islands.
-                                </p>
+                                <p>Express.js and MySQL storage.</p>
                             </div>
-                            <div class="overview-card" style="background-color: #C3E4FF;">
+                            <div class="overview-card">
                                 <div class="overview-card-title">
                                     <h4>04</h4>
                                     <h3>Research & Marketing</h3>
                                 </div>
-                                <p>Conducting user research and market research to understand the user needs and pain
-                                    points. Creating marketing materials and promoting the project 2000+ views.
-                                </p>
+                                <p>Research and promotion, 2000+ views.</p>
                             </div>
                         </div>
                     </div>
@@ -101,30 +92,28 @@
 
             <!-- Problem statement -->
             <div class="problem-statement-container">
-                <div class="problem-statement" style="background: linear-gradient(150deg, #FFC4BB, #FFECBA);">
+                <div class="problem-statement">
+                    <span class="statement-label">Research question</span>
                     <h3>How to store memories in a more convenient and meaningful way?</h3>
-                    <p><b>Target Audience:</b> <span style="margin-left: 10px;">Teenagers, Students, Young Adults,
-                            People who love journaling or diary.</span></p>
+                    <p class="statement-note"><b>Target audience:</b> young people who like to journal.</p>
                 </div>
             </div>
 
             <!-- Problem research -->
             <section>
                 <h2>PROBLEMS</h2>
-                <h3>In this fast-paced world, we are constantly flooded with new information and experiences — yet the
-                    moments that matter most quietly fade away. </h3>
+                <p class="story">Life moves fast, and the <span class="kw">moments that matter quietly fade</span>.</p>
                 </br>
                 <h3>User Research</h3>
 
-                <p>I conducted <b>20+ user interviews</b> to understand how people relate to their memories and what
-                    stops them from preserving them.</p>
+                <p>I ran <b>20+ user interviews</b> on how people keep memories.</p>
 
                 <div class="interview-insights-container">
                     <div class="interview-insight-card">
                         <h3>MEMORY IS RELATIONAL</h3>
                         <ul>
                             <li>Memories are most meaningful when tied to <b>people and relationships</b></li>
-                            <li>Users want to revisit and share memories with others</li>
+                            
                             <li>Small triggers (a song, a drink) spark a whole wave of nostalgia</li>
                         </ul>
                     </div>
@@ -133,14 +122,14 @@
                         <ul>
                             <li>Users think in categories — <b>by person, place, or life stage</b></li>
                             <li>A timeline view helps users navigate rather than just scroll</li>
-                            <li>Linked memories let users see the full picture of a moment</li>
+                            
                         </ul>
                     </div>
                     <div class="interview-insight-card">
                         <h3>FRICTION KILLS THE HABIT</h3>
                         <ul>
                             <li>People are too busy for lengthy journaling rituals</li>
-                            <li>The best capture methods are <b>fast and low-effort</b></li>
+                            
                             <li>Even a single random photo can revive a full memory</li>
                         </ul>
                     </div>
@@ -160,18 +149,15 @@
             <!-- Market Research -->
             <section>
                 <h2>MARKET RESEARCH</h2>
-                <h3>
-                    Researched on existing memory related apps
-                </h3>
+                <p class="story">I researched existing memory-related apps.</p>
                 <img class="project-wide-image" src="/assets/images/projects/paletteu/research1.webp"
                     alt="design research" style="background-color: #f8f8f8;">
             </section>
 
             <div class="problem-statement-container">
-                <div class="problem-statement" style="background: linear-gradient(150deg, #E4F4C5, #C3E4FF);">
-                    <h3><b style="margin-right: 10px;">Conclusion:</b> The product should provide a memory-palace
-                        experience that enables effortless storage while maintaining clear and meaningful organization.
-                    </h3>
+                <div class="problem-statement">
+                    <span class="statement-label">Key finding</span>
+                    <h3>A memory palace that’s effortless to fill and easy to explore.</h3>
                 </div>
             </div>
             <section>
@@ -210,12 +196,12 @@
                             <video class="feature-item-video"
                                 src="/assets/images/projects/paletteu/feature-addIsland.mp4" alt="feature" autoplay
                                 muted loop></video>
-                            <p>Add Island - create your own memory island</p>
+                            <p><b>Add Island</b> — make your own memory island.</p>
                         </div>
                         <div class="feature-item">
                             <video class="feature-item-video" src="/assets/images/projects/paletteu/feature-island.mp4"
                                 alt="feature" autoplay muted loop></video>
-                            <p>View Islands - see the important parts of your life</p>
+                            <p><b>View Islands</b> — see what matters in your life.</p>
                         </div>
                     </div>
                     <div class="features-container-two">
@@ -223,12 +209,12 @@
                             <video class="feature-item-video"
                                 src="/assets/images/projects/paletteu/feature-customize.mp4" alt="feature" autoplay
                                 muted loop></video>
-                            <p>Customize Dashboard - make the memory represents what it means to you</p>
+                            <p><b>Customize</b> — shape each memory your way.</p>
                         </div>
                         <div class="feature-item">
                             <video class="feature-item-video" src="/assets/images/projects/paletteu/feature-train.mp4"
                                 alt="feature" autoplay muted loop></video>
-                            <p>Memory Train - bring you random memories</p>
+                            <p><b>Memory Train</b> — random memories, brought back.</p>
                         </div>
                     </div>
 
@@ -236,39 +222,28 @@
             </section>
             <!-- video -->
             <section>
-                <h2>Final Demo</h2>
+                <h2>FINAL DEMO</h2>
                 <iframe src="https://www.youtube.com/embed/i4X9Y0rxINE" title="YouTube video player" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
                 </iframe>
             </section>
 
-            <section class="next-project-section">
-                <h1 style="font-size: 24px;">More Projects</h1>
-                <div class="next-projects-container">
-                    <a class="next-project-card" href="/projects/wechatchannels">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/wechat.webp" alt="WeChat Channels">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>WeChat Channels</h2>
-                            <p>Reimagining video creation with AI for the Tencent WeChat Channels team.</p>
-                        </div>
-                    </a>
-                    <a class="next-project-card" href="/projects/ai-brand-kit">
-                        <div class="next-project-image">
-                            <img src="/assets/images/covers/ai-brand-kit.webp" alt="AI Brand Kit">
-                        </div>
-                        <div class="next-project-content">
-                            <h2>AI Brand Kit</h2>
-                            <p>Training AI for brand content automation by creating a skill and a LoRA.</p>
-                        </div>
-                    </a>
+            <section id="takeaways">
+                <h2>TAKEAWAYS</h2>
+                <div class="takeaway-grid">
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">01</span><h3>Lower the effort, keep the habit</h3>
+                        <p>One photo and a line of text is enough to bring a memory back.</p>
+                    </div>
+                    <div class="takeaway-card">
+                        <span class="takeaway-num">02</span><h3>Organize around people</h3>
+                        <p>Islands group memories by people and places, the way users think.</p>
+                    </div>
                 </div>
             </section>
         </div>
-
-        <AppFooter />
+  <SiteFooter />
 </template>
 
 <script setup>

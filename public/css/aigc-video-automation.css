@@ -37,7 +37,8 @@
 }
 
 .aigc-hero b {
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 30px;
     line-height: .9;
     letter-spacing: -.06em
@@ -178,7 +179,8 @@
 }
 
 .aigc-process b {
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 19px;
     line-height: .92;
     letter-spacing: -.04em
@@ -250,7 +252,8 @@
 
 .workflow-group p {
     margin: 0 0 14px !important;
-    font-family: 'ArchivoBlack', sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 12px !important;
     letter-spacing: .04em;
     line-height: 1.2 !important

@@ -1,8 +1,6 @@
 <template>
-  <section ref="root" class="desk-hero" :class="{ 'is-ready': ready, 'desk-photo': !useThree }">
+  <section ref="root" class="desk-hero" :class="{ 'is-ready': ready }">
     <canvas v-if="useThree" ref="canvas" class="desk-canvas" aria-hidden="true"></canvas>
-    <img v-else class="desk-background" src="/assets/images/desk/desk-hero.webp"
-      width="2172" height="567" alt="" fetchpriority="high">
     <div ref="copy" class="desk-copy">
       <h1 class="desk-role">Carol Yu is a product designer and creative technologist who crafts experiences that resonate.</h1>
     </div>
@@ -12,17 +10,16 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
-// Switch back to the interactive desk without loading WebGL in photo mode.
-const useThree = false;
 const root = ref(null);
 const canvas = ref(null);
 const copy = ref(null);
+const useThree = false;
 const ready = ref(!useThree);
 let destroy = null;
 let unmounted = false;
 
 // Where the objects go, in hero pixels: to the right of the name on wide
-// screens, under it on narrow ones.
+// screens, above it on narrow ones.
 const fitRect = (w, h) => {
   const hostBox = root.value.getBoundingClientRect();
   const copyBox = copy.value.getBoundingClientRect();
@@ -31,8 +28,8 @@ const fitRect = (w, h) => {
     const right = w - Math.max(24, w * 0.03);
     return { x: left, y: h * 0.1, w: right - left, h: h * 0.8 };
   }
-  const top = copyBox.bottom - hostBox.top + 8;
-  return { x: w * 0.04, y: top, w: w * 0.92, h: Math.max(80, h - top - 20) };
+  const bottom = copyBox.top - hostBox.top - 8;
+  return { x: w * 0.04, y: 20, w: w * 0.92, h: Math.max(80, bottom - 20) };
 };
 
 const PAPER_COLOR = '/assets/images/desk/kraft-color.webp';
@@ -89,41 +86,12 @@ onBeforeUnmount(() => {
 .desk-hero {
   position: relative;
   display: flex;
-  align-items: center;
-  box-sizing: border-box;
-  min-height: clamp(400px, 52vh, 540px);
-  padding: 44px var(--margin-x);
-  overflow: hidden;
-  /* Stands in for the paper until the scene draws (or if it can't). */
-  background: #635648;
-}
-
-.desk-photo {
   align-items: flex-end;
-  padding-bottom: 32px;
+  box-sizing: border-box;
   min-height: clamp(330px, 26.1vw, 580px);
-  background: #24170e;
-}
-
-.desk-background,
-.desk-photo::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% center;
-}
-
-.desk-photo::after {
-  content: '';
-  background:
-    radial-gradient(ellipse 55% 50% at 12% 100%, #100a0570, transparent 100%),
-    linear-gradient(90deg, #ffdfb912, transparent 23% 77%, #ffdfb91a);
-}
-
-.desk-photo .desk-role {
-  text-shadow: 0 1px 4px #100a05, 0 0 12px #100a05aa;
+  padding: 44px var(--margin-x) 32px;
+  overflow: hidden;
+  background: #181818;
 }
 
 .desk-canvas {
@@ -166,27 +134,9 @@ onBeforeUnmount(() => {
 
 @media (max-width: 899px) {
   .desk-hero {
-    display: block;
     min-height: 0;
-    /* Room under the name for the objects. */
-    padding: 36px 16px calc(46vw + 32px);
-  }
-
-  .desk-photo {
-    display: flex;
-    padding: clamp(120px, 29vw, 250px) 16px 24px;
-  }
-
-  .desk-photo .desk-background {
-    bottom: auto;
-    height: 78%;
-    object-position: 53% center;
-  }
-
-  .desk-photo::after {
-    background:
-      linear-gradient(transparent 35%, #24170eaa 63%, #24170e 78%),
-      linear-gradient(90deg, #ffdfb912, transparent 23% 77%, #ffdfb91a);
+    /* Room above the copy for the objects. */
+    padding: calc(46vw + 32px) 16px 24px;
   }
 
   .desk-copy {

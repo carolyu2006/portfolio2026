@@ -1,8 +1,8 @@
 <template>
   <!-- The water under the project section. It sits behind everything in its
        parent, which must be positioned and isolated. One fish lives by the
-       parent's .home-sidebar, and double-clicking the parent's empty space
-       drops in more (see lib/pond.js). -->
+       parent's .home-sidebar. Clicking the parent's empty space makes a
+       ripple, and double-clicking drops in more fish (see lib/pond.js). -->
   <div ref="water" class="deep-water" aria-hidden="true">
     <svg viewBox="0 0 62 38" fill="var(--pink)" style="display:none">
       <path />

@@ -1,302 +1,243 @@
-/* About page: the photo hero, then, after Le Labo's "About us", quiet
-   sections at the hero's width. Each is a small condensed heading, a typed
-   line and its media; thin rules between. */
-
-html:has(main.about),
-html:has(main.about) body {
-    background-color: #ffffff;
-}
-
 .about {
-    --ab-fg: var(--color-foreground);
-    --ab-muted: var(--color-gray);
-    --ab-rule: var(--color-line);
-    --header-height: 64px;
-    padding-top: var(--header-height);
-    background: #ffffff;
-    color: var(--ab-fg);
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 72px var(--margin-x) 120px;
 }
 
-.about p,
-.about h1,
-.about h2,
-.about dl,
-.about dd,
 .about ul {
     margin: 0;
-    color: var(--ab-fg);
-}
-
-/* ---- Hero: hello, the statement and the ID label beside taped prints --- */
-.ab-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: clamp(40px, 6vw, 96px);
-    align-items: start;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: clamp(56px, 9vh, 110px) var(--margin-x) clamp(72px, 10vh, 120px);
-}
-
-.ab-kicker {
-    margin: 0 0 14px !important;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ab-muted) !important;
-}
-
-.ab-title {
-    font-family: var(--font-display);
-    font-size: clamp(64px, 9vw, 136px);
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: 0.005em;
-    text-transform: uppercase;
-}
-
-.ab-lede {
-    max-width: 30ch;
-    margin-top: 26px !important;
-    font-family: var(--font-display);
-    font-size: clamp(26px, 2.6vw, 38px);
-    font-weight: 500;
-    line-height: 1.12;
-    text-transform: uppercase;
-}
-
-.about mark {
-    padding: 0 0.2em;
-    background: var(--color-primary-light);
-    color: inherit;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-}
-
-/* The lede's highlight and underlines draw in on load. */
-.ab-lede mark {
-    background: linear-gradient(var(--color-primary-light), var(--color-primary-light)) left / 0 100% no-repeat;
-    transition: background-size 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
-}
-
-.is-in .ab-lede mark {
-    background-size: 100% 100%;
-}
-
-.ab-u {
-    background: linear-gradient(var(--ab-fg), var(--ab-fg)) left bottom / 0 1px no-repeat;
-    padding-bottom: 0.04em;
-    transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.7s;
-}
-
-.is-in .ab-u {
-    background-size: 100% 1px;
-}
-
-.ab-text {
-    max-width: 56ch;
-    margin-top: 32px;
-}
-
-.ab-text p {
-    font-family: var(--font-mono);
-    font-size: 15px;
-    line-height: 1.65;
-}
-
-.ab-text p + p {
-    margin-top: 14px !important;
-}
-
-.ab-id {
-    max-width: 420px;
-    margin-top: 40px;
-}
-
-.ab-print {
-    position: relative;
-    margin: 0;
-    padding: 10px 10px 0;
-    background: #ffffff;
-    box-shadow: 0 1px 2px rgba(51, 51, 51, 0.08), 0 10px 26px rgba(51, 51, 51, 0.1);
-}
-
-.ab-print img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.ab-print figcaption {
-    padding: 10px 2px 12px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ab-muted);
-}
-
-.ab-hero-prints {
-    position: relative;
-    padding: 24px 0 90px;
-}
-
-.ab-print--main {
-    width: min(100%, 400px);
-    margin-left: auto;
-    margin-right: 12%;
-    rotate: 2deg;
-}
-
-.ab-print--main figcaption {
-    text-align: right;
-}
-
-.ab-print--side {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: min(46%, 220px);
-    rotate: -5deg;
-}
-
-/* ---- The column --------------------------------------------------------- */
-.ab-column {
-    box-sizing: border-box;
-    /* Same content width as the hero: 1280px plus the side margins. */
-    max-width: calc(1280px + 2 * var(--margin-x));
-    margin: 0 auto;
-    padding: 0 var(--margin-x);
-}
-
-.ab-column > .ab-section:first-child {
-    border-top: 1px solid var(--ab-rule);
-}
-
-.ab-section {
-    padding: 44px 0 52px;
-    border-bottom: 1px solid var(--ab-rule);
-}
-
-.ab-section:last-child {
-    border-bottom: 0;
-    padding-bottom: 88px;
-}
-
-.ab-heading {
-    margin-bottom: 16px !important;
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-}
-
-.ab-intro {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* Cards: photo, name in the condensed face, an underlined typed note. */
-.ab-cards {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 28px 14px;
-    margin-top: 24px !important;
     padding: 0;
     list-style: none;
 }
 
-.ab-cards img {
+.ab-hero,
+.ab-experience {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 9%;
+}
+
+.ab-hero {
+    align-items: center;
+    padding: 80px 0 96px;
+}
+
+.ab-portrait {
+    position: relative;
+}
+
+.ab-portrait img:first-child {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 7 / 9;
     object-fit: cover;
-    filter: grayscale(1) contrast(1.03);
-    transition: filter 0.4s ease;
+    object-position: center top;
 }
 
-.ab-cards li:hover img {
-    filter: none;
+.ab-flower {
+    position: absolute;
+    width: 29%;
+    right: -10%;
+    bottom: -5%;
+    transform: rotate(10deg);
 }
 
-.ab-card-name {
-    margin-top: 10px !important;
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.05;
+.ab-route,
+.ab-email,
+.ab-experience span {
+    font: 14px/1.4 var(--font-mono);
+}
+
+.ab-route {
     text-transform: uppercase;
+    letter-spacing: .08em;
 }
 
-.ab-card-note {
-    margin-top: 4px !important;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.4;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    text-decoration-thickness: 1px;
+.ab-hero h1 {
+    font-size: clamp(52px, 6.6vw, 92px);
+    line-height: 1;
+    letter-spacing: -.02em;
+    margin: 14px 0 24px;
 }
 
-/* ---- Reveal: sections fade up as they arrive (set up by the page's script,
-   so without it everything simply shows). --------------------------------- */
-html.about-reveal .about [data-reveal] {
-    opacity: 0;
-    translate: 0 20px;
-    transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+.ab-lede {
+    max-width: 40ch;
+    font-size: 25px;
+    line-height: 1.28;
+    letter-spacing: -.025em;
 }
 
-html.about-reveal .about [data-reveal].is-in {
-    opacity: 1;
-    translate: 0 0;
+.ab-copy {
+    max-width: 60ch;
+    margin-top: 18px;
+    line-height: 1.55;
 }
 
-@media (hover: none) {
-    .ab-cards img {
-        filter: none;
+.ab-email {
+    display: inline-block;
+    margin-top: 28px;
+    border-bottom: 1px solid;
+}
+
+.ab-experience,
+.ab-outside {
+    padding-top: 44px;
+}
+
+.about h2 {
+    margin: 0;
+    font-size: 48px;
+    line-height: 1;
+}
+
+.ab-experience {
+    border-top: 1px solid var(--color-foreground);
+    padding-bottom: 88px;
+}
+
+.ab-experience li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 6px 16px;
+}
+
+.ab-experience li + li {
+    margin-top: 28px;
+    border-top: 1px solid var(--color-line);
+    padding-top: 28px;
+}
+
+.about h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -.025em;
+}
+
+.ab-experience p {
+    grid-column: 1 / -1;
+    line-height: 1.45;
+}
+
+.ab-detail {
+    margin-top: 4px;
+    max-width: 56ch;
+    color: var(--color-gray);
+}
+
+.ab-outside {
+    scroll-margin-top: 72px;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    box-sizing: border-box;
+    --inset: max(var(--margin-x), calc(50vw - 512px + var(--margin-x)));
+}
+
+.ab-outside h2 { margin-left: var(--inset); }
+
+.ab-gallery {
+    margin-top: 30px;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: pointer;
+}
+
+.ab-gallery:active { cursor: grabbing; }
+
+.ab-track {
+    display: flex;
+    width: max-content;
+    margin-left: var(--inset);
+    transform: translateX(-33.333333%);
+    will-change: transform;
+}
+
+.ab-strip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 2vh var(--inset) 40px 0;
+}
+
+.ab-strip img {
+    flex: none;
+    height: 45vh;
+    width: auto;
+    aspect-ratio: 1036 / 1218;
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+.ab-strip .leaf { width: 20vh; height: auto; aspect-ratio: 664 / 252; }
+.ab-strip .flower { width: 16vh; height: auto; aspect-ratio: 524 / 336; }
+
+/* Original card offsets and gaps, in the order of the illustrated strip. */
+.ab-strip img:nth-child(1) { margin: -8vh 4vh 0 0; }
+.ab-strip img:nth-child(2) { margin: 12vh 10vh 0 0; }
+.ab-strip img:nth-child(3) { margin: -4vh 2vh 0 0; }
+.ab-strip img:nth-child(4) { margin: 40vh 2vh 0 -7vh; }
+.ab-strip img:nth-child(5) { margin: 22vh 15vh 0 0; }
+.ab-strip img:nth-child(6) { margin: 0vh 6vh 0 0; }
+.ab-strip img:nth-child(7) { margin: -12vh 0vh 0 0; }
+.ab-strip img:nth-child(8) { margin: 5vh 6vh 0 0; }
+.ab-strip img:nth-child(9) { margin: 18vh 9vh 0 0; width: 18vh; }
+.ab-strip img:nth-child(10) { margin: 14vh 2vh 0 0; }
+.ab-strip img:nth-child(11) { margin: -6vh 0vh 0 0; }
+.ab-strip img:nth-child(12) { margin: 14vh 4vh 0 0; }
+.ab-strip img:nth-child(13) { margin: -5vh 10vh 0 0; }
+.ab-strip img:nth-child(14) { margin: 30vh 6vh 0 0; }
+
+@media (max-width: 768px) {
+    .ab-strip .leaf, .ab-strip .flower { display: none; }
+    .ab-strip .photo { height: min(45vh, 92vw); }
+}
+
+@media (max-width: 960px) {
+    .ab-hero,
+    .ab-experience {
+        gap: 6%;
     }
+
+    .about h2 {
+        font-size: 38px;
+    }
+
+    .ab-lede {
+        font-size: 22px;
+    }
+
 }
 
-/* ---- Narrow screens ----------------------------------------------------- */
-@media (max-width: 860px) {
-    .ab-hero {
+@media (max-width: 760px) {
+    .about {
+        padding-bottom: 72px;
+    }
+
+    .ab-hero,
+    .ab-experience {
         grid-template-columns: 1fr;
-        padding-top: 32px;
+        gap: 36px;
+        padding: 36px 0 56px;
     }
 
-    .ab-hero-prints {
-        order: -1;
-        max-width: 460px;
-        width: 100%;
-        margin: 0 auto;
+
+    .ab-portrait {
+        width: min(62%, 280px);
     }
 
-    .ab-print--main {
-        width: 72%;
-        margin-right: 0;
+    .ab-hero h1 {
+        font-size: clamp(36px, 11vw, 66px);
+        margin: 10px 0 16px;
     }
 
-    .ab-print--side {
-        width: 40%;
-        bottom: -10px;
+    .ab-experience li {
+        grid-template-columns: 1fr;
     }
 
-    .ab-text p {
-        font-size: 14px;
-    }
-
-    .ab-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 12px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ab-lede mark,
-    .ab-u {
-        transition: none;
+    .ab-experience span {
+        grid-row: 1;
     }
 }

@@ -28,7 +28,7 @@
                     </span>
                 </span>
             </a>
-            <a href="/research" class="nav-link">RESEARCH</a>
+            <a v-if="showResearch" href="/research" class="nav-link">RESEARCH</a>
             <a href="/about" class="nav-link">ABOUT</a>
         </div>
         <!-- Contact, on the right: email and profiles as quiet icons. -->
@@ -67,7 +67,7 @@
     <div class="header-mobile-nav" id="header-mobile-nav">
         <a href="/" class="nav-link nav-link--work">WORK</a>
         <a href="/play" class="nav-link">PLAY</a>
-        <a href="/research" class="nav-link">RESEARCH</a>
+        <a v-if="showResearch" href="/research" class="nav-link">RESEARCH</a>
         <a href="/about" class="nav-link">ABOUT</a>
         <img class="menu-bottom" src="/assets/images/main/menu-bottom.svg" alt="">
     </div>
@@ -76,6 +76,9 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted } from 'vue';
+
+// Enable after the first paper is published.
+const showResearch = false;
 
 // hero="dark" for pages whose top section is dark: the nav starts white and
 // fades to the normal dark text as the white background scrolls in.

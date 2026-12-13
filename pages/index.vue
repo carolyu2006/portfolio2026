@@ -1,12 +1,12 @@
 <template>
   <AppHeader class="home-header" />
   <div class="home">
-    <!-- Top: the desk, with the name on the left (components/DeskHero.vue). -->
-    <DeskHero />
+    <PortraitHero />
 
     <!-- Work: the sidebar sticks beside the grid while it scrolls, then leaves
          with it when the footer arrives. -->
     <div class="home-body">
+    <DeepWater />
     <aside class="home-sidebar">
       <nav class="home-filters" aria-label="Filter projects">
         <button
@@ -21,7 +21,7 @@
           <span class="home-filter-count">{{ countFor(category) }}</span>
         </button>
       </nav>
-
+      <div ref="sidebarPads" class="sidebar-pads" aria-hidden="true"><i></i><i></i></div>
     </aside>
 
     <main class="home-main">
@@ -198,6 +198,75 @@ const onKeydown = (event) => {
   if (event.key === 'Escape') closeProject();
 };
 
+// Sidebar leaves: a swipe across one sets it spinning, harder the nearer the
+// rim it passes and the faster it goes, and the spin slows to a stop.
+// Scrolling turns them as before: 0.2° per pixel scrolled, tied to the
+// scroll position, easing into place with a little springy overshoot.
+const sidebarPads = ref(null);
+let stopLeafSpin = null;
+const spinLeaves = (root) => {
+  const events = new AbortController();
+  const leaves = [...root.children].map((el, i) => ({ el, base: [110, -45][i] ?? 0, angle: 0, spin: 0, last: null }));
+  let frame = 0;
+  let previous = 0;
+  // The scroll turn, in degrees, follows its target on a spring.
+  const scrollTurn = { at: window.scrollY * 0.2, velocity: 0, target: window.scrollY * 0.2 };
+  const draw = (leaf) => { leaf.el.style.rotate = `${leaf.base + scrollTurn.at + leaf.angle * 180 / Math.PI}deg`; };
+  const tick = (now) => {
+    const dt = Math.min((now - previous) / 1000, 0.05);
+    previous = now;
+    let moving = false;
+    // Slightly under-damped, so it overshoots a touch and settles in ~0.7s.
+    const pull = 60 * (scrollTurn.target - scrollTurn.at) - 9.3 * scrollTurn.velocity;
+    scrollTurn.velocity += pull * dt;
+    scrollTurn.at += scrollTurn.velocity * dt;
+    if (Math.abs(scrollTurn.target - scrollTurn.at) > 0.05 || Math.abs(scrollTurn.velocity) > 0.05) moving = true;
+    else { scrollTurn.at = scrollTurn.target; scrollTurn.velocity = 0; }
+    leaves.forEach((leaf) => {
+      leaf.angle += leaf.spin * dt;
+      leaf.spin *= Math.exp(-2 * dt);
+      if (Math.abs(leaf.spin) > 0.02) moving = true;
+      else leaf.spin = 0;
+      draw(leaf);
+    });
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  };
+  leaves.forEach((leaf) => {
+    draw(leaf);
+    const { el } = leaf;
+    el.addEventListener('pointerenter', (e) => { leaf.last = { x: e.clientX, y: e.clientY }; }, { signal: events.signal });
+    el.addEventListener('pointerleave', () => { leaf.last = null; }, { signal: events.signal });
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const radius = el.offsetWidth / 2;
+      const ox = e.clientX - (rect.left + rect.width / 2);
+      const oy = e.clientY - (rect.top + rect.height / 2);
+      const last = leaf.last ?? { x: e.clientX, y: e.clientY };
+      const dx = e.clientX - last.x;
+      const dy = e.clientY - last.y;
+      leaf.last = { x: e.clientX, y: e.clientY };
+      // Torque: how far off centre the swipe passes, times how much of it is sideways to that.
+      const torque = (ox * dy - oy * dx) / radius;
+      leaf.spin = Math.max(-14, Math.min(14, leaf.spin + (torque / radius) * 6));
+      if (!frame && leaf.spin) {
+        previous = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }, { signal: events.signal });
+  });
+  const start = () => {
+    if (!frame) {
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  };
+  window.addEventListener('scroll', () => {
+    scrollTurn.target = window.scrollY * 0.2;
+    start();
+  }, { passive: true, signal: events.signal });
+  return () => { events.abort(); cancelAnimationFrame(frame); };
+};
+
 onMounted(() => {
   const fromLink = projectFromHash();
   if (fromLink) {
@@ -209,6 +278,7 @@ onMounted(() => {
   window.addEventListener('keydown', onKeydown);
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && sidebarPads.value) stopLeafSpin = spinLeaves(sidebarPads.value);
   if (!reduce && 'IntersectionObserver' in window) {
     videoObserver = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
@@ -221,6 +291,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  stopLeafSpin?.();
   videoObserver?.disconnect();
   window.removeEventListener('popstate', onPopState);
   window.removeEventListener('keydown', onKeydown);
@@ -251,10 +322,13 @@ useHead({
   --gutter: 24px;
 }
 
-/* ---- Top: the desk (components/DeskHero.vue) --------------------------- */
 /* ---- Work: sticky sidebar + grid ---------------------------------------- */
 .home-body {
-  margin-top: 40px;
+  /* Positioned and isolated so the deep water (DeepWater.vue) can sit
+     behind the cards without falling behind the page. */
+  position: relative;
+  isolation: isolate;
+  margin-top: 72px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   align-items: start;
@@ -265,10 +339,45 @@ useHead({
   top: var(--header-height);
   z-index: 2;
   box-sizing: border-box;
-  /* Only as tall as its content, so it has room to stick beside the grid. */
+  height: min(100%, calc(100dvh - var(--header-height)));
   padding: 8px 22px 24px var(--margin-x);
   display: flex;
   flex-direction: column;
+}
+
+.sidebar-pads {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .sidebar-pads {
+    display: flex;
+    align-items: flex-end;
+    margin-top: auto;
+    margin-bottom: 16px;
+    margin-left: calc(-1 * var(--margin-x) - 20px);
+    padding-top: 24px;
+    pointer-events: none;
+  }
+
+  /* Swipe across a leaf to spin it (see spinLeaves). Only the round leaf
+     itself catches the pointer, not its square's corners. */
+  .sidebar-pads i {
+    flex: none;
+    width: 104px;
+    aspect-ratio: 1;
+    background: url('/assets/images/main/lotus-leaf.svg') center / contain no-repeat;
+    clip-path: circle(50%);
+    pointer-events: auto;
+    rotate: 110deg;
+  }
+
+  .sidebar-pads i + i {
+    width: 62px;
+    margin: 0 0 56px -14px;
+    background-image: url('/assets/images/main/lotus-leaf-2.svg');
+    rotate: -45deg;
+  }
 }
 
 .home-filters {

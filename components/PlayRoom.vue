@@ -6,7 +6,7 @@
     Faces: 1600 px images drawn 2400 world px across, 1200 px from your eye.
   -->
   <div class="play-room" aria-hidden="true">
-    <img v-for="f in faces" :key="f" :class="`play-room__face play-room__face--${f}`" :src="`/assets/images/play/room/${f}.webp?v=21`" alt="" draggable="false">
+    <img v-for="f in faces" :key="f" :class="`play-room__face play-room__face--${f}`" :src="`/assets/images/play/room/${f}.webp?v=30`" alt="" draggable="false">
   </div>
 </template>
 

@@ -1,18 +1,36 @@
 <template>
   <AppHeader />
-  <main class="play-page" :class="{ 'is-focus': focusIndex >= 0, 'is-xr': xrOpen }">
+  <main
+    class="play-page"
+    :class="{ 'is-focus': focusIndex >= 0, 'is-xr': xrOpen, 'is-on': power, 'is-ar': mode === 'ar', 'is-room': roomOn, 'is-built': roomBuilt, 'is-first': firstOpen }"
+  >
+    <!-- The page starts white with the big word; the scene then builds over it. -->
+    <div class="play-head" :style="headLift ? { transform: `translateY(${-headLift}px)` } : undefined">
+      <p class="play-word" aria-hidden="true">Playground</p>
+      <div class="play-note">
+        <p class="play-note__label">[ I love creating ]</p>
+        <p>Games, moving images, art and experiments, floating around you as panels.</p>
+      </div>
+    </div>
+    <!-- The café, on its own layer behind the pieces, so it can open out from
+         the middle of your view without touching them. It turns with the same
+         camera. A café built from the Calm Room of my Foveated Spatial Audio
+         study (same Unity materials and light); the pieces float in it like XR panels. -->
+    <div class="room-stage" :style="hydrated ? { perspective: `${P}px` } : undefined" aria-hidden="true">
+      <div ref="roomCameraEl" class="orbit-camera">
+        <PlayRoom class="play-room-wrap" />
+      </div>
+    </div>
     <!-- First person: you stand in the middle and the pieces float on a ring around you. -->
     <section
       class="orbit-stage"
-      :style="{ perspective: `${P}px` }"
+      :style="hydrated ? { perspective: `${P}px` } : undefined"
       aria-label="My play pieces float around you. Drag to look around; pick one to bring it close."
       @pointerdown="onPointerDown"
       @wheel.prevent="onWheel"
       @click="onStageClick"
     >
       <div ref="cameraEl" class="orbit-camera">
-        <!-- A café built from the Calm Room of my Foveated Spatial Audio study (same Unity materials and light); the pieces float in it like XR panels. -->
-        <PlayRoom class="play-room-wrap" />
         <!-- The ring of pieces: scrolling turns only this; dragging turns your whole view. -->
         <div ref="ringEl" class="orbit-ring">
         <button
@@ -20,15 +38,14 @@
           :key="item.id"
           type="button"
           class="orbit-card"
-          :class="{ 'is-focus': focusIndex === i, 'is-dim': focusIndex >= 0 && focusIndex !== i }"
+          :class="{ 'is-focus': focusIndex === i }"
+          :aria-pressed="focusIndex === i"
           :style="cardStyle(i)"
           :tabindex="xrOpen ? 0 : -1"
           :aria-hidden="!xrOpen"
           :aria-label="`${item.title}, ${item.kind}`"
           @click.stop="onCardClick(i)"
-          @focus="faceCard(i)"
-          @mouseenter="onHover(i, true)"
-          @mouseleave="onHover(i, false)"
+          @focus="onCardFocus($event, i)"
         >
           <span class="orbit-card__media">
             <video
@@ -40,7 +57,7 @@
             ></video>
             <img
               v-else
-              :src="thumb(item.image)"
+              :src="focusIndex === i ? item.image : thumb(item.image)"
               alt=""
               decoding="async"
               draggable="false"
@@ -52,34 +69,68 @@
     </section>
 
     <div class="orbit-vignette" aria-hidden="true"></div>
+
+    <!-- AR, switched off: the pieces leave the room and lie flat in a grid on
+         the page instead, to scroll through. -->
+    <Transition name="play-grid" :duration="{ enter: 0, leave: 700 }">
+      <section v-if="gridOn" ref="gridEl" class="play-grid" aria-label="Play pieces" @scroll="onGridScroll">
+        <div class="play-grid__cols">
+        <component
+          :is="item.href ? 'a' : 'div'"
+          v-for="(item, i) in items"
+          :key="item.id"
+          class="play-grid__item"
+          :style="{ '--i': i }"
+          :href="item.href"
+          :target="item.href ? '_blank' : undefined"
+          :rel="item.href ? 'noopener noreferrer' : undefined"
+          :aria-label="item.title"
+          @mouseenter="playGridVideo($event, true)"
+          @mouseleave="playGridVideo($event, false)"
+        >
+          <span class="play-grid__media">
+            <img v-if="item.image" :src="thumb(item.image)" :alt="item.title" loading="lazy" decoding="async">
+            <video
+              v-if="item.video"
+              :class="{ 'is-over': item.image }"
+              :src="item.video"
+              muted loop playsinline preload="metadata"
+              aria-hidden="true"
+            ></video>
+          </span>
+        </component>
+        </div>
+      </section>
+    </Transition>
     <h1 class="visually-hidden">Play</h1>
 
 
-    <p class="orbit-hint" aria-hidden="true">{{ xrOpen ? 'Drag to look around · Scroll to turn the pieces · Click one to zoom in' : 'Drag to look around' }}</p>
+    <p v-if="hint" class="orbit-hint" aria-hidden="true">{{ hint }}</p>
 
-    <button type="button" class="orbit-xr" :class="{ 'is-on': xrOpen }" :aria-pressed="xrOpen" @click="setXR(!xrOpen)">
-      <span class="orbit-xr__dot" aria-hidden="true"></span>
-      {{ xrOpen ? 'Close XR' : 'Open XR' }}
-    </button>
-
-    <!-- Zoomed: the piece, large, over the dimmed café; click outside or press Esc to close. -->
-    <Transition name="orbit-zoom">
-      <div v-if="focusItem" class="orbit-zoom" @click="closeFocus">
-        <div class="orbit-zoom__frame" :style="{ '--r': zoomRatio }" @click.stop>
-          <video
-            v-if="focusItem.video"
-            :key="focusItem.video"
-            :src="focusItem.video"
-            :poster="focusItem.image ? thumb(focusItem.image) : undefined"
-            autoplay muted loop playsinline
-          ></video>
-          <img v-else :key="focusItem.image" :src="focusItem.image" :alt="focusItem.title" draggable="false">
+    <!-- Bottom right, two switches: what surrounds you (the VR café, or AR:
+         the plain page), and whether the panels are showing. -->
+    <div class="play-controls">
+      <div class="play-control">
+        <div class="play-mode" role="group" aria-label="VR or AR">
+          <button type="button" :aria-pressed="mode === 'vr'" title="VR: stand in a café" @click="setMode('vr')">VR</button>
+          <button type="button" :aria-pressed="mode === 'ar'" title="AR: no room, just the page" @click="setMode('ar')">AR</button>
         </div>
-        <button type="button" class="orbit-zoom__close" aria-label="Close" @click.stop="closeFocus">×</button>
       </div>
-    </Transition>
+      <div class="play-control">
+        <button type="button" class="play-power" :aria-pressed="power" @click="power ? turnOff() : (gridOn ? floatFromGrid() : turnOn())">
+          <template v-if="mode === 'ar'">
+            <svg v-if="power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l6-1.5v11l-6 1.5z"/><path d="M15 6l6 1.5v11L15 17z"/><path d="M10.5 5h3v14h-3z"/></svg>
+          </template>
+          <template v-else>
+            <svg v-if="power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6 0 9.5 7 9.5 7a16.6 16.6 0 0 1-2.6 3.4M6.6 6.6A16.4 16.4 0 0 0 2.5 12S6 19 12 19a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </template>
+          {{ mode === 'ar' ? (power ? 'Grid' : 'Float') : (power ? 'Hide' : 'Show') }}
+        </button>
+      </div>
+    </div>
 
-    <!-- Focus: just the piece, plus its link when it has one. -->
     <a
       v-if="focusItem?.href"
       :key="focusItem.href"
@@ -87,7 +138,7 @@
       :href="focusItem.href"
       target="_blank"
       rel="noopener noreferrer"
-    >Open it ↗</a>
+    >Open project ↗</a>
   </main>
 </template>
 
@@ -215,19 +266,18 @@ bandItems.forEach((list, b) => {
 
 // ---- View state
 const cameraEl = ref(null);
+const roomCameraEl = ref(null);
 const videoEls = [];
 const P = ref(800);
+// Until the script runs, CSS holds the same view (perspective and camera),
+// so the ring is already in place on the first frame, with no jump.
+const hydrated = ref(false);
 const view = reactive({ w: 1440, h: 900 });
-const hovered = ref(-1);
 const focusIndex = ref(-1);
-const focusPose = reactive({ yaw: 0, pitch: 0, ring: 0 });
+
 const ringEl = ref(null);
 const focusItem = computed(() => (focusIndex.value >= 0 ? items[focusIndex.value] : null));
-const zoomRatio = computed(() => {
-  if (!focusItem.value) return 16 / 9;
-  const { w, h } = sizeOf(focusItem.value);
-  return w / h;
-});
+
 
 let yaw = 0;
 let pitch = 0;
@@ -254,10 +304,10 @@ const cardStyle = (i) => {
   // the top row leads the bottom by a beat. Closing runs the same ripple, quicker.
   const away = Math.min(Math.abs(nearest(pose.angle + enterFrom.ring, -enterFrom.yaw) + enterFrom.yaw), 180) / 180;
   const delay = entering.value
-    ? (xrOpen.value ? 0.05 + away * 0.75 + pose.band * 0.1 : away * 0.25)
+    ? (xrOpen.value ? 0.08 + away * 1.0 + pose.band * 0.14 : away * 0.35)
     : 0;
   const motion = entering.value
-    ? { transitionDelay: `${delay}s, ${delay}s`, transitionDuration: xrOpen.value ? '1.2s, 0.8s' : '0.6s, 0.4s' }
+    ? { transitionDelay: `${delay}s, ${delay}s`, transitionDuration: xrOpen.value ? '1.6s, 1.1s' : '0.85s, 0.55s' }
     : {};
   if (!xrOpen.value) {
     return {
@@ -265,8 +315,16 @@ const cardStyle = (i) => {
       ...motion,
       opacity: 0,
       pointerEvents: 'none',
-      transform: tf(pose.angle, 0, 0, pose.y * 1.06, -pose.r * 1.12, FLOAT_SCALE * 0.9)
+      transform: tf(pose.angle, 0, 0, pose.y * 1.06 + 60, -pose.r * 1.3, FLOAT_SCALE * 0.8)
     };
+  }
+  if (focusIndex.value === i) {
+    // Cancel the ring and camera rotations in reverse order so the selected
+    // piece faces the viewer. Use the nearest turn for a short flight.
+    const front = nearest(-yaw - ringTurn, pose.angle);
+    const depth = RING_R * .4;
+    const fit = Math.min(view.w * .77 / w, view.h * .67 / h);
+    return { ...box, transform: tf(front, -pitch, 0, 0, -depth, fit * depth / P.value) };
   }
   return { ...box, ...motion, transform: tf(pose.angle, 0, 0, pose.y, -pose.r, FLOAT_SCALE) };
 };
@@ -284,9 +342,10 @@ const onPointerDown = (e) => {
 };
 const onPointerMove = (e) => {
   if (!drag) return;
+  if (!dragged && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) <= 6) return;
+  dragged = true;
   const dx = e.clientX - drag.lx;
   const dy = e.clientY - drag.ly;
-  if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) dragged = true;
   const k = 90 / P.value;
   targetYaw -= dx * k;
   targetPitch = Math.max(-22, Math.min(22, targetPitch + dy * k * 0.7));
@@ -312,39 +371,32 @@ const onWheel = (e) => {
   targetRing += d * 0.06; // the pieces turn; the room stays put
 };
 
-const faceCard = (i) => {
-  if (focusIndex.value >= 0) return;
+const closeFocus = () => {
+  focusIndex.value = -1;
+};
+
+const onCardFocus = (event, i) => {
+  // Only deliberate keyboard navigation should turn the room.
+  if (drag || !event.currentTarget.matches(':focus-visible')) return;
+  if (focusIndex.value !== i) closeFocus();
   targetYaw = nearest(-poseOf[items[i].id].angle - targetRing, yaw);
   targetPitch = 0;
 };
-const onHover = (i, on) => {
-  hovered.value = on ? i : (hovered.value === i ? -1 : hovered.value);
-};
 
-// ---- Focus mode
-// A click zooms the piece up over the café; the rows stay where they are.
 const onCardClick = (i) => {
   if (dragged) return;
+  if (focusIndex.value === i) return closeFocus();
+  targetYaw = yaw;
+  targetPitch = pitch;
+  targetRing = ringTurn;
+
   focusIndex.value = i;
 };
-// (Pulling a piece close to look at it; no longer on click.)
-const focusCard = (i) => {
-  if (dragged || focusIndex.value === i) return;
-  if (focusIndex.value < 0) {
-    // Stop turning, so the piece lands right where you are looking.
-    targetYaw = yaw;
-    targetPitch = pitch;
-    focusPose.yaw = yaw;
-    focusPose.pitch = pitch;
-    targetRing = ringTurn;
-    focusPose.ring = ringTurn;
-  }
-  focusIndex.value = i;
-};
-const closeFocus = () => { focusIndex.value = -1; };
 
 // ---- XR on and off: the pieces leave, and the café stays.
-const xrOpen = ref(false);
+// The pieces are already there when the page opens (no entrance); their
+// animations play only when the app is switched off and on.
+const xrOpen = ref(true);
 const entering = ref(false);
 let enterTimer = 0;
 let unmounted = false;
@@ -357,20 +409,119 @@ const setXR = (open) => {
   entering.value = true;
   xrOpen.value = open;
   clearTimeout(enterTimer);
-  enterTimer = setTimeout(() => { entering.value = false; }, 2200);
+  enterTimer = setTimeout(() => { entering.value = false; }, 3000);
 };
+// ---- Two separate switches:
+//   mode  — what surrounds you: the VR café, or AR (the plain page).
+//   power — whether the panels (the pieces) are showing.
+// VR + panels: the café with the pieces in it. VR, no panels: just the café.
+// AR + panels: the pieces over the plain page. AR, no panels: a flat grid.
+const power = ref(true);
+const mode = ref('vr');
+const roomOn = ref(false);     // the café is showing or building in
+const roomBuilt = ref(false);  // the build has finished (masks and blur dropped)
+let powerTimer = 0;
+let piecesReady = Promise.resolve();
+// The café opens out in a soft circle from the middle of your view (VR), and
+// closes back into it (AR). CSS does the motion (--reach on .room-stage);
+// once open, the mask is dropped.
+// The first time, when the page opens, it is a little slower.
+const OPEN_MS = 1600;
+const FIRST_OPEN_MS = 2100;
+const firstOpen = ref(true);
+let roomTimer = 0;
+const showRoom = (on) => {
+  clearTimeout(roomTimer);
+  if (on) {
+    roomOn.value = true;
+    roomTimer = setTimeout(() => {
+      roomBuilt.value = true;
+      firstOpen.value = false;
+    }, reduced ? 0 : (firstOpen.value ? FIRST_OPEN_MS : OPEN_MS));
+    return;
+  }
+  firstOpen.value = false;
+  // Put the (fully open) mask back on first, then let it close.
+  roomBuilt.value = false;
+  // Once Vue has put it back, read a style so the browser applies it now,
+  // then start closing straight away (no waiting on animation frames).
+  nextTick(() => {
+    if (unmounted || mode.value !== 'ar') return;
+    const stage = document.querySelector('.room-stage');
+    if (stage) getComputedStyle(stage).getPropertyValue('--reach');
+    roomOn.value = false;
+  });
+};
+// Show the panels: they ripple back in around you.
+const turnOn = () => {
+  clearTimeout(powerTimer);
+  power.value = true;
+  piecesReady.then(() => {
+    if (unmounted || !power.value) return;
+    setXR(true);
+  });
+};
+// Hide the panels: they drift away; the surroundings stay as they are.
+const turnOff = () => {
+  clearTimeout(powerTimer);
+  power.value = false;
+  setXR(false);
+};
+// AR with the panels hidden shows them flat, as a grid. The title scrolls up
+// with it; Float runs it quickly back to the top first, then the panels float.
+const gridEl = ref(null);
+const headLift = ref(0);
+const onGridScroll = () => { headLift.value = gridEl.value?.scrollTop || 0; };
+let gridRaf = 0;
+// The grid clears first (power on removes it), then the panels float in.
+const floatIn = () => {
+  if (reduced) { turnOn(); return; }
+  power.value = true;
+  clearTimeout(powerTimer);
+  powerTimer = setTimeout(turnOn, 320);
+};
+const floatFromGrid = () => {
+  const el = gridEl.value;
+  const from = el?.scrollTop || 0;
+  if (!el || from < 2 || reduced) { floatIn(); return; }
+  const ms = Math.min(450, 180 + from * 0.12);
+  const start = performance.now();
+  cancelAnimationFrame(gridRaf);
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / ms);
+    el.scrollTop = from * (1 - (1 - (1 - t) ** 3));
+    if (t < 1) gridRaf = requestAnimationFrame(step);
+    else floatIn();
+  };
+  gridRaf = requestAnimationFrame(step);
+};
+// The line at the bottom left says what you can do right now.
+const hint = computed(() => {
+  if (power.value) return 'Drag to look around · Scroll to browse · Click to enlarge';
+  if (mode.value === 'vr') return 'Drag to look around';
+  return '';
+});
+const gridOn = computed(() => !power.value && mode.value === 'ar');
+watch(() => gridOn.value, (on) => { if (!on) headLift.value = 0; });
+// Grid videos play while the pointer is over them.
+const playGridVideo = (event, on) => {
+  const video = event.currentTarget.querySelector('video');
+  if (!video || reduced) return;
+  if (on) video.play().catch(() => {});
+  else video.pause();
+};
+const setMode = (next) => {
+  if (mode.value === next) return;
+  mode.value = next;
+  showRoom(next === 'vr');
+};
+
 const onStageClick = () => {
   if (!dragged && focusIndex.value >= 0) closeFocus();
 };
-const step = (dir) => {
-  focusIndex.value = (focusIndex.value + dir + items.length) % items.length;
-};
-
 const onKey = (e) => {
   if (focusIndex.value >= 0) {
     if (e.key === 'Escape') closeFocus();
-    if (e.key === 'ArrowRight') step(1);
-    if (e.key === 'ArrowLeft') step(-1);
     return;
   }
   if (e.key === 'ArrowRight') targetYaw += 30;
@@ -384,13 +535,16 @@ function frame() {
   pitch += (targetPitch - pitch) * k;
   ringTurn += (targetRing - ringTurn) * k;
   if (ringEl.value) ringEl.value.style.transform = `rotateY(${ringTurn}deg)`;
+  const view3d = `translateZ(${P.value}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+  if (roomCameraEl.value) roomCameraEl.value.style.transform = view3d;
   if (cameraEl.value) {
-    cameraEl.value.style.transform = `translateZ(${P.value}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+    cameraEl.value.style.transform = view3d;
   }
   raf = requestAnimationFrame(frame);
 }
 
 const onResize = () => {
+  closeFocus();
   view.w = window.innerWidth;
   view.h = window.innerHeight;
   P.value = Math.round(Math.max(420, Math.min(view.w * 0.42, 820)));
@@ -401,20 +555,27 @@ onMounted(() => {
   // Every video plays on its own, unless motion is turned down.
   videoEls.forEach((v) => (reduced ? v?.pause() : v?.play().catch(() => {})));
   onResize();
+  hydrated.value = true;
   window.addEventListener('resize', onResize);
   window.addEventListener('keydown', onKey);
   raf = requestAnimationFrame(frame);
-  // Let the room show first, then bring the two rows in once their pictures are ready
-  // (or after 1.5 s at most), so no blank panel shows up mid-entrance.
+  // The pieces come in once their pictures are ready (or after 1.5 s at
+  // most), so no blank panel shows up mid-entrance.
   const ready = Promise.all([...document.querySelectorAll('.orbit-card img')].map((img) => img.decode().catch(() => {})));
-  const wait = new Promise((r) => setTimeout(r, 1500));
-  const shown = new Promise((r) => setTimeout(r, reduced ? 0 : 450));
-  Promise.all([shown, Promise.race([ready, wait])]).then(() => { if (!unmounted) setXR(true); });
+  piecesReady = Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
+  // The page opens with the pieces over the white page; after a moment the
+  // café builds in behind them (in VR).
+  powerTimer = setTimeout(() => {
+    if (!unmounted && mode.value === 'vr') showRoom(true);
+  }, reduced ? 0 : 1100);
 });
 onBeforeUnmount(() => {
   unmounted = true;
   cancelAnimationFrame(raf);
+  cancelAnimationFrame(gridRaf);
   clearTimeout(enterTimer);
+  clearTimeout(roomTimer);
+  clearTimeout(powerTimer);
   window.removeEventListener('resize', onResize);
   window.removeEventListener('keydown', onKey);
   window.removeEventListener('pointermove', onPointerMove);
@@ -435,7 +596,7 @@ useHead({
 :global(html:has(.play-page)),
 :global(body:has(.play-page)) {
   overflow: hidden;
-  background-color: #cdb79c;
+  background-color: var(--color-white);
 }
 
 .play-page {
@@ -448,8 +609,56 @@ useHead({
   position: relative;
   height: 100svh;
   overflow: hidden;
-  background: #cdb79c;
+  background: var(--color-white);
   color: var(--ink);
+}
+
+/* The big word (the same size as the Research page title) with a short note
+   beside it, centred together near the top. Both sit under the scene. */
+.play-head {
+  --head-top: clamp(84px, 7.4vw, 118px);
+  position: absolute;
+  top: var(--head-top);
+  /* Same side margins as the grid, so the word lines up with its left edge
+     and the note with its right edge. */
+  left: clamp(20px, 7.8vw, 120px);
+  right: clamp(20px, 7.8vw, 120px);
+  z-index: 0;
+  display: flex;
+  /* The note is centred on the word, at the far right. */
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.play-note {
+  flex: none;
+  width: 260px;
+  color: var(--color-gray);
+  font: 400 13px/1.6 var(--font-mono);
+}
+
+/* Set on the paragraphs themselves, since the site's p rule would win. */
+.play-note p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.play-note__label {
+  margin-bottom: 8px !important;
+  color: var(--color-foreground);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.play-word {
+  margin: 0;
+  color: var(--color-black);
+  font: 700 clamp(64px, 12vw, 176px)/.9 var(--font-display);
+  text-transform: uppercase;
 }
 
 .orbit-stage {
@@ -465,7 +674,11 @@ useHead({
 .orbit-stage:active { cursor: grabbing; }
 .is-focus .orbit-stage { cursor: zoom-out; }
 
+/* First-frame view, the same as the script sets (P = 42vw, 420–820px). */
+.orbit-stage,
+.room-stage { perspective: clamp(420px, 42vw, 820px); }
 .orbit-camera {
+  transform: translateZ(clamp(420px, 42vw, 820px));
   position: absolute;
   left: 50%;
   top: 50%;
@@ -502,15 +715,129 @@ useHead({
   background: none;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
 }
 
-.orbit-card.is-focus { z-index: 2; cursor: default; }
-.orbit-card.is-dim { pointer-events: none; }
+.orbit-card.is-focus { cursor: zoom-out; }
 
-/* While XR is on, the café sits a little darker behind the pieces, like a thin black layer over it. */
-.play-room-wrap :deep(.play-room__face) { transition: filter 0.9s ease; }
-.is-xr .play-room-wrap :deep(.play-room__face) { filter: brightness(0.8); }
+/* ---- The café opens out from the middle of your view in a soft circle,
+   and closes back into it. The mask is dropped once it is fully open. */
+@property --reach {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.room-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --reach: 0px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--reach) - 18vmax), transparent var(--reach));
+  mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--reach) - 18vmax), transparent var(--reach));
+  transition: --reach 1.3s cubic-bezier(.2, .55, .3, 1);
+}
+.is-room .room-stage {
+  --reach: 90vmax; /* just past the screen's corners (feather included) */
+  transition: --reach 1.6s cubic-bezier(.2, .55, .3, 1);
+}
+.is-first.is-room .room-stage {
+  transition: --reach 2.1s cubic-bezier(.65, 0, .35, 1);
+}
+.is-built .room-stage {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Keep the café's warm palette and dim only the room behind the work. */
+.play-room-wrap :deep(.play-room__face) {
+  filter: contrast(.96) brightness(1.05);
+  transition: filter 1.2s ease;
+}
+.is-xr .play-room-wrap :deep(.play-room__face) {
+  filter: contrast(.96) brightness(.96);
+}
+
+/* ---- Grid (AR, switched off) ----
+   Starts under the PLAY title and scrolls on its own; the cards come in one
+   after another once the floating pieces have left. */
+.play-grid {
+  position: absolute;
+  /* Starts under the site header and scrolls the whole area; the title is
+     moved up in step with it (headLift). */
+  inset: 52px 0 0;
+  padding-top: calc(clamp(84px, 7.4vw, 118px) + clamp(64px, 12vw, 176px) * .9 + 40px - 52px) !important;
+  z-index: 5;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 0 clamp(20px, 7.8vw, 120px) 110px;
+}
+
+/* Columns, so every piece keeps its own proportions. */
+.play-grid__cols {
+  columns: 4 200px;
+  column-gap: 16px;
+}
+
+.play-grid__item {
+  display: block;
+  margin-bottom: 16px;
+  break-inside: avoid;
+  animation: play-grid-in .6s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: calc(350ms + var(--i) * 28ms);
+}
+
+.play-grid__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #f4f2ea;
+}
+
+.play-grid__media img,
+.play-grid__media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* A piece with a still and a video shows the still until you hover it. */
+.play-grid__media video.is-over {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.play-grid__item:hover video.is-over { opacity: 1; }
+.play-grid__item:hover .play-grid__media > * { transform: scale(1.03); }
+
+@keyframes play-grid-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/* Leaving (Float): the cards sink back and fade one after another, quickly. */
+.play-grid-leave-active { pointer-events: none; }
+.play-grid-leave-active .play-grid__item {
+  animation: play-grid-out .45s cubic-bezier(.4, 0, .2, 1) both;
+  animation-delay: calc(min(var(--i), 20) * 12ms);
+}
+@keyframes play-grid-out {
+  to { opacity: 0; transform: translateY(-14px) scale(.94); filter: blur(4px); }
+}
+
+@media (max-width: 880px) {
+  .play-grid__cols { columns: 2; column-gap: 10px; }
+  .play-grid__item { margin-bottom: 10px; }
+  /* Phones: the note goes under the word. */
+  .play-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .play-note { width: min(260px, 100%); font-size: 12px; padding-bottom: 0; }
+  .play-grid { padding-top: calc(clamp(84px, 7.4vw, 118px) + 64px * .9 + 160px - 52px) !important; }
+}
 
 /* Warm falloff toward the edges of your view. */
 .orbit-vignette {
@@ -518,8 +845,12 @@ useHead({
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 60%, rgba(60, 40, 20, 0.28));
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 60%, rgba(60, 40, 20, 0.12));
+  opacity: 0;
+  transition: opacity 1s ease;
 }
+
+.is-room .orbit-vignette { opacity: 1; }
 
 .orbit-card__media {
   position: relative;
@@ -528,16 +859,15 @@ useHead({
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 30px;
-  background: rgba(40, 32, 26, 0.35);
-  /* a faint glass rim, like a panel floating in passthrough */
-  box-shadow: 0 0 0 8px rgba(255, 246, 230, 0.22), 0 40px 70px -20px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  background: #f4f2ea;
+  box-shadow: 0 0 0 6px #f4f2ea, 0 0 0 7px #272522, 0 22px 42px -14px #17141080;
   transition: transform 0.4s ease, box-shadow 0.6s ease;
 }
 
-.orbit-card:hover:not(.is-focus) .orbit-card__media { transform: translateY(-20px); }
-.orbit-card.is-focus .orbit-card__media { border-radius: 14px; box-shadow: 0 60px 120px -30px rgba(0, 0, 0, 0.4); }
-.orbit-card:focus-visible { outline: 8px solid var(--accent); outline-offset: 14px; border-radius: 30px; }
+.orbit-card:not(.is-focus) { cursor: zoom-in; }
+.orbit-card.is-focus .orbit-card__media { border-radius: 2px; box-shadow: 0 60px 120px -30px rgba(0, 0, 0, 0.4); }
+.orbit-card:focus-visible { outline: 8px solid var(--accent); outline-offset: 14px; border-radius: 2px; }
 
 .orbit-card img,
 .orbit-card video {
@@ -560,12 +890,14 @@ useHead({
 
 .orbit-hint {
   position: absolute;
-  right: var(--margin-x);
+  left: var(--margin-x);
   bottom: 28px;
   z-index: 3;
   margin: 0;
-  color: #fff;
-  text-shadow: 0 1px 8px rgba(40, 26, 14, 0.55);
+  color: #201f1d;
+  background: #f4f2ea;
+  padding: 7px 10px;
+  line-height: 1.35;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -574,80 +906,41 @@ useHead({
   transition: opacity 0.4s ease;
 }
 
-.is-focus .orbit-hint { opacity: 0; }
-.is-focus .orbit-xr { opacity: 0; pointer-events: none; }
-
-.orbit-zoom {
+.play-controls {
   position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 96px 0 110px;
-  background: rgba(22, 15, 10, 0.62);
-  cursor: zoom-out;
-}
-
-.orbit-zoom__frame {
-  /* as large as fits between the header and the bottom buttons, at the piece's own proportions */
-  width: min(88vw, 1200px, calc((100vh - 206px) * var(--r)));
-  aspect-ratio: var(--r);
-  overflow: hidden;
-  border-radius: 14px;
-  box-shadow: 0 60px 120px -30px rgba(0, 0, 0, 0.5);
-  cursor: default;
-}
-
-.orbit-zoom__frame video,
-.orbit-zoom__frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #111;
-}
-
-.orbit-zoom__close {
-  position: absolute;
-  top: 84px;
   right: var(--margin-x);
-  width: 44px;
-  height: 44px;
-  border: 1.5px solid #fff;
-  border-radius: 50%;
-  background: transparent;
-  color: #fff;
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  bottom: 22px;
+  z-index: 7;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
 }
 
-.orbit-zoom__close:hover { background: #fff; color: var(--color-foreground); }
+.play-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
 
-.orbit-zoom-enter-active,
-.orbit-zoom-leave-active { transition: opacity 0.35s ease; }
-.orbit-zoom-enter-active .orbit-zoom__frame,
-.orbit-zoom-leave-active .orbit-zoom__frame { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-.orbit-zoom-enter-from,
-.orbit-zoom-leave-to { opacity: 0; }
-.orbit-zoom-enter-from .orbit-zoom__frame,
-.orbit-zoom-leave-to .orbit-zoom__frame { transform: scale(0.88); }
 
-.orbit-xr {
-  position: absolute;
-  left: var(--margin-x);
-  bottom: 22px;
-  z-index: 4;
+.play-mode {
+  display: flex;
+  border: 1.5px solid var(--color-foreground);
+  background: #f4f2ea;
+}
+
+.play-mode button,
+.play-power {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 20px 11px 16px;
-  border: 1.5px solid var(--color-foreground);
-  background: #fff;
+  gap: 9px;
+  margin: 0;
+  padding: 11px 16px;
+  border: 0;
+  background: none;
   color: var(--color-foreground);
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.06em;
@@ -656,25 +949,28 @@ useHead({
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.orbit-xr:hover { background: var(--color-foreground); color: #fff; }
+.play-mode button + button { border-left: 1.5px solid var(--color-foreground); }
+.play-mode button[aria-pressed='true'] { background: var(--color-foreground); color: #fff; }
+.play-mode button[aria-pressed='false']:hover { background: rgba(43, 42, 40, 0.08); }
 
-.orbit-xr__dot {
-  width: 9px;
-  height: 9px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
+.play-power {
+  border: 1.5px solid var(--color-foreground);
+  background: #f4f2ea;
 }
+
+.play-power:hover { background: var(--color-foreground); color: #fff; }
+.play-power svg { width: 16px; height: 16px; }
 
 .orbit-open {
   position: absolute;
   left: 50%;
-  bottom: 30px;
+  bottom: 22px;
   z-index: 6;
   padding: 12px 26px;
   border: 1.5px solid var(--color-foreground);
   background: var(--color-foreground);
   color: #f7f6f3;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 700;
   font-size: 16px;
   letter-spacing: 0.06em;
@@ -694,14 +990,18 @@ useHead({
   from { opacity: 0; transform: translate(-50%, 14px); }
 }
 
-@media (max-width: 700px) {
-  .orbit-hint { left: auto; right: var(--margin-x); bottom: 80px; max-width: 60%; text-align: right; }
-  .orbit-xr { bottom: 18px; }
-  .is-focus .orbit-xr { opacity: 0; pointer-events: none; }
-  .orbit-open { bottom: 18px; }
+@media (max-width: 880px) {
+  /* Phones: the controls take the bottom row, the open link and hint stack above. */
+  .orbit-hint { left: var(--margin-x); right: auto; bottom: 112px; max-width: min(64%, 330px); font-size: 11px; }
+  .play-controls { bottom: 18px; }
+  .play-mode button, .play-power { padding: 10px 12px; font-size: 13px; }
+  .orbit-open { left: var(--margin-x); bottom: 64px; transform: none; animation: none; padding: 10px 12px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-card { transition-duration: 0.01s; }
+  .play-grid__item { animation: none; }
+  .room-stage,
+  .is-room .room-stage { transition: none; }
 }
 </style>

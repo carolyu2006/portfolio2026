@@ -1,117 +1,174 @@
 <template>
   <AppHeader />
-  <!-- About: the photo hero, then quiet sections after Le Labo's
-       "About us", each a small heading, a typed line and its media, at the
-       hero's width. -->
   <main class="about">
-    <!-- Hero: hello, the statement, the ID label; the overlapping photos on the right. -->
-    <section class="ab-hero" :class="{ 'is-in': isHeroIn }" aria-labelledby="about-name">
-      <div class="ab-hero-copy">
-        <p class="ab-kicker">About</p>
-        <h1 id="about-name" class="ab-title">Hi, I'm Carol.</h1>
-        <p class="ab-lede">
-          A <mark>product designer</mark> and creative technologist studying at
-          <span class="ab-u">NYU Tisch</span>, crafting experiences that
-          <span class="ab-u">resonate</span>.
-        </p>
-        <div class="ab-text">
-          <p>
-            I study Interactive Media Arts (BFA) at NYU Tisch School of the Arts,
-            with minors in game design, social entrepreneurship, and the business
-            of entertainment, media &amp; technology.
-          </p>
-          <p>
-            Design is interdisciplinary. Mine is blended from three notes:
-            <mark>technology</mark> as the canvas, <mark>art</mark> as the strokes,
-            and <mark>business, philosophy &amp; game mechanics</mark> as the palette.
-          </p>
-        </div>
-        <PaperLabel
-          class="ab-id"
-          number="01"
-          name="Carol Yu"
-          note="product designer & creative technologist"
-          :rows="idRows"
-        />
+    <section class="ab-hero" aria-labelledby="about-name">
+      <div class="ab-portrait">
+        <img src="/assets/images/about/profile.webp" width="962" height="1385" alt="Carol Yu">
+        <img class="ab-flower" src="/assets/images/about/interest/flower.webp" alt="">
       </div>
-
-      <div class="ab-hero-prints">
-        <figure class="ab-print ab-print--main">
-          <img src="/assets/images/about/profile.webp" width="962" height="1385" alt="Carol Yu">
-          <figcaption>carol, new york</figcaption>
-        </figure>
-        <figure class="ab-print ab-print--side">
-          <img src="/assets/images/about/outside/1.webp" width="574" height="738" alt="Carol holding a camera">
-          <figcaption>behind the lens</figcaption>
-        </figure>
+      <div>
+        <p class="ab-route">Beijing → New York</p>
+        <h1 id="about-name">Hi, I’m Carol Yu.</h1>
+        <p class="ab-lede">I’m a product designer and creative technologist studying Interactive Media Arts at NYU Tisch.</p>
+        <p class="ab-copy">
+          I like building things people can try together, from party games that turn phones into controllers to mixed reality workspaces where AI assistants perch on your hand.
+        </p>
+        <p class="ab-copy">
+          Alongside my BFA, I’m pursuing minors in Game Design, Social Entrepreneurship, and the Business of Entertainment, Media &amp; Technology.
+        </p>
+        <a class="ab-email" href="mailto:carol.yu@nyu.edu">carol.yu@nyu.edu <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <div class="ab-column">
-      <!-- Outside design: a grid of cards, photo, name, typed note. -->
-      <section class="ab-section" aria-labelledby="ab-outside" data-reveal>
-        <h2 id="ab-outside" class="ab-heading">Outside design</h2>
-        <p class="ab-intro">The things that fill the rest of my days, and most of my ideas…</p>
-        <ul class="ab-cards">
-          <li v-for="(item, i) in outside" :key="item.name">
-            <img :src="`/assets/images/about/outside/${i + 1}.webp`" width="574" height="738" :alt="item.alt" loading="lazy" decoding="async">
-            <p class="ab-card-name">{{ item.name }}</p>
-            <p class="ab-card-note">{{ item.note }}</p>
-          </li>
-        </ul>
-      </section>
-    </div>
+    <section class="ab-experience" aria-labelledby="ab-work">
+      <h2 id="ab-work">Experiences</h2>
+      <ul>
+        <li v-for="job in experiences" :key="job.company">
+          <h3>{{ job.company }}</h3>
+          <span>{{ job.period }}</span>
+          <p>{{ job.role }}</p>
+          <p class="ab-detail">{{ job.description }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="outside-design" class="ab-outside" aria-labelledby="ab-outside">
+      <h2 id="ab-outside">Outside Design</h2>
+      <div ref="gallery" class="ab-gallery" @pointerdown="grab" @pointermove="swipe"
+           @pointerup="release" @pointercancel="release" @lostpointercapture="release">
+        <div ref="track" class="ab-track">
+          <div v-for="copy in 3" :key="copy" class="ab-strip" :aria-hidden="copy !== 2">
+            <img v-for="(file, i) in sequence" :key="i" :class="typeof file === 'string' ? file : 'photo'"
+                 :src="`/assets/images/about/interest/${file}.webp`" :alt="outside[file - 1] || ''"
+                 draggable="false" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
   <SiteFooter />
 </template>
 
 <script setup>
-const idRows = [
-  { label: 'based in', value: 'new york' },
-  { label: 'studying', value: 'IMA BFA, NYU Tisch' },
-  { label: 'minors', value: 'game design · social ent. · BEMT' },
-  { label: 'works in', value: 'product · AI · XR · games' }
+const experiences = [
+  {
+    company: 'NYU Immersive Computing Lab',
+    period: '2026 – Present',
+    role: 'Undergraduate Researcher',
+    description: 'I run mixed reality perception studies and help develop VR experiments on spatial hearing.'
+  },
+  {
+    company: 'ByteDance',
+    period: 'May – Aug 2026',
+    role: 'AI Product Design Intern',
+    description: 'I designed tools for teams to generate ad videos, build web pages, and keep AI-generated visuals on brand.'
+  },
+  {
+    company: 'PaiBox',
+    period: 'Feb – May 2026',
+    role: 'Product Design Intern',
+    description: 'I designed how vendors manage their stores and how customers get help from an AI assistant.'
+  },
+  {
+    company: 'Nook',
+    period: 'Jan – May 2026',
+    role: 'Product Design Intern',
+    description: 'I designed a way for teens to turn personal goals into daily challenges with AI.'
+  },
+  {
+    company: 'Tech X Academy',
+    period: 'Apr – Aug 2025',
+    role: 'Academic Lead in HCI',
+    description: 'I led the human-computer interaction track, planning lessons and guiding students through their projects.'
+  },
+  {
+    company: 'Freelance',
+    period: '2025',
+    role: 'Designer & Front-End Developer',
+    description: 'I designed and built websites for Sweet Dreams 4 All, a non-profit, and Global Delta Securities, a financial services firm.'
+  }
 ];
 
 const outside = [
-  { name: 'Portrait photography', note: 'a side business and hobby of mine :)', alt: 'Carol holding a camera' },
-  { name: 'Band guitarist', note: 'nothing replaces performing on stage.', alt: 'Carol playing electric guitar on stage' },
-  { name: 'Painting', note: 'journaling in oil and watercolour.', alt: 'Carol holding a paint palette' },
-  { name: 'Hacker', note: 'hackathons and designathons.', alt: 'Carol at Reality Hack' },
-  { name: 'Composer', note: 'an amateur composer, on guitar.', alt: 'Carol with an acoustic guitar' },
-  { name: 'Art galleries', note: 'a habit from my mom.', alt: 'Carol in an art gallery' },
-  { name: 'Ocean', note: 'at least twice a year.', alt: 'Sunset over the ocean' },
-  { name: 'Coffee shops', note: 'a different café every day.', alt: 'Carol drinking coffee in a café' },
-  { name: 'Jazz bars', note: 'a new york habit.', alt: 'A pianist playing in a jazz bar' },
-  { name: 'City walks', note: 'mostly at night.', alt: 'A city street at night' }
+  'Portrait photography, a side business and hobby of mine.',
+  'Band guitarist. The experience of performing on stage is irreplaceable.',
+  'Painting. I journal in oil and watercolor.',
+  'Hacker. I love hackathons and designathons.',
+  'Amateur music composer and guitarist.',
+  'Art galleries, a habit from my mom.',
+  'Ocean lover. I visit the beach at least twice a year.',
+  'Coffee shop lover. I work in a different café every day.',
+  'Jazz bars, a habit I picked up in New York.',
+  'City walks and parks.'
 ];
 
-// ---- Reveal: the hero's highlight and underlines draw in on load; sections
-// fade up as they arrive.
-const isHeroIn = ref(false);
-let observer = null;
+const sequence = [1, 2, 3, 'leaf', 'flower', 4, 5, 6, 'leaf', 7, 8, 9, 10, 'flower'];
+const gallery = ref(null);
+const track = ref(null);
+const scrollSpeed = 180; // pixels per second
+let width = 0, offset = 0, drag = null;
+let frame = 0, resize, visibility;
+
+// Keep the middle copy in view so both directions loop without a jump.
+function draw() {
+  if (!width) return;
+  const x = ((offset % width) + width) % width;
+  track.value.style.transform = `translate3d(${-width - x}px, 0, 0)`;
+}
+
+function measure() {
+  const strip = track.value.firstElementChild;
+  const rect = strip.getBoundingClientRect();
+  if (!rect.width) return;
+  offset = width ? offset * rect.width / width : 0;
+  width = rect.width;
+  draw();
+}
+
+function grab(e) {
+  if (e.button !== 0 || !e.isPrimary) return;
+  gallery.value.setPointerCapture(e.pointerId);
+  drag = { id: e.pointerId, x: e.clientX, start: offset };
+}
+function swipe(e) {
+  if (drag?.id !== e.pointerId) return;
+  offset = drag.start + drag.x - e.clientX;
+  draw();
+}
+function release(e) {
+  if (drag?.id !== e.pointerId) return;
+  drag = null; // Moving again the moment it is let go.
+}
 
 onMounted(() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) {
-    isHeroIn.value = true;
-    return;
+  measure();
+  resize = new ResizeObserver(measure);
+  resize.observe(track.value.firstElementChild);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let last = 0;
+  function animate(now) {
+    if (!drag) {
+      offset += Math.min(50, now - last) * scrollSpeed / 1000;
+      draw();
+    }
+    last = now;
+    frame = requestAnimationFrame(animate);
   }
-  requestAnimationFrame(() => { isHeroIn.value = true; });
-  document.documentElement.classList.add('about-reveal');
-  observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-  document.querySelectorAll('.about [data-reveal]').forEach((el) => observer.observe(el));
+  visibility = new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(frame);
+    if (entry.isIntersecting) {
+      last = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+  });
+  visibility.observe(gallery.value);
 });
 
 onBeforeUnmount(() => {
-  observer?.disconnect();
-  document.documentElement.classList.remove('about-reveal');
+  cancelAnimationFrame(frame);
+  resize?.disconnect();
+  visibility?.disconnect();
 });
 
 useHead({

@@ -1,46 +1,69 @@
 <template>
 <AppHeader />
 
-        <div class="content">
-            <!-- Cover, at the very top of the page. -->
-            <img class="hero-image" src="/assets/images/covers/cosmasense.webp" alt="Cosma Sense" width="1500" height="840">
+        <ProjectStory class="case-cosmasense">
+            <template #cover>
+              <img class="hero-image" src="/assets/images/covers/cosmasense.webp" alt="Cosma Sense" width="1500" height="840">
+            </template>
+            <template #intro>
+              <div class="project-header-container">
+                  <div class="project-header">
+                      <p class="project-year">2026</p>
+                      <h1>Cosma Sense</h1>
+                      <h3>An AI file search for macOS: find any file by describing what you remember.</h3>
+                  </div>
+                  <ProjectWebsiteLink href="https://cosmasense.tech/" />
+              </div>
 
-            <div class="project-header-container">
-                <div class="project-header">
-                    <p class="project-year">2026</p>
-                    <h1>Cosma Sense</h1>
-                    <h3>An AI file search for macOS: find any file by describing what you remember.</h3>
-                </div>
-            </div>
-
-            <div class="key-info">
-                <div class="key-info-item">
-                    <h3>Role</h3>
-                    <p>Product Designer</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Platform</h3>
-                    <p>macOS app</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Type</h3>
-                    <p>AI semantic search</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Site</h3>
-                    <p><a href="https://cosmasense.tech/" target="_blank" rel="noopener noreferrer">cosmasense.tech</a></p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Code</h3>
-                    <p><a href="https://github.com/cosmasense/cosma" target="_blank" rel="noopener noreferrer">github.com/cosmasense</a></p>
-                </div>
-            </div>
-
+              <div class="key-info">
+                  <div class="key-info-item"><h3>Timeline</h3><p>2026</p></div>
+                  <div class="key-info-item"><h3>Team</h3><p><a href="https://ethanpan.me/" target="_blank" rel="noopener noreferrer">Ethan Pan</a> and 2 other developers</p></div>
+                  <div class="key-info-item"><h3>Role</h3><p>Product Designer</p></div>
+                  <div class="key-info-item"><h3>Skills</h3><p>Product Design, Design Research</p></div>
+                  <div class="key-info-item">
+                      <h3>Code</h3>
+                      <p><a href="https://github.com/cosmasense/cosma" target="_blank" rel="noopener noreferrer">github.com/cosmasense</a></p>
+                  </div>
+              </div>
+            </template>
 
             <!-- Overview -->
             <section>
                 <h2>OVERVIEW</h2>
-                <p class="story overview-intro">Using modern technology to reshape how you work with your files. Drop in a folder and <span class="kw">search it by what you remember</span>, across <span class="kw">every file type</span>.</p>
+                <p class="story overview-summary">Cosma Sense is an <span class="kw">AI semantic search tool for macOS</span> that finds files from details people remember about their contents. For example, you might remember what someone said in a video but have no idea what the file was called. You can describe that moment and look through matches across video, audio and text.</p>
+                <ProjectContribution :items="[
+                  ['Brand Design', 'Created the visual identity.'],
+                  ['Search Input', 'Designed how people describe a file from memory.'],
+                  ['Result Previews', 'Showed file contents before opening.'],
+                  ['File Selection', 'Highlighted clues that distinguish similar results.'],
+                ]" />
+                <p class="story">We experimented with AI models and used human-computer interaction (HCI) principles to explore how people describe, find, and recognize their files.</p>
+            </section>
+
+            <section>
+                <h2>DESIGN RESEARCH</h2>
+                <p class="story">What do you remember about a file when you forget its name? In a study of people looking for their own documents, participants recalled <span class="kw">visual details</span> more accurately than filenames.</p>
+                <div class="case-findings">
+                <figure class="recall-chart">
+                    <figcaption>Share of recall attempts that were fully correct</figcaption>
+                    <div v-for="item in recall" :key="item.label" class="recall-row">
+                        <span>{{ item.label }}</span>
+                        <span class="recall-track" aria-hidden="true"><span :style="{ width: item.percent + '%' }"></span></span>
+                        <span>{{ item.percent }}%</span>
+                    </div>
+                    <a href="https://yannickprie.net/oldsite/ens/07-08/Code-traces/PDF/p102-blanc-brude.pdf#page=4" target="_blank" rel="noopener noreferrer">Blanc-Brude &amp; Scapin (2007), What Do People Recall About Their Documents? · Table 2</a>
+                </figure>
+                <div class="problem-grid">
+                    <div class="problem-item">
+                        <h3>Start with a clue</h3>
+                        <p>“The PDF with the blue logo” gives Cosma two clues, a format and a visual detail. You can type both into a single search field.</p>
+                    </div>
+                    <div class="problem-item">
+                        <h3>Recognize the right file</h3>
+                        <p>Several PDFs might share that logo. Previews show the page layout, and short summaries help you tell a proposal from an invoice before opening either file.</p>
+                    </div>
+                </div>
+                </div>
             </section>
 
             <!-- Features: the four demos from cosmasense.tech. -->
@@ -57,11 +80,31 @@
                     </figure>
                 </div>
             </section>
+    <section id="takeaways">
+      <h2>TAKEAWAYS</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-card">
+          <span class="takeaway-num">01</span><h3>Search with the clues you remember</h3>
+          <p>A single query can combine a file type with a visual clue, such as a PDF with a blue logo.</p>
         </div>
+        <div class="takeaway-card">
+          <span class="takeaway-num">02</span><h3>Help people recognize the result</h3>
+          <p>Previews and summaries help distinguish files that match the same description.</p>
+        </div>
+      </div>
+    </section>
+        </ProjectStory>
   <SiteFooter />
 </template>
 
 <script setup>
+// Selected attributes from Blanc-Brude & Scapin (2007), Table 2.
+const recall = [
+  { label: 'File type or format', percent: 93.3 },
+  { label: 'Visual details', percent: 76.2 },
+  { label: 'Filename', percent: 25 }
+];
+
 // The demo videos are played from the product site itself.
 const features = [
   {
@@ -101,11 +144,55 @@ useHead({
 </script>
 
 <style scoped>
-.key-info a {
+
+
+.key-info a,
+.recall-chart a {
   font: inherit;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.recall-chart {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.recall-chart figcaption {
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.recall-row {
+  display: grid;
+  grid-template-columns: min(19ch, 42%) 1fr 5ch;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.recall-row > :last-child {
+  text-align: right;
+}
+
+.recall-track,
+.recall-track span {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-surface);
+}
+
+.recall-track span {
+  background: var(--color-foreground);
+}
+
+.recall-chart a {
+  font-size: 12px;
+  color: var(--color-gray);
 }
 
 /* Two square demos per row, each with a typed caption. */
@@ -125,7 +212,6 @@ useHead({
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 10px;
   background: var(--color-surface);
 }
 

@@ -1,39 +1,37 @@
 <template>
   <AppHeader />
 
-  <div class="content">
-      <!-- Cover, at the very top of the page. -->
+  <ProjectStory class="case-ai-brand-kit">
+    <template #cover>
       <img class="hero-image" src="/assets/images/projects/ai-brand-kit/cover.webp" alt="AI Brand Kit cover">
+    </template>
+    <template #intro>
+      <section class="project-header-container">
+        <div class="project-header">
+          <p class="project-year">2026</p>
+          <h1>AI Brand Kit</h1>
+          <h3>Helping an AI agent create on-brand H5 pages for TikTok Life Services.</h3>
+        </div>
+      </section>
 
-    <section class="project-header-container">
-      <div class="project-header">
-        <p class="project-year">2026</p>
-        <h1>AI Brand Kit</h1>
-        <h3>Helping an AI agent create on-brand H5 pages for TikTok Life Services.</h3>
-      </div>
-    </section>
-
-    <section class="key-info" aria-label="Project details">
-      <div class="key-info-item"><h3>Timeline</h3><p>2026 June - August</p></div>
-      <div class="key-info-item"><h3>Team</h3><p>1 Product Manager, 3 Developers, 3 Operations</p></div>
-      <div class="key-info-item"><h3>Role</h3><p>AI Product Design Intern @TikTok</p></div>
-      <div class="key-info-item"><h3>Skills</h3><p>Agent Design, Prompt Engineering</p></div>
-    </section>
-
-
+      <section class="key-info" aria-label="Project details">
+        <div class="key-info-item"><h3>Timeline</h3><p>Jun – Aug 2026</p></div>
+        <div class="key-info-item"><h3>Team</h3><p>1 Product Manager, 3 Developers, 3 Operations</p></div>
+        <div class="key-info-item"><h3>Role</h3><p>AI Product Design Intern at TikTok</p></div>
+        <div class="key-info-item"><h3>Skills</h3><p>Agent Design, Prompt Engineering</p></div>
+      </section>
+    </template>
 
     <section id="overview">
       <h2>OVERVIEW</h2>
-      <p class="story overview-intro">A <span class="kw">two-skill workflow</span> that takes an AI agent from a campaign brief to a <span class="kw">key visual and a full H5 page</span>.</p>
-      <div class="overview-container">
-        <div class="overview-card-container">
-          <div class="overview-card"><div class="overview-card-title"><h4>01</h4><h3>Brand Knowledge</h3></div><p>Learn the brand’s look and assets.</p></div>
-          <div class="overview-card"><div class="overview-card-title"><h4>02</h4><h3>Visual Generation</h3></div><p>On-brand header images, logo included.</p></div>
-          <div class="overview-card"><div class="overview-card-title"><h4>03</h4><h3>H5 Page Generation</h3></div><p>Extend the header into a full page.</p></div>
-          <div class="overview-card"><div class="overview-card-title"><h4>04</h4><h3>Python Scripts</h3></div><p>Cut-outs, blending and logo placement.</p></div>
-        </div>
-      </div>
-    </section>
+      <p class="story overview-summary">AI Brand Kit turns a TikTok campaign brief into a <span class="kw">key visual and a full H5 page</span> using the brand’s own assets. The agent starts with the campaign header, then uses its colors, typography and imagery throughout the page. Marketing teams can reuse the same brand rules across campaigns while changing the offer and artwork.</p>
+      <ProjectContribution :items="[
+        ['Brand Knowledge', 'Learn the brand’s look and assets.'],
+        ['Visual Generation', 'On-brand header images, logo included.'],
+        ['H5 Page Generation', 'Extend the header into a full page.'],
+        ['Python Scripts', 'Cut-outs, blending and logo placement.'],
+      ]" />
+            </section>
 
     <div id="hmw" class="problem-statement-container">
       <div class="problem-statement">
@@ -77,7 +75,7 @@
               <li>Generate, then add the logo</li>
             </ol>
           </div>
-          <div class="skill-visuals skill-visuals-kv">
+          <div class="skill-visuals skill-visuals-kv" role="group" aria-label="Campaign gallery">
             <img src="/assets/images/projects/ai-brand-kit/kv-04.webp" alt="Travel campaign key visual">
             <img src="/assets/images/projects/ai-brand-kit/kv-05.webp" alt="Matcha campaign key visual">
             <img src="/assets/images/projects/ai-brand-kit/kv-06.webp" alt="Tea campaign key visual">
@@ -180,7 +178,7 @@
             </div>
         </div>
     </section>
-  </div>
+  </ProjectStory>
   <SiteFooter />
 </template>
 

@@ -1076,9 +1076,8 @@ footer {
     font-weight: 600;
 }
 
-.footer-email:hover {
-    text-decoration: underline;
-}
+
+
 
 .footer-content-right {
     height: 80%;
@@ -1136,6 +1135,14 @@ footer {
     display: block;
 }
 
+.footer-content-right-description strong {
+    transition: background-color 0.15s ease;
+}
+
+.footer-content-right-description:hover strong {
+    background-color: #ffb3b9;
+}
+
 .social-icon-label {
     position: absolute;
     left: calc(100% + 10px);
@@ -1151,7 +1158,7 @@ footer {
     background-color: transparent;
     min-width: 0;
     overflow: visible;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.1s ease;
 }
 
 /* White label for about page (dark background) */
@@ -1363,9 +1370,8 @@ footer {
         text-decoration: none;
     }
 
-    .footer-phone-links a:hover {
-        text-decoration: underline;
-    }
+
+
 
     .footer-phone-img {
         width: 100px;
@@ -1513,7 +1519,7 @@ footer {
         content: "";
         position: absolute;
         inset: 0;
-        background-color: var(--color-primary);
+        background-color: #ffb3b9; /* site pink, as in the hero and footer */
         transform-origin: top right;
         transform: scaleX(0) scaleY(0.3);
         z-index: 0;
@@ -1617,3 +1623,30 @@ footer {
     transform: translateY(28px);
 }
 
+
+.project-action::after, .arrow-link::after {
+    content: "↗" / "";
+    display: inline-block;
+    margin-left: .35em;
+    font-family: var(--font-body);
+    line-height: 1;
+    transition: transform .22s cubic-bezier(.2,.7,.25,1), opacity .18s ease;
+}
+:is(.project-action, .arrow-link):is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: translate(.15em,-.15em);
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-action::after, .arrow-link::after { transition: none; }
+}
+
+.sidebar-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transition: transform .28s cubic-bezier(.22,1,.36,1), width .28s ease, height .28s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-marker { transition: none; }
+}

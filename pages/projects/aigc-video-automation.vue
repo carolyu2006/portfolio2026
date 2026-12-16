@@ -1,31 +1,41 @@
 <template>
   <AppHeader />
 
-  <div class="content">
-      <!-- Cover, at the very top of the page. -->
+  <ProjectStory class="case-aigc-video-automation">
+    <template #cover>
       <img class="hero-image" src="/assets/images/projects/aigc-video-automation/cover.webp" alt="AIGC e-commerce advertisement video examples">
-
-    <div class="project-header-container">
-      <div class="project-header">
-        <p class="project-year">2026</p>
-        <h1>AIGC Video Automation</h1>
-        <h3>Creating a reusable workflow for generating trend-led video ads.</h3>
+    </template>
+    <template #intro>
+      <div class="project-header-container">
+        <div class="project-header">
+          <p class="project-year">2026</p>
+          <h1>AIGC Video Automation</h1>
+          <h3>Creating a reusable workflow for generating trend-led video ads.</h3>
+        </div>
       </div>
-    </div>
 
-    <div class="key-info">
-      <div class="key-info-item"><h3>Timeline</h3><p>2026 Jun - 2026 Aug</p></div>
-      <div class="key-info-item"><h3>Team</h3><p>2 Designers, 1 Product Manager, 1 Developer</p></div>
-      <div class="key-info-item"><h3>Role</h3><p>AI Product Design Intern @TikTok</p></div>
-      <div class="key-info-item"><h3>Skills</h3><p>AI Workflow, AIGC, Prompt Engineering, Video Strategy</p></div>
-    </div>
-
-
+      <div class="key-info">
+        <div class="key-info-item"><h3>Timeline</h3><p>Jun – Aug 2026</p></div>
+        <div class="key-info-item"><h3>Team</h3><p>2 Designers, 1 Product Manager, 1 Developer</p></div>
+        <div class="key-info-item"><h3>Role</h3><p>AI Product Design Intern at TikTok</p></div>
+        <div class="key-info-item"><h3>Skills</h3><p>AI Workflow, AIGC, Prompt Engineering, Video Strategy</p></div>
+      </div>
+    </template>
 
     <section class="aigc-overview">
       <h2>OVERVIEW</h2>
 
-      <p class="story">At TikTok, I built an <span class="kw">AI workflow</span> that makes e-commerce ad videos with <span class="kw">no human editing</span>, and tested which <span class="kw">formats</span> work best.</p>
+      <p class="story overview-summary">This TikTok workflow generates e-commerce ad videos with <span class="kw">no manual editing</span>. It takes product details, writes a short script, generates characters and scenes, and assembles the clips into a finished ad. The team can reuse a successful format with a different product or story.</p>
+      <ProjectContribution :items="[
+        ['Workflow Design', 'Mapped the steps in AI ad production.'],
+        ['Automation', 'Built the video generation workflow.'],
+        ['Creative Testing', 'Tested different ad formats.'],
+        ['Performance Analysis', 'Compared new users acquired per video.'],
+      ]" />
+      <dl class="case-results">
+        <div><dt>New users per video</dt><dd>400+</dd></div>
+        <div><dt>Average ad spend per video</dt><dd>~7k</dd></div>
+      </dl>
       <div class="aigc-player" role="group" aria-label="Video demos">
         <div
           class="solution-video-stage"
@@ -99,7 +109,7 @@
 
     <section>
       <h2>IMPACT</h2>
-      <p class="story">Each video drove <span class="kw">400+ new users</span> and <span class="kw">~7k in ad spend</span> on average, beating agency-made ads. TikTok is now <span class="kw">scaling the workflow</span>.</p>
+      <p class="story">The generated videos outperformed agency-made ads. TikTok is now <span class="kw">scaling the workflow</span>.</p>
     </section>
 
     <section id="takeaways">
@@ -115,7 +125,7 @@
             </div>
         </div>
     </section>
-  </div>
+  </ProjectStory>
   <SiteFooter />
 </template>
 

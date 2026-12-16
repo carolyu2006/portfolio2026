@@ -1,182 +1,98 @@
 <template>
 <AppHeader />
 
-        <div class="content">
-            <!-- Cover, at the very top of the page. -->
-            <img class="hero-image" src="/assets/images/projects/intertabs/cover2.webp" alt="interTabs">
+        <ProjectStory class="case-intertabs">
+            <template #cover>
+              <img class="hero-image" src="/assets/images/projects/intertabs/cover2.webp" alt="interTabs">
+            </template>
+            <template #intro>
+              <div class="project-header-container">
+                  <div class="project-header">
+                      <p class="project-year">2025</p>
+                      <h1>interTabs</h1>
+                      <h3>Save a window of tabs as a session, let AI label it and reopen it in one click.</h3>
+                      <h3 class="project-award">HOF Hack 2025 · 1st Place · Best UI/UX · Best Beginner Hack</h3>
+                  </div>
+                  <ProjectWebsiteLink href="https://www.intertabs.com/" />
+              </div>
 
-            <div class="project-header-container">
-                <div class="project-header">
-                    <p class="project-year">2025</p>
-                    <h1>interTabs</h1>
-                    <h3>An AI-powered Chrome extension that manages your tabs.</h3>
-                    <h3 class="project-award">1st Place & Best UI/UX at HOF Hack 2025</h3>
-                </div>
-                <div class="button-container">
-                    <a class="icon-link" href="https://www.intertabs.com/" target="_blank" rel="noopener"
-                        aria-label="View official website" title="View official website">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14 4h6v6" />
-                            <path d="M20 4 10 14" />
-                            <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-                        </svg>
-                    </a>
-                    <!-- <button class="button"
-                        onclick="window.location.href='https://chromewebstore.google.com/detail/intertabs/ggofillocibganndbabgcplbefnhadao'"
-                        target="_blank">Get Extension</button>
-                    <button class="button" onclick="window.location.href='https://devpost.com/software/intertabs'"
-                        target="_blank">Devpost</button> -->
-                </div>
-            </div>
+              <div class="key-info">
+                  <div class="key-info-item">
+                      <h3>Timeline</h3>
+                      <p>May – Aug 2025</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Team</h3>
+                      <p>4 members</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Role</h3>
+                      <p>Lead Designer & Frontend Developer</p>
 
-            <div class="key-info">
-                <div class="key-info-item">
-                    <h3>Timeline</h3>
-                    <p>MAY 2025 - AUG 2025</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Team</h3>
-                    <p>4 members</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Role</h3>
-                    <p>Lead Designer & Frontend Developer</p>
-
-                </div>
-                <div class="key-info-item">
-                    <h3>Skills</h3>
-                    <p>Figma, HTML, CSS, JavaScript, Adobe After Effects</p>
-                </div>
-            </div>
-
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Skills</h3>
+                      <p>Figma, HTML, CSS, JavaScript, Adobe After Effects</p>
+                  </div>
+              </div>
+            </template>
 
             <!-- Overview -->
             <section>
                 <h2>OVERVIEW</h2>
-                <p class="story overview-intro">Built at HOF Hack 2025 by a team of 4, winning <span class="kw">1st Place, Best UI/UX and Best Beginner Hack</span>. <br>Later launched on the Chrome Web Store by
-                    <a href="https://interfinity.tech/" target="_blank"
-                        style="color: var(--kw); font-size: 18px; font-family: var(--font-display); font-weight: 600;">interfinity
-                        Limited</a>.
-                </p>
-                
-
-                <div class="overview-container">
-                    <div class="overview-card-container">
-                        <div class="overview-card">
-                            <div class="overview-card-title">
-                                <h4>01</h4>
-                                <h3>Design & Prototype</h3>
-                            </div>
-                            <p>Extension and website UI.</p>
-                        </div>
-                        <div class="overview-card">
-                            <div class="overview-card-title">
-                                <h4>02</h4>
-                                <h3> Frontend Dev</h3>
-                            </div>
-                            <p>Built the landing page.</p>
-                        </div>
-                        <div class="overview-card">
-                            <div class="overview-card-title">
-                                <h4>03</h4>
-                                <h3>Marketing</h3>
-
-                            </div>
-                            <p>Launch materials and product videos.</p>
-                        </div>
-                        <div class="overview-card">
-                            <div class="overview-card-title">
-                                <h4>04</h4>
-                                <h3>Design Research</h3>
-                            </div>
-                            <p>User needs and pain points.</p>
-                        </div>
-                    </div>
-                    <div class="overview-image-container"
-                        onclick="window.open('https://devpost.com/software/intertabs', '_blank')">
-                        <img class="overview-image" src="/assets/images/projects/intertabs/hofHack.webp" alt="overview">
-                    </div>
+                <div class="intertabs-overview-pair">
+                    <p class="story overview-summary">I built interTabs with three teammates at HOF Hack 2025. We wanted to make it easy to put a project away without losing the tabs we’d need later. I led the design of the Chrome extension and built the landing page. We later launched on the Chrome Web Store through <a href="https://interfinity.tech/" target="_blank" rel="noopener noreferrer">interfinity Limited</a>.</p>
+                    <a href="https://devpost.com/software/intertabs" target="_blank" rel="noopener noreferrer">
+                        <img src="/assets/images/projects/intertabs/hofHack.webp" alt="HOF Hack awards on Devpost">
+                    </a>
                 </div>
-
+                <ProjectContribution :items="[
+                  ['Interface Design', 'Prototyped the extension and website in Figma.'],
+                  ['Frontend Development', 'Built the landing page.'],
+                  ['Marketing', 'Created launch graphics and product videos.'],
+                  ['Design Research', 'Interviewed 20+ people about how they use tabs.'],
+                ]" />
             </section>
-            <!-- Problem statement -->
-            <div class="problem-statement-container">
-                <div class="problem-statement">
-                    <span class="statement-label">Research question</span>
-                    <h3>How can we help browser users to manage tabs more efficiently?</h3>
-                    <p class="statement-note"><b>Target audience:</b> students, office workers, researchers.</p>
-                </div>
-            </div>
-
-            <!-- Problem research -->
             <section>
-                <h2>PROBLEMS</h2>
-                <p class="story">I <span class="kw">interviewed 20+ browser users</span>. Three problems feed each other:</p>
-                <div class="analysis-block"
-                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
-                    <div class="analysis-items-grid">
-                        <div class="analysis-item analysis-item-bad">
-                            <h3>Can’t Find the Tab</h3>
-                            <p>“The biggest problem is that there are too many tabs and I can’t find the one I need.”
-                            </p>
-                        </div>
-                        <div class="analysis-item analysis-item-bad">
-                            <h3>Afraid to Close Tabs</h3>
-                            <p>“Tabs need to be reused for certain projects or classes, so we don’t want to close them.
-                                But they just pile up.”</p>
-                        </div>
-                        <div class="analysis-item analysis-item-bad">
-                            <h3>Slowing Everything Down</h3>
-                            <p>“There are so many tabs open, slowing down both me and the computer.”</p>
-                        </div>
+                <h2 data-short="Demo">VIDEO DEMO</h2>
+                <iframe loading="lazy" src="https://www.youtube.com/embed/2bHR0zIa2yA" title="interTabs product demo" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </section>
+
+            <section>
+                <h2>RESEARCH</h2>
+                <p class="story">How do you close a window today and pick up exactly where you left off tomorrow?</p>
+                <div class="it-research">
+                    <div>
+                        <span class="it-label">20+ interviews</span>
+                        <h3>Why tabs stay open</h3>
+                        <p>I spoke with browser users about how they switch between projects. Keeping tabs open gave people a way back to unfinished work. As the tabs piled up, that same habit made it harder to find anything.</p>
                     </div>
-                    <div class="analysis-images single" style="margin-bottom: 0;">
-                        <img src="/assets/images/projects/intertabs/problem.webp" alt="Tab overload problem">
+                    <img src="/assets/images/projects/intertabs/problem.webp" alt="Several crowded browser windows with tabs reduced to tiny icons">
+                </div>
+                <div class="it-quotes">
+                    <div v-for="([title, quote], i) in findings" :key="title">
+                        <span class="it-label">0{{ i + 1 }}</span>
+                        <h3>{{ title }}</h3>
+                        <blockquote>“{{ quote }}”</blockquote>
                     </div>
                 </div>
             </section>
-            <!-- Features -->
+
             <section id="features">
                 <h2>SOLUTION</h2>
-                <div class="features-container-wrapper">
-                    <div class="features-container">
-                        <div class="feature-item" id="feature2">
-                            <img src="/assets/images/projects/intertabs/feature2.webp" alt="overview">
-                        </div>
-                        <div class="feature-description">
-                            <h3>Save Tabs as Sessions </h3>
-                            <p>Save open tabs as a Session and reopen it anytime, so you never have to close tabs you’ll need later.</p>
-                        </div>
-                    </div>
-
-                    <div class="features-container">
-                        <div class="feature-item" id="feature4">
-                            <img src="/assets/images/projects/intertabs/feature4.webp" alt="overview">
-                        </div>
-                        <div class="feature-description">
-                            <h3>Smart Labeling </h3>
-                            <p>AI names each Session from its content, so the right tab is easy to find. Edit anytime.</p>
-                        </div>
-                    </div>
-                    <div class="features-container">
-                        <div class="feature-item" id="feature5">
-                            <img src="/assets/images/projects/intertabs/feature5.webp" alt="overview">
-                        </div>
-                        <div class="feature-description">
-                            <h3>Start New Sessions with AI </h3>
-                            <p>AI sorts a crowded window into groups, before tab overload slows you and your device down.</p>
-                        </div>
-                    </div>
-                    <div class="features-container">
-                        <div class="feature-item" id="feature6">
-                            <img src="/assets/images/projects/intertabs/feature6.webp" alt="overview">
-                        </div>
-                        <div class="feature-description">
-                            <h3>One-click Organize </h3>
-                            <p>Every open tab into Sessions in one click, simpler than other tab managers.</p>
-                        </div>
-                    </div>
+                <p class="story">I designed the extension around a session, a group of tabs you can name, close and reopen together.</p>
+                <div class="it-features">
+                    <figure v-for="([id, title, text, alt], i) in features" :id="id" :key="id">
+                        <img :src="`/assets/images/projects/intertabs/${id}.webp`" :alt="alt" loading="lazy">
+                        <figcaption>
+                            <span class="it-label">0{{ i + 1 }} / 04</span>
+                            <h3>{{ title }}</h3>
+                            <p>{{ text }}</p>
+                        </figcaption>
+                    </figure>
                 </div>
             </section>
 
@@ -199,7 +115,6 @@
                         <img src="/assets/images/projects/intertabs/light.webp" alt="interTabs on Startup Fame">
                     </a>
                 </div>
-                <br>
                 <div class="impact-feedback">
                     <div class="impact-feedback-item">
                         <img src="/assets/images/projects/intertabs/feedback1.webp" alt="User feedback – MCP Explorer">
@@ -235,27 +150,19 @@
             <!-- Process -->
             <section class="process-section">
                 <h2>PROCESS</h2>
-                <br>
 
-                <h3>MARKET RESEARCH</h3>
-                <p>No existing extension sorted tabs simply and smartly.</p>
-                <img class="project-wide-image" src="/assets/images/projects/intertabs/research1.webp"
-                    alt="design research" style="background-color: #f8f8f8;">
-                <br>
-                <br>
-
-                <div class="problem-statement-container">
-                    <div class="problem-statement">
-                        <span class="statement-label">Key finding</span>
-                        <h3>A simple tool that groups tabs the way each user needs.</h3>
-                    </div>
+                <div class="it-step">
+                    <span class="it-label">01 · Market research</span>
+                    <h3>How much work does organizing take?</h3>
+                    <p>I compared how other extensions save and retrieve tabs. I wanted someone in the middle of a task to be able to save a window without first setting up folders or rules.</p>
                 </div>
-                <br>
+                <img class="content-wide it-market-research" src="/assets/images/projects/intertabs/research1.webp" alt="Comparison of three tab managers and their strengths and weaknesses">
 
-                <br>
-                <h3>Prototype, test, iterate.</h3>
-                <p>From Figma to real-world testing, I iterated on structure, flow and visuals.</p>
-
+                <div class="it-step">
+                    <span class="it-label">02 · Prototyping</span>
+                    <h3>Testing the flow in a real browser</h3>
+                    <p>I moved between Figma and the working extension to check how quickly I could scan session names, find a group and reopen its tabs.</p>
+                </div>
                 <div class="process-layout">
                     <div class="process-figma">
                         <img src="/assets/images/projects/intertabs/process-fgma.webp"
@@ -269,68 +176,60 @@
                             alt="interTabs interface review in Figma">
                     </div>
                 </div>
-                <br>
 
-                <h3>VISUAL DESIGN</h3>
-                <img class="content-wide" src="/assets/images/projects/intertabs/logodesign.webp" alt="visual design">
+                <div class="it-step">
+                    <span class="it-label">03 · Visual design</span>
+                    <h3>A folder you can recognize at a glance</h3>
+                    <p>I carried the folder shape from the logo into the session list. Color helps distinguish groups in both light and dark mode.</p>
+                </div>
+                <img class="content-wide" src="/assets/images/projects/intertabs/logodesign.webp" alt="Folder logo and color variations">
 
                 <div class="visual-design-container">
-                    <img src="/assets/images/projects/intertabs/color_l.webp" alt="visual design">
-                    <img src="/assets/images/projects/intertabs/color_d.webp" alt="visual design">
+                    <img src="/assets/images/projects/intertabs/color_l.webp" alt="Light theme palette">
+                    <img src="/assets/images/projects/intertabs/color_d.webp" alt="Dark theme palette">
 
-                    <img src="/assets/images/projects/intertabs/intertabs_l.webp" alt="visual design">
-                    <img src="/assets/images/projects/intertabs/intertabs_d.webp" alt="visual design">
+                    <img src="/assets/images/projects/intertabs/intertabs_l.webp" alt="Light mode interface">
+                    <img src="/assets/images/projects/intertabs/intertabs_d.webp" alt="Dark mode interface">
                 </div>
 
-                <br>
-                <h2>DESIGN DECISIONS</h2>
-                <p class="story">What to build, and what to cut.</p>
-
-                <div class="card-row">
-                    <div class="overview-card">
-                        <div class="overview-card-title"><h4>01</h4><h3>Information Architecture</h3></div>
-                        <p>Tabs in groups, not one flat list.</p>
-                    </div>
-                    <div class="overview-card">
-                        <div class="overview-card-title"><h4>02</h4><h3>Reducing Switching Cost</h3></div>
-                        <p>Find the right tab at a glance.</p>
-                    </div>
-                    <div class="overview-card">
-                        <div class="overview-card-title"><h4>03</h4><h3>Lightweight &amp; Non-Intrusive</h3></div>
-                        <p>No visual noise, no extra prompts.</p>
-                    </div>
+                <div class="it-step">
+                    <span class="it-label">04 · Design decisions</span>
+                    <h3>What earned a place in the popup?</h3>
+                    <p>I kept three actions close at hand. Save a group, edit its suggested name, or reopen it. I cut custom AI grouping rules and save-before-close reminders because both asked people to stop and manage the extension.</p>
                 </div>
-                <br>
-
-                <p><b style="margin-right: 10px;">What got cut:</b> custom AI grouping rules and save-before-close reminders. Both added friction.</p>
-
             </section>
-            <section>
-                <h2>VIDEO DEMO</h2>
-                <iframe src="https://www.youtube.com/embed/2bHR0zIa2yA" title="YouTube video player" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                </iframe>
-            </section>
-
             <section id="takeaways">
                 <h2>TAKEAWAYS</h2>
                 <div class="takeaway-grid">
                     <div class="takeaway-card">
-                        <span class="takeaway-num">01</span><h3>The core tradeoff</h3>
-                        <p>A simple tool used daily beats a full-featured one that feels like a chore.</p>
+                        <span class="takeaway-num">01</span><h3>Design for the return</h3>
+                        <p>Saving a window is only half the job. The real test is whether someone can recognize it a week later.</p>
                     </div>
                     <div class="takeaway-card">
-                        <span class="takeaway-num">02</span><h3>Design value = faster decisions</h3>
-                        <p>Every choice had to help the user decide less.</p>
+                        <span class="takeaway-num">02</span><h3>Let people correct the AI</h3>
+                        <p>A suggested name saves a decision when it fits. Keeping edit one click away matters just as much when it doesn’t.</p>
                     </div>
                 </div>
             </section>
-        </div>
+        </ProjectStory>
   <SiteFooter />
 </template>
 
 <script setup>
+const findings = [
+  ['Finding a tab', 'The biggest problem is that there are too many tabs and I can’t find the one I need.'],
+  ['Closing a window', 'Tabs need to be reused for certain projects or classes, so we don’t want to close them. But they just pile up.'],
+  ['Working with the clutter', 'There are so many tabs open, slowing down both me and the computer.']
+]
+
+const features = [
+  ['feature2', 'Save a window', 'Keep a set of tabs together and reopen the whole session in one click.', 'Saving open tabs as a session in the extension popup'],
+  ['feature4', 'Give it a name', 'AI suggests a name based on the tabs. Edit it to match how you remember the project.', 'Editing a suggested session name'],
+  ['feature5', 'Start with a goal', 'Describe what you want to do, like “learn coding,” to start a new session with AI.', 'A new session prompt with a coding resource open behind it'],
+  ['feature6', 'Sort an existing window', 'When several projects share one window, organize the open tabs into separate sessions in one click.', 'Open tabs organized into color-coded sessions']
+]
+
+
 useHead({
   title: 'interTabs',
   link: [
@@ -344,3 +243,86 @@ useHead({
   ]
 });
 </script>
+
+
+<style scoped>
+.it-market-research { background-color: var(--color-surface); }
+.it-research, .it-quotes, .it-features {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 28px;
+    margin-top: 24px;
+}
+.it-research { align-items: center; }
+.it-quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.it-quotes > div, .it-step {
+    border-top: 1px solid var(--color-line);
+    padding-top: 16px;
+}
+.it-step { width: 100%; margin: 32px 0 12px; }
+.it-step:first-of-type { margin-top: 4px; }
+.it-label { font: 14px/1.4 var(--font-mono); color: var(--color-gray); }
+.case-intertabs :is(.it-research,.it-features,.it-quotes,.it-step) h3 {
+    font: 700 21px/1.25 var(--font-body);
+    letter-spacing: -.015em;
+    margin: 6px 0 8px;
+    text-wrap: balance;
+}
+.case-intertabs :is(.it-research,.it-features,.it-quotes,.it-step) :is(p,blockquote) {
+    margin: 0;
+    max-width: 72ch;
+    font: 16px/1.55 var(--font-body);
+    color: #595959;
+    text-wrap: pretty;
+}
+.it-research img, .it-features img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.it-features { grid-template-columns: minmax(0, 1fr); }
+.it-features figure {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
+    margin: 0;
+}
+.it-features img { aspect-ratio: 3/2; }
+#feature2 img { background: linear-gradient(150deg, #FFEB99, #BBF6C6); }
+#feature4 img { background: linear-gradient(150deg, #BBF6C6, #B2F5F5); }
+#feature5 img { background: linear-gradient(150deg, #B2F5F5, #A8DAFF); }
+#feature6 img { background: linear-gradient(150deg, #A8DAFF, #D4BDFF); }
+@media (max-width: 760px) {
+    .it-features figure { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+.intertabs-overview-pair a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+    .it-research, .it-quotes, .it-features { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+
+.intertabs-overview-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28%);
+    align-items: start;
+    gap: clamp(20px, 4vw, 48px);
+}
+
+.intertabs-overview-pair img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 760px) {
+    .intertabs-overview-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .intertabs-overview-pair img {
+        max-width: 240px;
+    }
+}
+</style>

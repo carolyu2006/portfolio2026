@@ -2,90 +2,109 @@
 <AppHeader />
 
 
-        <div class="content">
-            <!-- Cover, at the very top of the page. -->
-            <img class="hero-image" src="/assets/images/projects/wechat-videohao/cover.webp" alt="WeChat Channels AI case study cover">
+        <ProjectStory class="case-wechatchannels">
+            <template #cover>
+              <img class="hero-image" src="/assets/images/projects/wechat-videohao/cover.webp" alt="WeChat Channels AI case study cover">
+            </template>
+            <template #intro>
+              <div class="project-header-container">
+                  <div class="project-header">
+                      <p class="project-year">2026</p>
+                      <h1>WeChat Channels × AI</h1>
+                      <h3>An AI video co-creation concept for WeChat Channels that led to a Tencent offer.</h3>
+                  </div>
+              </div>
 
-            <div class="project-header-container">
-                <div class="project-header">
-                    <p class="project-year">2026</p>
-                    <h1>WeChat Channels × AI</h1>
-                    <h3>An AI video co-creation concept for WeChat Channels that led to a Tencent offer.</h3>
-                </div>
-            </div>
-
-            <div class="key-info">
-                <div class="key-info-item">
-                    <h3>Timeline</h3>
-                    <p>Mar 2026</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Team</h3>
-                    <p>Solo</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Role</h3>
-                    <p>Product Designer</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Skills</h3>
-                    <p>Figma, AI Product Design</p>
-                </div>
-            </div>
-
-
+              <div class="key-info">
+                  <div class="key-info-item">
+                      <h3>Timeline</h3>
+                      <p>Mar 2026</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Team</h3>
+                      <p>Solo</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Role</h3>
+                      <p>Product Designer</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Skills</h3>
+                      <p>Figma, AI Product Design</p>
+                  </div>
+              </div>
+            </template>
 
             <section>
                 <h2>OVERVIEW</h2>
-                <p class="story">Channels’ <span class="kw">one-tap video</span> just drops clips into a template. For a Tencent interview task, I redesigned it so <span class="kw">AI creates with the user</span>. It led to an <span class="kw">offer from Tencent</span>.</p>
+                <p class="story overview-summary">This redesign of WeChat Channels explores how creators can guide a <span class="kw">One-Tap Video</span> edit. Creators can describe the story they want before the first cut, then ask for changes to individual clips. That gives them a way to fix a moment that feels off without rebuilding the whole video. I developed it for a Tencent interview and received an <span class="kw">offer from Tencent</span>.</p>
+                <ProjectContribution :items="[
+                  ['Workflow Mapping', 'Traced how creators edit videos.'],
+                  ['Design Research', 'Identified where creators lost control of edits.'],
+                  ['First Draft', 'Designed controls for guiding the initial cut.'],
+                  ['Revision Tools', 'Let creators adjust individual AI editing choices.'],
+                ]" />
             </section>
 
-            <section>
-                <h2>PROBLEMS</h2>
-                <p class="story problem-line"><strong>Mechanical.</strong> Fixed templates, no story between shots.</p>
-                <p class="story problem-line"><strong>Not Really Creative.</strong> It only zooms and pans existing footage.</p>
-                <p class="story problem-line"><strong>It Can’t See.</strong> Music and visuals often don’t match.</p>
-                <p class="story problem-line"><strong>Editing Can’t Keep Up.</strong> Weak, manual per-clip editing.</p>
-            </section>
-
-            <section>
-                <h2>PRODUCT RESEARCH</h2>
-                <p class="story">The two AI video tools people around me use most.</p>
+            <section class="wx-research">
+                <h2 data-short="Research">PRODUCT RESEARCH</h2>
+                <p class="story">I compared how three video editors let creators <span class="kw">guide the first cut</span> and <span class="kw">revise a single shot</span>.</p>
                 <div class="problem-grid">
+                    <div class="problem-item">
+                        <img src="/assets/images/projects/wechat-videohao/web/f-original.webp" alt="Channels clip picker and template preview" loading="lazy">
+                        <h3>WeChat Channels</h3>
+                        <p>Creators choose the clips. A template sets the pace, and changing a transition takes a manual edit.</p>
+                    </div>
                     <div class="problem-item">
                         <img src="/assets/images/projects/wechat-videohao/web/xhs.webp" alt="Xiaohongshu AI editing panel">
                         <h3>Xiaohongshu</h3>
-                        <p>Good at mood, but misreads footage and gives little control.</p>
+                        <p>Creators can set a mood quickly, but have few ways to correct a shot the AI misinterprets.</p>
                     </div>
                     <div class="problem-item">
                         <img src="/assets/images/projects/wechat-videohao/web/capcut.webp" alt="CapCut instant AI video">
                         <h3>CapCut</h3>
-                        <p>Highly automated, but heavy and hard to learn.</p>
+                        <p>CapCut assembles a draft automatically. To refine it, creators have to find the right tool for each edit.</p>
                     </div>
                 </div>
-                <p class="story">The gap: AI that is <span class="kw">powerful but easy</span> and lives <span class="kw">inside the flow</span> users already know.</p>
+                <p class="story wx-finding">I kept the one-tap draft and added two ways to steer it. Creators can <span class="kw">show a reference</span> before generation and <span class="kw">describe a change</span> directly on a clip afterward.</p>
             </section>
 
             <section>
                 <h2>SOLUTION</h2>
-                <p class="story">Two parts: <span class="kw">AI One-Tap Video</span> to start, <span class="kw">AI Editing</span> to refine.</p>
-                <div class="solution-part">
+                <figure class="wx-flow">
+                    <figcaption>How the draft takes shape</figcaption>
+                    <div class="wx-row">
+                        <strong>Original</strong>
+                        <span>Select clips</span>
+                        <span>Apply template</span>
+                        <span>Edit manually</span>
+                    </div>
+                    <div class="wx-row wx-proposed">
+                        <strong>Redesign</strong>
+                        <span>Choose clips and describe the style</span>
+                        <span>Review the AI’s suggested sequence</span>
+                        <span>Request a change to a specific clip</span>
+                    </div>
+                </figure>
+                <div class="solution-part" id="one-tap-video">
                     <span class="solution-part-num">Part 1</span>
                     <h3 class="solution-part-title">AI One-Tap Video</h3>
-                    <p class="story">From stitching clips into a template to <span class="kw">creating with the user</span>.</p>
+                    <p class="story">A creator can set the pace with a reference video or describe a mood in a few words. The AI uses that direction to suggest a sequence and flag missing shots.</p>
                 </div>
                 <div class="feature-blocks">
                     <div class="feature-block">
-                        <span class="feature-label">Original</span>
-                        <h3>Just Auto-Stitching, Not Creation</h3>
-                        <p>Pick clips, apply a template, publish. Every video looks the same.</p>
-                        <img src="/assets/images/projects/wechat-videohao/web/f-original.webp" alt="Original Channels clip picker and template result" loading="lazy">
+                        <span class="feature-label">Before · Original</span>
+                        <h3>The template sets the pace</h3>
+                        <p>The first preview shows how the footage fits the selected template.</p>
+                        <img src="/assets/images/projects/wechat-videohao/web/comparison-original.webp" alt="Original Channels clip picker and template result" loading="lazy">
                     </div>
                     <div class="feature-block">
-                        <span class="feature-label">New Approach</span>
-                        <h3>From Stitching to Creating</h3>
-                        <p>AI reads the clips, writes a script and adds matching shots.</p>
-                        <img src="/assets/images/projects/wechat-videohao/web/f-new.webp" alt="Clip picker with the new AI button, and the generation screen" loading="lazy">
+                        <span class="feature-label">After · Concept</span>
+                        <h3>The creator sets the direction</h3>
+                        <p>The generation screen brings the footage, prompt and style choices together.</p>
+                        <div class="wx-comparison-after">
+                            <img src="/assets/images/projects/wechat-videohao/web/comparison-new.webp" alt="Clip picker with the new AI button, and the generation screen" loading="lazy">
+                        </div>
                     </div>
                     <div class="feature-block">
                         <span class="feature-label">Feature 1</span>
@@ -113,10 +132,10 @@
                     </div>
                 </div>
 
-                <div class="solution-part">
+                <div class="solution-part" id="ai-editing">
                     <span class="solution-part-num">Part 2</span>
                     <h3 class="solution-part-title">AI Editing</h3>
-                    <p class="story">Familiar editor, AI <span class="kw">where creators get stuck</span>.</p>
+                    <p class="story">A creator can select a shot and describe the change directly in the editor. The rest of the draft stays in place.</p>
                 </div>
                 <div class="feature-blocks">
                     <div class="feature-block">
@@ -147,7 +166,7 @@
             </section>
 
             <section>
-                <h2>FIGMA PROTOTYPE</h2>
+                <h2 data-short="Prototype">FIGMA PROTOTYPE</h2>
                 <iframe class="figma-prototype"
                     src="https://embed.figma.com/proto/fvgooKpozMN5v0OeOpOQcc/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%91%E5%8F%B7?node-id=34-64&viewport=-524%2C382%2C0.12&scaling=scale-down&content-scaling=fixed&starting-point-node-id=34%3A64&page-id=34%3A63&embed-host=share"
                     loading="lazy" allowfullscreen></iframe>
@@ -174,7 +193,7 @@
                     </div>
                 </div>
             </section>
-        </div>
+        </ProjectStory>
   <SiteFooter />
 </template>
 
@@ -192,3 +211,123 @@ useHead({
   ]
 });
 </script>
+
+<style scoped>
+
+.wx-comparison-after {
+  position: relative;
+  margin-top: auto;
+}
+.wx-comparison-after::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: grayscale(1) brightness(.38);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H320V200H0Z M90 18H140Q154 18 154 32V168Q154 182 140 182H90Q76 182 76 168V32Q76 18 90 18Z M180 18H230Q244 18 244 32V168Q244 182 230 182H180Q166 182 166 168V32Q166 18 180 18Z'/%3E%3C/svg%3E") center / 100% 100%;
+}
+.wx-comparison-after img {
+  display: block;
+}
+
+.wx-research .problem-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+.wx-research .problem-item img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--color-surface);
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .wx-research .problem-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.case-wechatchannels .wx-flow {
+  width: 100%;
+  margin: 8px 0 0;
+  border-block: 1px solid var(--color-foreground);
+}
+
+.wx-flow figcaption {
+  padding: 14px 0;
+  font: 14px var(--font-mono);
+  color: var(--color-gray);
+}
+
+.wx-row {
+  display: grid;
+  grid-template-columns: 15% repeat(3, minmax(0, 1fr));
+  align-items: center;
+  border-top: 1px solid var(--color-line);
+  padding: 20px 0;
+  font: 16px/1.45 var(--font-body);
+}
+
+.wx-row strong {
+  font: 600 20px var(--font-display);
+  text-transform: uppercase;
+}
+
+.wx-row span {
+  position: relative;
+  padding-right: 42px;
+  text-wrap: balance;
+}
+
+.wx-row span:last-child { padding-right: 0; }
+
+.wx-row span + span::before {
+  content: '→' / '';
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gray);
+}
+
+.wx-proposed {
+  background: var(--color-surface);
+  font-weight: 500;
+}
+
+.wx-proposed strong {
+  border-left: 3px solid var(--color-foreground);
+  padding-left: 10px;
+}
+
+.wx-research .wx-finding {
+  margin: 28px 0 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--color-foreground);
+}
+
+@media (max-width: 700px) {
+  .case-wechatchannels .wx-flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wx-flow figcaption { grid-column: 1 / -1; }
+
+  .wx-row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto repeat(3, 1fr);
+    gap: 28px;
+    padding: 16px 12px;
+    font-size: 15px;
+  }
+
+  .wx-row span { padding: 0; align-self: stretch; }
+  .wx-row span + span::before {
+    content: '↓' / '';
+    left: 0;
+    top: -15px;
+  }
+}
+</style>

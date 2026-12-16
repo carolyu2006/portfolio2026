@@ -48,7 +48,7 @@
             </div>
             <div class="footer-content-right">
                 <p class="footer-content-right-title">CAROL YU</p>
-                <p class="footer-content-right-description">I'm Carol, a <strong>Product Designer</strong> crafting engaging experiences that resonate with users.</p>
+                <p class="footer-content-right-description">I’m Carol, a <strong>Product Designer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
             </div>
 
         </div>
@@ -129,6 +129,24 @@ useHead({ script: [{ src: '/js/script.js', body: true }] })
   letter-spacing: 0.02em;
   text-transform: uppercase;
   line-height: 1.5;
+}
+
+.site-footer :is(.footer-content-left-links a, .footer-phone-links a, .footer-email) {
+  display: inline-block;
+  width: fit-content;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1.5px no-repeat;
+  transition: background-size 220ms cubic-bezier(.2,.7,.25,1);
+}
+
+.site-footer :is(.footer-content-left-links a, .footer-phone-links a, .footer-email):is(:hover, :focus-visible) {
+  background-size: 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer :is(.footer-content-left-links a, .footer-phone-links a, .footer-email) {
+    transition: none;
+  }
 }
 
 .footer-content-right-description {

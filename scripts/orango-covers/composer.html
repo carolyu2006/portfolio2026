@@ -1,0 +1,401 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  Cover composer for the Orango games (play page).
+  Each cover is the game itself, full frame, made of flat cut-paper shapes in
+  the Orango palette. Everything is computed per frame from the frame number,
+  so a render is always identical; every clip ends where it began, so it
+  loops. Driven by render.mjs: window.setup(game, assetBase) → { n, fps,
+  poster }, then window.pose(frame).
+-->
+<style>
+  @font-face { font-family: 'Lexend'; font-weight: 900; src: url('__ASSETS__/ortris/assets/fonts/Lexend-Black.woff2'); }
+  html, body { margin: 0; background: #FCF2D8; }
+  #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+  .el { position: absolute; transform-origin: 50% 50%; }
+  .el > svg, .el > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: multiply; z-index: 999; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const W = 1280, H = 720;
+const C = { cream: '#FCF2D8', green: '#3B654C', sage: '#7B9C87', orange: '#FE8518', ink: '#202020', red: '#DD543E', blue: '#5E6EB3' };
+let A = '', N = 100, FPS = 24, POSTER = 0;
+const stage = document.getElementById('stage');
+
+// ---- helpers
+const hash = (...n) => { let h = 2166136261; for (const v of n) { h ^= Math.floor(v * 1000) | 0; h = Math.imul(h, 16777619); } return ((h >>> 0) % 100000) / 100000; };
+const rnd = (a, b, ...seed) => a + (b - a) * hash(...seed);
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const ease = (t) => { t = clamp01(t); return t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2; };
+const prog = (p, a, d) => ease((p - a) / d); // 0 → 1 over [a, a+d], eased
+const back = (t) => { t = clamp01(t); const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; }; // overshoot, for things popping in
+
+// ---- elements: each has a life [a, end) in frames and an anim(p, pl) that
+// returns its placement for frame p, or null to hide it.
+let els = [];
+function add(o) {
+  const d = document.createElement('div');
+  d.className = 'el';
+  Object.assign(d.style, { left: o.x + 'px', top: o.y + 'px', width: o.w + 'px', height: o.h + 'px', zIndex: o.zi ?? 1 });
+  if (o.html) d.innerHTML = o.html;
+  (o.parent?.d || stage).appendChild(d);
+  const e = { a: 0, end: 1e9, ...o, d, id: els.length };
+  els.push(e);
+  return e;
+}
+window.pose = (p) => {
+  for (const e of els) {
+    let pl = null;
+    if (p >= e.a && p < e.end) { pl = { tx: 0, ty: 0, r: 0, s: 1, o: 1 }; if (e.anim) pl = e.anim(p, pl, e); }
+    if (!pl) { e.d.style.display = 'none'; continue; }
+    e.d.style.display = '';
+    e.d.style.opacity = pl.o;
+    e.d.style.transform = `translate(${pl.tx}px,${pl.ty}px) rotate(${pl.r}deg) scale(${pl.s})`;
+    if (pl.html != null && pl.html !== e.html2) { e.d.innerHTML = pl.html; e.html2 = pl.html; }
+    if (pl.fill && pl.fill !== e.fill) { e.d.querySelectorAll('[data-fill]').forEach((n) => n.setAttribute('fill', pl.fill)); e.fill = pl.fill; }
+  }
+};
+// a still paper grain over everything (it does not move)
+const grain = document.createElement('div');
+grain.className = 'grain';
+grain.innerHTML = `<svg width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1.3 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
+
+const svg = (vb, body) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const sparkle = (fill) => svg('0 0 100 100', `<path d="M50 0 Q59 41 100 50 Q59 59 50 100 Q41 59 0 50 Q41 41 50 0Z" fill="${fill}"/>`);
+// the Orango player figure (from the 🍊 Figma file)
+const FIGURE = 'M112.173 143.561C114.453 149.11 111.36 155.375 105.52 156.75C92.9379 159.71 72.0212 164 56.4629 164C40.9048 164 19.9881 159.71 7.40625 156.75C1.56535 155.376 -1.52789 149.111 0.75293 143.561L22.9042 89.6564C23.8794 87.2831 26.8052 86.4356 29.0296 87.7144C37.0905 92.3489 46.4369 95 56.4023 95C66.4044 94.9999 75.7825 92.3292 83.8635 87.6629C86.0883 86.3782 89.0198 87.2242 89.9964 89.6005L112.173 143.561ZM56.4023 0C78.4937 0 96.4023 17.9086 96.4023 40C96.4023 62.0914 78.4937 80 56.4023 80C34.311 80 16.4024 62.0913 16.4023 40C16.4023 17.9086 34.311 4.0207e-05 56.4023 0Z';
+const figure = (fill) => svg('0 0 113 164', `<path data-fill d="${FIGURE}" fill="${fill}"/>`);
+const crown = (fill) => svg('0 0 100 70', `<path d="M6 64 L0 12 L28 34 L50 0 L72 34 L100 12 L94 64 Z" fill="${fill}"/>`);
+
+// ================================================================= ORTRIS
+// Four players, four colours. They appear together in the middle, then take
+// their places along the top of the well. Whoever's turn it is glides to the
+// middle and drops a piece in their colour, in the order the game picks
+// (fewest pieces first, at random). The last piece fills two rows: they flash
+// and pop away, the well slides off and the score stacks slide in (a square
+// per point, like the big-screen display). The game goes on there: squares
+// change hands on every clear, pieces add to stacks, and in the end one
+// colour wins. Then the empty well slides back and it starts again.
+function ortris() {
+  FPS = 38; // drawn at 24-frame timing, played about 1.6× faster
+  const PC = [C.orange, C.blue, C.green, C.red];
+  const B = 70, COLS = 16, X0 = (W - COLS * B) / 2, FLOOR = H - 44; // the well, with room around it
+  const cellX = (c) => X0 + c * B, cellY = (r) => FLOOR - (r + 1) * B;
+  const block = (fill) => `<svg viewBox="0 0 80 80"><rect data-fill x="5" y="5" width="70" height="70" rx="16" fill="${fill}"/></svg>`;
+
+  // ---- the turns: [player, piece, column]  (cells are [col,row] offsets, row 0 at the bottom)
+  const L = [[0, 0], [1, 0], [2, 0], [0, 1]], J = [[0, 1], [1, 1], [2, 1], [2, 0]], I = [[0, 0], [1, 0], [2, 0], [3, 0]], O = [[0, 0], [1, 0], [0, 1], [1, 1]];
+  const T = [[0, 0], [1, 0], [2, 0], [1, 1]];
+  // five pieces fill the bottom row; orange's straight piece completes it
+  const turns = [[2, L, 0], [0, I, 3], [3, O, 7], [1, T, 9], [0, I, 12]];
+
+  // ---- timing (frames)
+  const APPEAR = 4, SPREAD = 20, SPREAD_D = 13; // the figures appear in the middle, then spread out
+  const GLIDE = 7, STEP = 2;                     // to the middle; a cell every 2 frames
+
+  // ---- figures: where they wait, and where they stand to drop
+  const FW = 66, FH = FW * 164 / 113;
+  const SLOT = [200, 420, 860, 1080], TOPY = 44, MID = 640;
+  const INTRO = [-180, -60, 60, 180].map((dx) => MID + dx), INTROY = H / 2 - FH / 2 - 30;
+
+  // ---- simulate the well
+  const board = Array.from({ length: 12 }, () => Array(COLS).fill(null));
+  const fits = (s, c, r) => s.every(([dc, dr]) => r + dr >= 0 && !board[r + dr][c + dc]);
+  const cells = [], turnsAt = [];
+  let t = SPREAD + SPREAD_D + 3;
+  for (const [pl, shape, target] of turns) {
+    const w = Math.max(...shape.map((q) => q[0])) + 1, h = Math.max(...shape.map((q) => q[1])) + 1;
+    let rest = 7 - h; while (rest > 0 && fits(shape, target, rest - 1)) rest--;
+    const spawn = t + GLIDE;
+    // a cell sideways and a row down per step, like the real game, until it lands
+    const path = []; let c = Math.round(8 - w / 2), r = 7 - h;
+    path.push([c, r]);
+    while (c !== target || r !== rest) { c += Math.sign(target - c); r = Math.max(rest, r - 1); path.push([c, r]); }
+    const lock = spawn + (path.length - 1) * STEP;
+    turnsAt.push({ pl, start: t, spawn, lock });
+    shape.forEach(([dc, dr]) => { const cell = { pl, spawn, lock, path: path.map(([a, b]) => [a + dc, b + dr]), col: target + dc, row: rest + dr }; board[cell.row][cell.col] = cell; cells.push(cell); });
+    t = lock + 4; // the next player sets off once this one is on its way back
+  }
+  const LAST = turnsAt[turnsAt.length - 1].lock;
+  const full = [0, 1, 2].filter((r) => board[r].every(Boolean));
+  const firstClearer = turnsAt[turnsAt.length - 1].pl;
+  const FLASH = LAST + 6;
+  // the cleared squares take the clearer's colour, left to right, then fly up and away, left to right
+  cells.forEach((cell) => { if (full.includes(cell.row)) { cell.turn = FLASH + cell.col * .5; cell.fly = FLASH + 10 + cell.col * .5; } });
+  const OUT = FLASH + 10 + 15 * .5 + 8 + 4; // the well slides off, the scores slide in
+  const SLIDE = 12;
+
+  // ---- the score phase: the game carries on, round by round
+  const before = [0, 1, 2, 3].map((pl) => cells.filter((c) => c.pl === pl).length);
+  const lostTo = (pl) => cells.filter((c) => c.pl === pl && full.includes(c.row)).length;
+  const rounds = [
+    { clear: firstClearer, take: [0, lostTo(1), lostTo(2), lostTo(3)] }, // the rows just cleared
+    { add: [0, 2, 1, 2] },                                               // orange, green, blue, green put pieces in
+    { clear: 2, take: [8, 3, 0, 2] }                                     // green clears, takes from the others, and wins
+  ];
+  const events = [[], [], [], []]; // per player: [frame, +1|-1]
+  const flights = [], drops = [];
+  let f = OUT + SLIDE + 14;
+  for (const rd of rounds) {
+    if (rd.clear != null) {
+      // the losers' squares come off, take turns, and arc over to the clearer
+      const order = []; const left = rd.take.slice();
+      while (left.some((n) => n > 0)) left.forEach((n, pl) => { if (n > 0) { order.push(pl); left[pl]--; } });
+      order.forEach((pl, i) => { const dep = f + i * 2; events[pl].push([dep, -1]); events[rd.clear].push([dep + 18, +1]); flights.push({ pl, to: rd.clear, dep, arr: dep + 18 }); });
+      f += order.length * 2 + 18 + 16;
+    } else {
+      // a piece: four squares drop onto a player's stack
+      rd.add.forEach((pl) => { for (let k = 0; k < 4; k++) { const at = f + k * 3; events[pl].push([at + 10, +1]); drops.push({ pl, at, land: at + 10 }); } f += 14; });
+      f += 8;
+    }
+  }
+  const finalScore = (pl) => before[pl] + events[pl].reduce((n, [, v]) => n + v, 0);
+  const winner = [0, 1, 2, 3].reduce((a, b) => (finalScore(b) > finalScore(a) ? b : a), 0);
+  const WIN = f + 6;
+  const BACK = WIN + 54;
+  N = BACK + SLIDE;
+  POSTER = turnsAt[3].spawn + 6;
+  const countAt = (pl, p) => before[pl] + events[pl].reduce((n, [q, v]) => n + (q <= p ? v : 0), 0);
+
+  // ---- the two views, each on a sheet that slides as a whole
+  const well = add({ x: 0, y: 0, w: W, h: H, zi: 1,
+    html: `<div style="position:absolute;inset:0;background:${C.ink}"></div><div style="position:absolute;left:${X0}px;width:${COLS * B}px;top:${FLOOR - 9 * B}px;height:${9 * B}px;background-image:linear-gradient(#ffffff0b 2px,transparent 2px),linear-gradient(90deg,#ffffff0b 2px,transparent 2px);background-size:${B}px ${B}px;border-bottom:2px solid #ffffff14"></div>`,
+    anim: (p, pl) => { pl.tx = p < BACK ? -W * prog(p, OUT, SLIDE) : W * (1 - prog(p, BACK, SLIDE)); return pl; } });
+  const scores = add({ x: 0, y: 0, w: W, h: H, zi: 0, html: `<div style="position:absolute;inset:0;background:${C.cream}"></div>`,
+    anim: (p, pl) => { if (p < OUT) return null; pl.tx = W * (1 - prog(p, OUT, SLIDE)) - W * prog(p, BACK, SLIDE); return pl; } });
+
+  // ---- the well: the figures
+  for (let pl = 0; pl < 4; pl++) {
+    const mine = turnsAt.filter((q) => q.pl === pl);
+    add({ parent: well, x: 0, y: 0, w: FW, h: FH, zi: 8, a: APPEAR + pl * 3, end: OUT + SLIDE, html: figure(PC[pl]),
+      anim: (p, pt) => {
+        const born = APPEAR + pl * 3;
+        // appear in the middle row, then spread out to the top
+        const k = prog(p, SPREAD, SPREAD_D);
+        let x = INTRO[pl] + (SLOT[pl] - INTRO[pl]) * k, y = INTROY + (TOPY - INTROY) * k;
+        pt.s = back((p - born) / 6);
+        // on their turn: glide to the middle, wait for the piece, glide back
+        for (const q of mine) {
+          const go = prog(p, q.start, GLIDE), home = prog(p, q.lock + 2, GLIDE);
+          const m = p < q.lock + 2 ? go : 1 - home;
+          if (p >= q.start && p < q.lock + 2 + GLIDE) x += (MID - SLOT[pl]) * m;
+        }
+        pt.tx = x - FW / 2; pt.ty = y;
+        return pt;
+      } });
+  }
+  // the squares in the well: full size from the start, a cell per step
+  cells.forEach((cell) => add({ parent: well, x: 0, y: 0, w: B, h: B, zi: 4, a: cell.spawn, end: OUT + SLIDE, html: block(PC[cell.pl]),
+    anim: (p, pt) => {
+      const step = Math.min(cell.path.length - 1, Math.floor((p - cell.spawn) / STEP));
+      const [c, r] = cell.path[step];
+      pt.tx = cellX(c); pt.ty = cellY(r);
+      if (cell.turn != null) {
+        pt.fill = p >= cell.turn ? PC[firstClearer] : PC[cell.pl];
+        if (p >= cell.fly) { const k = (p - cell.fly) / 8; if (k >= 1) return null; pt.ty -= ease(k) * 40; pt.s = 1 - ease(k) * .6; pt.o = 1 - k; }
+      }
+      return pt;
+    } }));
+  // ---- the scores: a stack per player, five squares a row, the figure beneath, the number on top
+  const S = 40, PER = 5, SW = PER * S, GAP = (W - 4 * SW) / 5, BASE = 540;
+  const sx = (pl) => GAP + pl * (SW + GAP);
+  const slotX = (pl, k) => sx(pl) + (k % PER) * S, slotY = (k) => BASE - (Math.floor(k / PER) + 1) * S;
+  const topOf = (pl, p) => BASE - Math.ceil(countAt(pl, p) / PER) * S;
+  for (let pl = 0; pl < 4; pl++) {
+    const max = Math.max(...Array.from({ length: N }, (_, p) => countAt(pl, p)));
+    for (let k = 0; k < max; k++) add({ parent: scores, x: slotX(pl, k), y: slotY(k), w: S, h: S, zi: 3, html: block(PC[pl]),
+      anim: (p, pt) => {
+        if (k >= countAt(pl, p)) return null;
+        if (pl === winner && p >= WIN && p < WIN + 56) pt.ty = -Math.max(0, Math.sin(((p - WIN) / 14 - Math.floor(k / PER) * .12) * Math.PI)) * 16; // a wave up the winner's stack
+        return pt;
+      } });
+    // the number rides on top of the stack
+    add({ parent: scores, x: sx(pl), y: 0, w: SW, h: 64, zi: 11, html: '',
+      anim: (p, pt) => {
+        const n = countAt(pl, p);
+        let y = topOf(pl, p); const prev = topOf(pl, p - 4); y = prev + (y - prev) * .6;
+        pt.ty = y - 72;
+        pt.html = `<div style="text-align:center;font:900 54px/64px Lexend;color:${PC[pl]}">${n}</div>`;
+        if (pl === winner && p >= WIN) pt.s = 1 + .12 * Math.abs(Math.sin((p - WIN) / 8 * Math.PI));
+        return pt;
+      } });
+    // the figure under the stack
+    const fw = 54, fh = fw * 164 / 113;
+    const hop = (p) => (p >= WIN && p < WIN + 60 ? -Math.abs(Math.sin((p - WIN) / 12 * Math.PI)) * 26 : 0);
+    add({ parent: scores, x: sx(pl) + SW / 2 - fw / 2, y: BASE + 44, w: fw, h: fh, zi: 5, html: figure(PC[pl]),
+      anim: (p, pt) => {
+        if (pl === winner) pt.ty = hop(p);
+        else if (p >= WIN) pt.o = 1 - .45 * prog(p, WIN, 12);
+        return pt;
+      } });
+    // the winner's crown drops on
+    if (pl === winner) add({ parent: scores, x: sx(pl) + SW / 2 - 22, y: BASE + 14, w: 44, h: 31, zi: 6, a: WIN, html: crown(PC[pl] === C.orange ? C.green : C.orange),
+      anim: (p, pt) => { pt.ty = -220 * (1 - back((p - WIN) / 14)) + hop(p); return pt; } });
+  }
+  // squares changing hands: off the loser's stack, along an arc, onto the clearer's
+  flights.forEach((fl) => {
+    const from = countAt(fl.pl, fl.dep - 1) - 1, to = countAt(fl.to, fl.arr) - 1;
+    add({ parent: scores, x: 0, y: 0, w: S, h: S, zi: 9, a: fl.dep, end: fl.arr, html: block(PC[fl.pl]),
+      anim: (p, pt) => {
+        const k = ease((p - fl.dep) / 18), x0 = slotX(fl.pl, from), y0 = slotY(from), x1 = slotX(fl.to, to), y1 = slotY(to);
+        pt.tx = x0 + (x1 - x0) * k; pt.ty = y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 160;
+        pt.s = 1;
+        pt.fill = k >= .5 ? PC[fl.to] : PC[fl.pl];
+        return pt;
+      } });
+  });
+  // new squares dropping onto a stack from above
+  drops.forEach((d) => {
+    const k0 = countAt(d.pl, d.land) - 1;
+    add({ parent: scores, x: slotX(d.pl, k0), y: slotY(k0), w: S, h: S, zi: 8, a: d.at, end: d.land, html: block(PC[d.pl]),
+      anim: (p, pt) => { const k = (p - d.at) / 10; pt.ty = -(1 - k * k) * 260; return pt; } });
+  });
+  // the win: paper sparkles burst around the winner
+  for (let i = 0; i < 22; i++) {
+    const at = WIN + 4 + i, ang = hash(i, 51) * Math.PI * 2, cx = sx(winner) + SW / 2, cy = (topOf(winner, N - 1) + BASE) / 2, s = rnd(30, 64, i, 52);
+    add({ parent: scores, x: cx - s / 2, y: cy - s / 2, w: s, h: s, zi: 2, a: at, end: at + 24, html: sparkle([C.orange, C.green, C.blue, C.red, C.sage][i % 5]),
+      anim: (p, pt) => { const k = (p - at) / 24, d = ease(k) * 190; pt.tx = Math.cos(ang) * d; pt.ty = Math.sin(ang) * d * .7; pt.s = Math.sin(k * Math.PI) * 1.1; pt.r = k * 180; return pt; } });
+  }
+}
+
+// ================================================================= UNRIPE
+// The egg case. Seven players appear in the middle of the court. They grab
+// sides: two run to the hen and turn orange, two run to the thief and turn
+// green, three sit down front as the jury. The judge rises, the two sides
+// argue in turn, and the court slides away to the scale: each juror throws a
+// weight into a pan, the beam tips, and the side it tips to wins. Then the
+// empty court slides back and it starts again.
+function unripe() {
+  FPS = 38;
+  const U = `${A}/unripe/assets`;
+  const INK = C.ink, OR = C.orange, GR = C.green, JU = C.sage;
+  const FW = 60, FH = FW * 164 / 113, FLOOR = 676;
+  const img = (src) => `<img src="${src}">`;
+
+  // ---- timing (frames at 24-frame pace; played faster by FPS)
+  const APPEAR = 4, GRAB = 28, JUDGE = 36, DEBATE = 56, SAY = 16;
+  const speakers = [0, 5, 1, 6];
+  const OUT = DEBATE + speakers.length * SAY + 6, SLIDE = 12;
+  const VOTE = OUT + SLIDE + 8, EVERY = 20, votes = [OR, GR, OR];
+  const WIN = VOTE + votes.length * EVERY + 6, BACK = WIN + 44;
+  N = BACK + SLIDE;
+  POSTER = DEBATE + SAY * 2 + 6;
+
+  // ---- the two sheets
+  const court = add({ x: 0, y: 0, w: W, h: H, zi: 1,
+    html: `<div style="position:absolute;inset:0;background:${C.cream}"></div><img src="${U}/court/court-bg.png" style="position:absolute;left:0;top:-70px;width:1280px;height:832px">`,
+    anim: (p, pl) => { pl.tx = p < BACK ? -W * prog(p, OUT, SLIDE) : W * (1 - prog(p, BACK, SLIDE)); return pl; } });
+  const hall = add({ x: 0, y: 0, w: W, h: H, zi: 0, html: `<div style="position:absolute;inset:0;background:${C.cream}"></div>`,
+    anim: (p, pl) => { if (p < OUT) return null; pl.tx = W * (1 - prog(p, OUT, SLIDE)) - W * prog(p, BACK, SLIDE); return pl; } });
+
+  // ---- the court: the judge rises behind the bench
+  const bench = add({ parent: court, x: 470, y: 20, w: 340, h: 290, zi: 2, a: JUDGE, end: OUT + SLIDE, html: '' });
+  bench.d.style.overflow = 'hidden';
+  add({ parent: bench, x: 0, y: 0, w: 340, h: 340, zi: 1, html: img(`${U}/court/court-judge.png`),
+    anim: (p, pt) => { pt.ty = 300 * (1 - prog(p, JUDGE, 12)); return pt; } });
+  add({ parent: court, x: 450, y: 250, w: 380, h: 223, zi: 3, html: img(`${U}/court/judge-table.png`) });
+  // the hen and the thief come in from the sides
+  add({ parent: court, x: 40, y: FLOOR - 220, w: 220, h: 220, zi: 4, a: GRAB, end: OUT + SLIDE, html: img(`${U}/characters/hen.png`),
+    anim: (p, pt) => { pt.tx = -320 * (1 - prog(p, GRAB, 12)); return pt; } });
+  add({ parent: court, x: 1010, y: FLOOR - 230, w: 230, h: 230, zi: 4, a: GRAB, end: OUT + SLIDE, html: img(`${U}/characters/thief.png`),
+    anim: (p, pt) => { pt.tx = 340 * (1 - prog(p, GRAB, 12)); return pt; } });
+
+  // ---- the players: where they appear, where their side puts them
+  const team = [OR, OR, JU, JU, JU, GR, GR];
+  const seat = [[300, FLOOR], [390, FLOOR], [550, FLOOR], [640, FLOOR], [730, FLOOR], [890, FLOOR], [980, FLOOR]];
+  const intro = (i) => [640 + (i - 3) * 92, 420];
+  for (let i = 0; i < 7; i++) {
+    const born = APPEAR + i * 3, go = GRAB + 4 + [0, 2, 5, 6, 7, 1, 3][i];
+    add({ parent: court, x: 0, y: 0, w: FW, h: FH, zi: 6, a: born, end: OUT + SLIDE, html: figure(INK),
+      anim: (p, pt) => {
+        const k = prog(p, go, 14), [x0, y0] = intro(i), [x1, y1] = seat[i];
+        pt.tx = x0 + (x1 - x0) * k - FW / 2; pt.ty = y0 + (y1 - y0) * k - FH - Math.sin(k * Math.PI) * 40;
+        pt.s = back((p - born) / 6);
+        pt.fill = k >= .5 ? team[i] : INK;
+        // the speaker hops once as they talk
+        speakers.forEach((who, s) => { if (who === i) { const q = (p - DEBATE - s * SAY) / 10; if (q > 0 && q < 1) pt.ty -= Math.sin(q * Math.PI) * 16; } });
+        return pt;
+      } });
+  }
+  // speech bubbles, in the speaker's colour
+  const bubble = (fill) => svg('0 0 100 76', `<path d="M14 0 H86 Q100 0 100 14 V46 Q100 60 86 60 H40 L24 76 L26 60 H14 Q0 60 0 46 V14 Q0 0 14 0Z" fill="${fill}"/><circle cx="30" cy="30" r="7" fill="${C.cream}"/><circle cx="50" cy="30" r="7" fill="${C.cream}"/><circle cx="70" cy="30" r="7" fill="${C.cream}"/>`);
+  speakers.forEach((who, s) => {
+    const at = DEBATE + s * SAY, [x, y] = seat[who];
+    add({ parent: court, x: x - 18, y: y - FH - 88, w: 100, h: 76, zi: 7, a: at, end: at + SAY - 1, html: bubble(team[who]),
+      anim: (p, pt) => { const k = p - at; pt.s = k < 6 ? back(k / 6) : k > SAY - 5 ? (SAY - 1 - k) / 4 : 1; return pt; } });
+  });
+
+  // ---- the hall: the scale
+  const PX = 640, PY = 214, L = 330, DROP = 150;
+  const landed = (p) => votes.map((c, j) => ({ c, at: VOTE + j * EVERY + 20 })).filter((v) => p >= v.at);
+  const tilt = (p) => votes.reduce((a, c, j) => a + (c === OR ? 1 : -1) * 9 * prog(p, VOTE + j * EVERY + 20, 12), 0); // degrees, left side down
+  const end = (side, p) => { const t = tilt(p) * Math.PI / 180; return [PX + side * L * Math.cos(t), PY - side * L * Math.sin(t)]; };
+  add({ parent: hall, x: PX - 90, y: PY, w: 180, h: 380, zi: 2,
+    html: svg('0 0 180 380', `<rect x="78" y="0" width="24" height="350" rx="10" fill="${INK}"/><rect x="0" y="346" width="180" height="34" rx="14" fill="${INK}"/>`) });
+  add({ parent: hall, x: PX - L - 20, y: PY - 12, w: 2 * L + 40, h: 24, zi: 4,
+    html: svg(`0 0 ${2 * L + 40} 24`, `<rect x="0" y="0" width="${2 * L + 40}" height="24" rx="12" fill="${INK}"/><circle cx="${L + 20}" cy="12" r="20" fill="${INK}"/>`),
+    anim: (p, pt) => { pt.r = -tilt(p); return pt; } });
+  const pan = (fill) => svg('0 0 240 180', `<path d="M120 4 L20 150 M120 4 L220 150" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M0 146 H240 Q228 180 190 180 H50 Q12 180 0 146Z" fill="${fill}"/><circle cx="120" cy="6" r="10" fill="${INK}"/>`);
+  [[-1, OR], [1, GR]].forEach(([side, fill]) => add({ parent: hall, x: -120, y: -6, w: 240, h: 180, zi: 5, html: pan(fill),
+    anim: (p, pt) => { const [x, y] = end(side, p); pt.tx = x; pt.ty = y; return pt; } }));
+  // the two sides stand under their pans, the jury in front of the scale
+  const hallSeat = [[230, FLOOR], [320, FLOOR], [550, FLOOR], [640, FLOOR], [730, FLOOR], [960, FLOOR], [1050, FLOOR]];
+  const winSide = tilt(N) > 0 ? OR : GR;
+  for (let i = 0; i < 7; i++) {
+    const [x, y] = hallSeat[i];
+    add({ parent: hall, x: x - FW / 2, y: y - FH, w: FW, h: FH, zi: 6, html: figure(team[i]),
+      anim: (p, pt) => {
+        if (team[i] === winSide) { if (p >= WIN && p < WIN + 36) pt.ty = -Math.abs(Math.sin((p - WIN) / 12 * Math.PI)) * 30; }
+        else if (p >= WIN) pt.o = 1 - .45 * prog(p, WIN, 10);
+        // a juror lifts as they throw
+        const j = i - 2; if (j >= 0 && j < 3) { const q = (p - VOTE - j * EVERY) / 10; if (q > 0 && q < 1) pt.ty -= Math.sin(q * Math.PI) * 18; }
+        return pt;
+      } });
+  }
+  add({ parent: hall, x: 30, y: FLOOR - 170, w: 170, h: 170, zi: 6, html: img(`${U}/characters/hen.png`),
+    anim: (p, pt) => { if (winSide === OR && p >= WIN && p < WIN + 36) pt.ty = -Math.abs(Math.sin((p - WIN) / 12 * Math.PI)) * 30; else if (winSide !== OR && p >= WIN) pt.o = 1 - .45 * prog(p, WIN, 10); return pt; } });
+  add({ parent: hall, x: 1085, y: FLOOR - 175, w: 175, h: 175, zi: 6, html: img(`${U}/characters/thief.png`),
+    anim: (p, pt) => { if (winSide === GR && p >= WIN && p < WIN + 36) pt.ty = -Math.abs(Math.sin((p - WIN) / 12 * Math.PI)) * 30; else if (winSide !== GR && p >= WIN) pt.o = 1 - .45 * prog(p, WIN, 10); return pt; } });
+  // the weights: one per juror, up over their head, then into a pan
+  const weight = (fill) => svg('0 0 50 60', `<rect x="17" y="0" width="16" height="14" rx="5" fill="${fill}"/><rect x="0" y="9" width="50" height="51" rx="12" fill="${fill}"/>`);
+  votes.forEach((c, j) => {
+    const at = VOTE + j * EVERY, fly = at + 6, land = at + 20, side = c === OR ? -1 : 1;
+    const n = votes.slice(0, j).filter((v) => v === c).length; // how many already in this pan
+    const [jx, jy] = hallSeat[2 + j];
+    const off = [(n - .5 * (votes.filter((v) => v === c).length - 1)) * 54 - 25, 140 - 60];
+    add({ parent: hall, x: 0, y: 0, w: 50, h: 60, zi: 5, a: at, html: weight(c),
+      anim: (p, pt) => {
+        const sx = jx - 25, sy = jy - FH - 74;
+        if (p < fly) { pt.tx = sx; pt.ty = sy; pt.s = back((p - at) / 6); return pt; }
+        const [ex, ey] = end(side, Math.min(p, land)), tx = ex + off[0], ty = ey + off[1];
+        if (p < land) { const k = ease((p - fly) / 14); pt.tx = sx + (tx - sx) * k; pt.ty = sy + (ty - sy) * k - Math.sin(k * Math.PI) * 140; return pt; }
+        const [px2, py2] = end(side, p); pt.tx = px2 + off[0]; pt.ty = py2 + off[1];
+        return pt;
+      } });
+  });
+  // the win: sparkles out from behind the winning pan
+  for (let i = 0; i < 18; i++) {
+    const at = WIN + i, ang = hash(i, 71) * Math.PI * 2, s = rnd(28, 56, i, 72);
+    add({ parent: hall, x: 0, y: 0, w: s, h: s, zi: 3, a: at, end: at + 22, html: sparkle([OR, GR, C.blue, C.red, JU][i % 5]),
+      anim: (p, pt) => { const [ex, ey] = end(winSide === OR ? -1 : 1, N); const k = (p - at) / 22, d = 90 + ease(k) * 150; pt.tx = ex - s / 2 + Math.cos(ang) * d; pt.ty = ey + 150 - s / 2 + Math.sin(ang) * d * .7; pt.s = Math.sin(k * Math.PI); pt.r = k * 90; return pt; } });
+  }
+}
+
+window.setup = async (game, assets) => {
+  A = assets;
+  stage.innerHTML = ''; els = [];
+  await ({ ortris, unripe })[game]();
+  stage.appendChild(grain);
+  await document.fonts.ready;
+  const imgs = [...stage.querySelectorAll('img')];
+  await Promise.all(imgs.map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+  return { n: N, fps: FPS, poster: POSTER };
+};
+</script>
+</body>
+</html>

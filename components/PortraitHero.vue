@@ -15,6 +15,13 @@
     <div class="composition">
       <div class="pond" aria-hidden="true">
         <i v-for="n in 6" :key="n"></i>
+        <div class="pond-detail">
+          <svg viewBox="0 0 86 86">
+            <path fill="#ef7e89" d="M6.4 13.1 72.9 6.3 79.6 72.9 13 79.7Z" />
+            <path fill="#ffafb7" d="M33.5 0 86 33.5 52.5 86 0 52.5Z" />
+            <path fill="#fff" d="M26.6 31.8 54.2 26.5 59.5 54.1 31.9 59.5Z" />
+          </svg>
+        </div>
       </div>
       <h1 aria-label="Carol Yu">
         <span v-if="showName" class="initials">YU <span class="symbol" aria-hidden="true"></span> HF</span>
@@ -25,10 +32,10 @@
       </h1>
       <div class="intro">
         <span>Hello :)</span>
-        <p>I'm Carol, a <strong>Product Designer</strong> crafting engaging experiences that resonate with users.</p>
+        <p>I’m Carol, a <strong>Product Designer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
       </div>
       <ul aria-label="Interests">
-        <li v-for="tag in ['AI Product', 'Design Thinking', 'Tech & Dev', 'Gamification']" :key="tag">{{ tag }}</li>
+        <li v-for="tag in ['AI Product Design', 'XR Design', 'Design & Development', 'Game Design']" :key="tag">{{ tag }}</li>
       </ul>
     </div>
   </section>
@@ -145,7 +152,7 @@ h1 {
 .intro p { margin: 10px 0 0; font: 16px/1.3 var(--font-body); }
 ul {
   position: absolute;
-  top: 56%;
+  top: 59%;
   left: calc(50% + 150px);
   margin: 0;
   padding: 0;
@@ -162,17 +169,39 @@ li {
 }
 li::before {
   content: '#';
+  display: grid;
+  place-items: center;
+  flex: 0 0 14px;
   width: 14px;
+  height: 14px;
   background: var(--pink);
   color: var(--color-black);
-  text-align: center;
-  font: bold 13px/14px var(--font-mono);
+  font: bold 13px/1 var(--font-mono);
 }
 /* Layers, bottom to top: the big pad; all the text; the fish and their
    ripples; then the other pads and the portrait. */
 .pond-word, .pond-hint, .intro, ul { z-index: 1; }
 .water { z-index: 2; }
-.pond i, h1 { z-index: 3; }
+.pond i, .pond-detail, h1 { z-index: 3; }
+.pond-detail {
+  position: absolute;
+  top: calc(-.12 * var(--p));
+  right: clamp(-124px, (1040px - 100vw) / 2 + 4px, -4px);
+  width: clamp(66px, 12vw, 112px);
+  aspect-ratio: 127 / 112;
+  pointer-events: none;
+}
+.pond-detail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75.6%;
+  aspect-ratio: 1;
+  background: url('/assets/images/main/lotus-leaf.svg') center / contain no-repeat;
+  transform: rotate(170deg);
+}
+.pond-detail svg { position: absolute; right: 0; bottom: 0; width: 67.7%; }
 /* The pads are scenery: clicks and double-clicks go through to the water. */
 /* The pads are laid out as in the 2025 portfolio, measured from the portrait:
    --x and --y place a pad's centre from the portrait's top centre, and --d is
@@ -218,6 +247,7 @@ li::before {
   h1 { grid-column: 1 / -1; width: min(42vw, 190px); font-size: min(15vw, 68px); }
   .symbol { width: 40%; height: auto; aspect-ratio: 34/27; }
   .intro, ul { position: relative; inset: auto; width: auto; align-self: start; }
+  ul { margin-top: 8px; }
   .intro p { font-size: 14px; }
   li { font-size: clamp(11px, 3.1vw, 14px); gap: 5px; }
   /* Same layout around the smaller portrait, drawn in sideways to fit. */

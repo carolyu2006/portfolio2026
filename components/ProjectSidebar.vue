@@ -5,6 +5,7 @@
             <!-- <h3>A <strong>Product Designer</strong> who uses <strong>creative technology</strong> and -->
         </div>
         <div class="sidebar-content-item">
+          <span ref="marker" class="sidebar-marker" aria-hidden="true"></span>
             <a v-for="link in links" :key="link.id" :href="`#${link.id}`"
                :class="{ 'is-active': link.id === activeId }"
                @click="goTo($event, link.id)">{{ link.label }}</a>
@@ -17,17 +18,20 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { orangoGames } from '~/lib/projects';
 
 // Mirrors the order of the sections in pages/projects/index.vue.
 const links = [
     { id: 'agentDesk', label: 'Agent Desk' },
-    { id: 'wechatChannels', label: 'WeChat Channels × AI' },
     { id: 'interTabs', label: 'interTabs' },
+    { id: 'wechatChannels', label: 'WeChat Channels × AI' },
     { id: 'albertPlus', label: 'Albert Plus' },
     { id: 'paletteU', label: 'Palette U' },
     { id: 'mbtiIdealPartner', label: 'MBTI Ideal Partner' },
     { id: 'orangoBranding', label: 'Orango Branding' },
+    ...orangoGames.map(game => ({ id: game.href.split('/').pop(), label: game.title })),
     { id: 'everstream', label: 'Everstream' },
+    { id: 'coffeeChat', label: 'Mixed Reality Coffee Chat' },
     { id: 'dreammail', label: 'DREAMMAIL' },
     { id: 'cosmaSense', label: 'Cosma Sense' },
     { id: 'globalDeltaSecurities', label: 'Global Delta Securities' },
@@ -36,6 +40,7 @@ const links = [
 
 const sidebarEl = ref(null);
 const activeId = ref(links[0].id);
+const marker = useSidebarMarker(activeId);
 
 // Sections are looked up on every read rather than cached once: the covers are
 // videos and images that finish loading after mount, so the list has to survive

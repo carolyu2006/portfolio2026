@@ -60,6 +60,7 @@ section {
 }
 
 .sidebar-content-item {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -80,7 +81,7 @@ section {
     padding-right: 20px;
 }
 
-.sidebar-content a::before {
+.sidebar-content .sidebar-marker::before {
     content: '';
     position: absolute;
     left: -10px;
@@ -89,21 +90,9 @@ section {
     height: 16px;
     border-radius: 50%;
     background-color: var(--color-green-primary);
-    opacity: 0;
-    transition: opacity .1s ease, transform .1s ease;
-    z-index: -1;
-    transform: translateX(-10px);
 }
 
-.sidebar-content a:hover {
-    margin-left: 10px;
-}
-
-.sidebar-content a:hover::before,
-.sidebar-content a.is-active::before {
-    opacity: 1;
-    transform: translateX(0px);
-}
+.sidebar-content a:hover { transform: translateX(6px); }
 
 /* Current section: the others step back so the dot is not the only cue. */
 .sidebar-content-item a {
@@ -383,3 +372,15 @@ section {
         font-size: 28px;
     }
 }
+/* Match the dates and technical labels in the case studies. */
+.project-item .project-item-container > h4,
+.project-item .project-item-side p {
+    font: 400 14px/1.45 var(--font-mono);
+    color: var(--color-gray);
+}
+.project-item .project-item-container > h4 { margin: 0 0 8px; }
+.project-item .project-item-container > h3 {
+    font: 700 18px/1.35 var(--font-body);
+    margin: 8px 0;
+}
+.project-item .project-item-container > p { line-height: 1.55; text-wrap: pretty; }

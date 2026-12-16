@@ -148,6 +148,9 @@ const p = '/assets/images/play';
 const thumb = (src) => src.replace('/play/', '/play/thumbs/');
 
 const games = [
+  // Orango party games (橘子方块 / 大橘未定): covers made with scripts/orango-covers
+  { title: 'Ortris', kind: 'Party game', image: `${p}/orango-ortris.webp`, video: `${p}/orango-ortris.mp4` },
+  { title: 'Unripe', kind: 'Party game', image: `${p}/orango-unripe.webp`, video: `${p}/orango-unripe.mp4` },
   { title: 'Super Maricat', kind: 'Game', image: `${p}/super-maricat.webp` },
   { title: 'Maricat', kind: 'Game', href: 'https://youtu.be/O5TcwrCu_Dw', video: `${p}/maricat.mp4` },
   { title: 'Space Shooter', kind: 'Game', image: `${p}/space-shooter.webp` },
@@ -180,13 +183,15 @@ const art = [
 ].map((it) => ({ ...it, cat: it.video ? 'motion' : 'stills' }));
 
 const web = [
+  { title: 'Michelle Pan Portfolio', kind: 'Website', image: `${p}/michelle-portfolio.webp`, video: `${p}/michelle-portfolio.mp4` },
+  { title: 'Orango Game Gallery', kind: 'Website', image: `${p}/orango-game-gallery.webp`, video: `${p}/orango-game-gallery.mp4` },
   { title: 'Pixel Me', kind: 'Web toy', href: 'https://pixel-me-taupe.vercel.app/', video: `${p}/pixelme.mp4` },
   { title: 'Pet Ur Friends', kind: 'Chrome extension', href: 'https://chromewebstore.google.com/detail/pet-ur-friend/onddalpajmjpenfeoppfpcincflmbghb', image: `${p}/PetUrFriends.webp`, video: `${p}/PetUrFriends.mp4` },
   { title: 'Animal Clock', kind: 'Web toy', href: 'https://animal-clock-git-main-carol-projects.vercel.app/', video: `${p}/clock.mp4` },
   { title: 'Dream or Dime', kind: 'Experiment', href: 'https://youtu.be/auyys1KmkXU', image: `${p}/DreamOrDime.webp` },
   { title: 'In History', kind: 'Experiment', href: 'https://youtu.be/e9QJO8i3q8s', image: `${p}/InHistory.webp`, video: `${p}/InHistory.mp4` },
   { title: 'Music Looper', kind: 'Experiment', href: 'https://youtu.be/Bqjvh_u7IWU', image: `${p}/MusicLooper.webp` },
-  { title: 'Mixed Reality Coffee Chat', kind: 'Experiment', video: `${p}/mr-coffeechat.mp4` },
+  { title: 'Mixed Reality Coffee Chat', href: '/projects/mixed-reality-coffee-chat', kind: 'Experiment', video: `${p}/mr-coffeechat.mp4` },
   { title: 'Neo Assistant', kind: 'Concept', image: `${p}/NeoAssistant.webp` },
   { title: 'App Design', kind: 'UI', image: `${p}/app4.webp` }
 ].map((it) => ({ ...it, cat: 'web' }));
@@ -206,6 +211,7 @@ const categories = [
 // Every card has the same area as a 720 × 405 frame, so wide and tall
 // pieces carry the same weight; they float at FLOAT_SCALE and grow in focus.
 const RATIO = {
+  'michelle-portfolio.webp': 1600 / 908, 'orango-game-gallery.webp': 1600 / 908,
   'DreamOrDime.webp': 2500 / 1400, 'EchoesOfOurStep.webp': 2500 / 1400, 'InHistory.webp': 2500 / 1400,
   'MusicLooper.webp': 2500 / 1400, 'NeoAssistant.webp': 2500 / 1400, 'PetUrFriends.webp': 2500 / 1400,
   'TheInvisibleLoop.webp': 2500 / 1400, 'TheFalseTurn.mp4': 536 / 720, 'app4.webp': 1444 / 1488,
@@ -417,10 +423,11 @@ const setXR = (open) => {
 // VR + panels: the café with the pieces in it. VR, no panels: just the café.
 // AR + panels: the pieces over the plain page. AR, no panels: a flat grid.
 const power = ref(true);
-const mode = ref('vr');
+const mode = ref('ar');
 const roomOn = ref(false);     // the café is showing or building in
 const roomBuilt = ref(false);  // the build has finished (masks and blur dropped)
 let powerTimer = 0;
+let introModeTimer = 0;
 let piecesReady = Promise.resolve();
 // The café opens out in a soft circle from the middle of your view (VR), and
 // closes back into it (AR). CSS does the motion (--reach on .room-stage);
@@ -511,6 +518,7 @@ const playGridVideo = (event, on) => {
   else video.pause();
 };
 const setMode = (next) => {
+  clearTimeout(introModeTimer);
   if (mode.value === next) return;
   mode.value = next;
   showRoom(next === 'vr');
@@ -555,6 +563,13 @@ onMounted(() => {
   // Every video plays on its own, unless motion is turned down.
   videoEls.forEach((v) => (reduced ? v?.pause() : v?.play().catch(() => {})));
   onResize();
+  // Phones skip the 3D room: Play opens straight on the flat grid.
+  if (window.matchMedia('(max-width: 640px)').matches) {
+    mode.value = 'ar';
+    power.value = false;
+    xrOpen.value = false;
+    firstOpen.value = false;
+  }
   hydrated.value = true;
   window.addEventListener('resize', onResize);
   window.addEventListener('keydown', onKey);
@@ -565,9 +580,11 @@ onMounted(() => {
   piecesReady = Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
   // The page opens with the pieces over the white page; after a moment the
   // café builds in behind them (in VR).
-  powerTimer = setTimeout(() => {
-    if (!unmounted && mode.value === 'vr') showRoom(true);
-  }, reduced ? 0 : 1100);
+  if (!window.matchMedia('(max-width: 640px)').matches) {
+    introModeTimer = setTimeout(() => {
+      if (!unmounted) setMode('vr');
+    }, reduced ? 0 : 1100);
+  }
 });
 onBeforeUnmount(() => {
   unmounted = true;
@@ -576,6 +593,7 @@ onBeforeUnmount(() => {
   clearTimeout(enterTimer);
   clearTimeout(roomTimer);
   clearTimeout(powerTimer);
+  clearTimeout(introModeTimer);
   window.removeEventListener('resize', onResize);
   window.removeEventListener('keydown', onKey);
   window.removeEventListener('pointermove', onPointerMove);
@@ -996,6 +1014,16 @@ useHead({
   .play-controls { bottom: 18px; }
   .play-mode button, .play-power { padding: 10px 12px; font-size: 13px; }
   .orbit-open { left: var(--margin-x); bottom: 64px; transform: none; animation: none; padding: 10px 12px; font-size: 13px; }
+}
+
+/* Phones: just the grid. The 3D room, floating panels and their controls are hidden. */
+@media (max-width: 640px) {
+  .room-stage,
+  .orbit-stage,
+  .orbit-vignette,
+  .orbit-hint,
+  .play-controls,
+  .orbit-open { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

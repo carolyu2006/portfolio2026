@@ -9,13 +9,14 @@
     <DeepWater />
     <aside class="home-sidebar">
       <nav class="home-filters" aria-label="Filter projects">
+          <span ref="marker" class="sidebar-marker" aria-hidden="true"></span>
         <button
           v-for="category in categories"
           :key="category"
           type="button"
           :class="{ 'is-active': selected === category }"
           :aria-pressed="selected === category"
-          @click="selected = category"
+          @click="selectCategory(category)"
         >
           <span>{{ category }}</span>
           <span class="home-filter-count">{{ countFor(category) }}</span>
@@ -25,12 +26,13 @@
     </aside>
 
     <main class="home-main">
-      <section id="work" class="home-grid" aria-label="Projects">
+      <section id="work" ref="workGrid" class="home-grid" aria-label="Projects">
         <a
           v-for="project in visibleProjects"
           :key="project.title"
           class="home-card"
           :href="project.href"
+          :aria-label="project.title"
           :target="project.external ? '_blank' : undefined"
           :rel="project.external ? 'noopener noreferrer' : undefined"
           @click="onCardClick($event, project)"
@@ -54,7 +56,11 @@
             <img v-else :src="project.image" :alt="`${project.title} cover`" loading="lazy" decoding="async">
           </div>
           <div class="home-card-overlay">
-            <h2>{{ project.title }}<span v-if="project.external" aria-label="opens another site"> ↗</span></h2>
+            <h2>
+              <span v-if="project.coverLabel" class="home-card-kind">{{ project.coverLabel }}</span>
+              <span :class="{ 'home-card-name': project.coverLabel }">{{ project.title }}</span>
+              <span v-if="project.external" aria-label="opens another site"> ↗</span>
+            </h2>
             <span class="home-card-year">{{ project.year }}</span>
           </div>
         </a>
@@ -76,22 +82,11 @@
       :aria-label="openProject.title"
       @click.self="closeProject"
     >
-      <div class="project-pop-panel" :class="{ 'is-video': openProject.videoOnly }">
+      <div class="project-pop-panel">
         <button ref="closeButton" type="button" class="project-pop-close" @click="closeProject">Close</button>
-        <!-- Video-only projects open their video, zoomed up, instead of a page. -->
-        <video
-          v-if="openProject.videoOnly"
-          class="project-pop-video"
-          :src="openProject.video"
-          :poster="openProject.image"
-          autoplay
-          loop
-          playsinline
-          controls
-        ></video>
         <iframe
-          v-else
           :key="openProject.href"
+          ref="projectFrame"
           class="project-pop-frame"
           :src="`${openProject.href}?embed=1`"
           :title="openProject.title"
@@ -102,28 +97,24 @@
 </template>
 
 <script setup>
-const covers = '/assets/images/covers';
-
-// Titles match each project page; `tags` drive the sidebar filters.
-// `videoOnly` projects have no page: the card opens their video instead.
-const projects = [
-  { title: 'Agent Desk', kind: 'Mixed reality · AI agents', year: 2026, tags: ['XR', 'AI'], href: '/projects/agentdesk', image: `${covers}/agentdesk.webp`, video: `${covers}/agentdesk.mp4` },
-  { title: 'AI Brand Kit', kind: 'AI agent · TikTok', year: 2026, tags: ['AI'], href: '/projects/ai-brand-kit', image: `${covers}/ai-brand-kit.webp`, video: `${covers}/ai-brand-kit.mp4` },
-  { title: 'AIGC Video Automation', kind: 'AIGC video · TikTok', year: 2026, tags: ['AI'], href: '/projects/aigc-video-automation', image: `${covers}/aigc-video-automation.webp`, video: `${covers}/aigc-video-automation.mp4` },
-  { title: 'Cosma Sense', kind: 'AI search app', year: 2026, tags: ['AI', 'Product'], href: '/projects/cosmasense', image: `${covers}/cosmasense.webp` },
-  { title: 'WeChat Channels × AI', kind: 'AI product · Tencent challenge', year: 2026, tags: ['AI', 'Product'], href: '/projects/wechatchannels', image: `${covers}/wechat.webp`, video: `${covers}/wechat.mp4` },
-  { title: 'Albert Plus', kind: 'Course planning · Tech@NYU', year: 2025, tags: ['Product'], href: '/projects/albertplus', image: `${covers}/albertplus.webp`, video: `${covers}/albertplus.mp4` },
-  { title: 'interTabs', kind: 'Chrome extension · 1st Place', year: 2025, tags: ['AI', 'Product'], href: '/projects/intertabs', image: `${covers}/intertabs.webp` },
-  { title: 'Palette U', kind: '3D memory web app', year: 2025, tags: ['Product'], href: '/projects/paletteu', image: `${covers}/paletteu.webp`, video: `${covers}/paletteu.mp4` },
-  { title: 'Everstream', kind: '2D game · Unity', year: 2025, tags: ['Games'], href: '/projects/everstream', image: `${covers}/everstream.webp`, video: `${covers}/everstream.mp4` },
-  { title: 'MBTI Ideal Partner', kind: 'WeChat Mini Program', year: 2025, tags: ['Product'], href: '/projects/mbtiidealpartner', image: `${covers}/mbti.webp`, video: `${covers}/mbti.mp4` },
-  { title: 'Orango Branding', kind: 'Brand identity', year: 2026, tags: ['Branding'], href: '/projects/orangobranding', image: `${covers}/orango_branding.webp`, video: `${covers}/orango_branding.mp4` },
-  { title: 'Mixed Reality Coffee Chat', kind: 'Mixed reality', year: 2026, tags: ['XR'], slug: 'mixed-reality-coffee-chat', videoOnly: true, href: `${covers}/mixed-reality-coffee-chat.mp4`, image: `${covers}/mixed-reality-coffee-chat.webp`, video: `${covers}/mixed-reality-coffee-chat.mp4` },
-  { title: 'DREAMMAIL', kind: 'AR interface · MIT Reality Hack', year: 2026, tags: ['XR', 'AI'], href: '/projects/dreammail', image: `${covers}/dreamail.webp`, video: `${covers}/dreamail.mp4` }
-];
+import { projects } from '~/lib/projects'
 
 const categories = ['All', 'AI', 'Product', 'XR', 'Games', 'Branding'];
 const selected = ref('All');
+const marker = useSidebarMarker(selected);
+const workGrid = ref(null);
+
+const selectCategory = async (category) => {
+  if (category === selected.value) return;
+  selected.value = category;
+  await nextTick();
+  const grid = workGrid.value;
+  if (!grid) return;
+  // Only return to the first row if it has scrolled behind the sticky header.
+  if (grid.getBoundingClientRect().top < parseFloat(getComputedStyle(grid).scrollMarginTop)) {
+    grid.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+};
 
 const countFor = (category) => (category === 'All'
   ? projects.length
@@ -153,7 +144,7 @@ const closeButton = ref(null);
 // Clicks animate the panel in; a shared link opening at page load shows it
 // straight away (an enter animation started during the first render can stall).
 const animatePop = ref(true);
-const slugOf = (project) => project.slug || project.href.split('/').pop();
+const slugOf = (project) => project.href.split('/').pop();
 const projectFromHash = () => {
   const match = window.location.hash.match(/^#\/([\w-]+)$/);
   return match ? projects.find((p) => !p.external && slugOf(p) === match[1]) || null : null;
@@ -187,6 +178,17 @@ const closeProject = () => {
     history.replaceState(null, '', window.location.pathname + window.location.search);
     showProject(null);
   }
+};
+
+const projectFrame = ref(null);
+const onProjectMessage = (event) => {
+  if (event.origin !== location.origin || event.source !== projectFrame.value?.contentWindow) return;
+  if (event.data?.type === 'close-project') return closeProject();
+  if (event.data?.type !== 'next-project') return;
+  const next = projects.find(item => item.href === event.data.href);
+  if (!next) return;
+  history.replaceState({ project: slugOf(next) }, '', '#/' + slugOf(next));
+  showProject(next);
 };
 
 const onPopState = () => {
@@ -274,6 +276,7 @@ onMounted(() => {
     showProject(fromLink);
     requestAnimationFrame(() => { animatePop.value = true; });
   }
+  window.addEventListener('message', onProjectMessage);
   window.addEventListener('popstate', onPopState);
   window.addEventListener('keydown', onKeydown);
 
@@ -293,13 +296,14 @@ onMounted(() => {
 onBeforeUnmount(() => {
   stopLeafSpin?.();
   videoObserver?.disconnect();
+  window.removeEventListener('message', onProjectMessage);
   window.removeEventListener('popstate', onPopState);
   window.removeEventListener('keydown', onKeydown);
   lockPage(false);
 });
 
 useHead({
-  title: 'Carol Yu — Product Designer',
+  title: 'Carol Yu',
   meta: [{ name: 'description', content: 'Selected work by Carol Yu, product designer and creative technologist.' }],
   link: [
     { rel: 'icon', type: 'image/png', href: '/assets/images/main/logo.svg' },
@@ -381,6 +385,7 @@ useHead({
 }
 
 .home-filters {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
@@ -414,10 +419,9 @@ useHead({
 .home-filters button.is-active {
   color: var(--color-foreground);
   font-weight: 700;
-  font-weight: 700;
 }
 
-.home-filters button.is-active::before {
+.home-filters .sidebar-marker::before {
   content: '';
   position: absolute;
   left: 0;
@@ -443,10 +447,21 @@ useHead({
 /* ---- Grid --------------------------------------------------------------- */
 .home-grid {
   display: grid;
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--header-height));
+  align-content: start;
+  scroll-margin-top: var(--header-height);
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* Room for the hover lines that sit outside each card. */
-  gap: 24px;
+  /* Same three columns at every size; the gap shrinks with the screen.
+     Room for the hover lines that sit outside each card. */
+  gap: clamp(10px, 1.7vw, 24px);
   padding-bottom: 80px;
+}
+
+@media (min-width: 901px) {
+  .home-grid {
+    min-height: calc(100dvh - var(--header-height));
+  }
 }
 
 /* Cards: a square cover, with the name and year set inside it at the
@@ -514,7 +529,7 @@ useHead({
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  padding: 40px 16px 14px;
+  padding: clamp(14px, 2.8vw, 40px) clamp(6px, 1.1vw, 16px) clamp(6px, 1vw, 14px);
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
   pointer-events: none;
 }
@@ -525,11 +540,20 @@ useHead({
   color: rgba(255, 255, 255, 0.6);
   transition: color 0.3s ease;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: clamp(10px, 1.55vw, 22px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+}
+
+.home-card-name,
+.home-card:is(:hover, :focus-visible) .home-card-kind {
+  display: none;
+}
+
+.home-card:is(:hover, :focus-visible) .home-card-name {
+  display: inline;
 }
 
 .home-card-year {
@@ -537,7 +561,7 @@ useHead({
   color: rgba(255, 255, 255, 0.5);
   transition: color 0.3s ease;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: clamp(8px, 0.9vw, 13px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -570,24 +594,6 @@ useHead({
   border-radius: 2px;
   background: var(--color-background);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
-}
-
-/* A video-only project: the panel fits the 16:9 video, centred, on black. */
-.project-pop-panel.is-video {
-  inset: auto;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  width: min(calc(100vw - 80px), calc((100vh - 56px) * 16 / 9));
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-
-.project-pop-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .project-pop-frame {
@@ -642,20 +648,10 @@ useHead({
   transform: translateY(24px) scale(0.985);
 }
 
-/* The video zooms up from smaller instead of sliding in. */
-.project-pop-enter-from .project-pop-panel.is-video,
-.project-pop-leave-to .project-pop-panel.is-video {
-  transform: scale(0.8);
-}
-
 /* ---- Tablet and phone --------------------------------------------------- */
 @media (max-width: 900px) {
   .home-body {
     display: block;
-  }
-
-  .home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .home {
@@ -684,7 +680,7 @@ useHead({
     white-space: nowrap;
   }
 
-  .home-filters button.is-active::before {
+  .home-filters .sidebar-marker::before {
     left: 0;
     right: 0;
     top: auto;
@@ -708,19 +704,5 @@ useHead({
     border-radius: 8px 8px 0 0;
   }
 
-  .project-pop-panel.is-video {
-    inset: auto;
-    width: calc(100vw - 16px);
-    border-radius: 2px;
-  }
-
-  .home-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home-card-media img,
-  .home-card-media video {
-    aspect-ratio: 4 / 3;
-  }
 }
 </style>

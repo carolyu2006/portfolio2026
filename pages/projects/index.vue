@@ -32,22 +32,6 @@
                             </div>
                         </section>
 
-                        <section class="project-item" id="wechatChannels">
-                            <a class="project-item-container" href="/projects/wechatchannels">
-                                <h4>2026</h4>
-                                <h2 class="project-item-title">WeChat Channels × AI</h2>
-                                <h3>Product Designer</h3>
-                                <p>An interview-stage design task for the Tencent WeChat Channels team that led to a successful offer — reimagining video creation with AI.</p>
-                                <video class="project-item-image" src="/assets/images/covers/wechat.mp4"
-                                    poster="/assets/images/covers/wechat.webp" autoplay muted loop playsinline preload="metadata"></video>
-                            </a>
-                            <div class="project-item-side" style="border-left: 4px solid #FF8519;">
-                                <p>Tencent WeChat Channels</p>
-                                <p>AI Product</p>
-                                <p>Figma</p>
-                            </div>
-                        </section>
-
                         <section class="project-item" id="interTabs">
                             <a class="project-item-container" href="/projects/intertabs">
                                 <h4>2025</h4>
@@ -61,6 +45,22 @@
                                 <p>JavaScript</p>
                                 <p>Figma</p>
                                 <p>Adobe After Effects</p>
+                            </div>
+                        </section>
+
+                        <section class="project-item" id="wechatChannels">
+                            <a class="project-item-container" href="/projects/wechatchannels">
+                                <h4>2026</h4>
+                                <h2 class="project-item-title">WeChat Channels × AI</h2>
+                                <h3>Product Designer</h3>
+                                <p>An interview-stage design task for the Tencent WeChat Channels team that led to a successful offer — reimagining video creation with AI.</p>
+                                <video class="project-item-image" src="/assets/images/covers/wechat.mp4"
+                                    poster="/assets/images/covers/wechat.webp" autoplay muted loop playsinline preload="metadata"></video>
+                            </a>
+                            <div class="project-item-side" style="border-left: 4px solid #FF8519;">
+                                <p>Tencent WeChat Channels</p>
+                                <p>AI Product</p>
+                                <p>Figma</p>
                             </div>
                         </section>
 
@@ -133,6 +133,18 @@
                             </div>
                         </section>
 
+                        <section v-for="game in orangoGames" :id="game.href.split('/').pop()" :key="game.href" class="project-item">
+                            <a class="project-item-container" :href="game.href">
+                                <h4>{{ game.year }}</h4>
+                                <h2 class="project-item-title">{{ game.title }}</h2>
+                                <h3>{{ game.kind }}</h3>
+                                <p>{{ game.description }}</p>
+                                <video v-if="game.video" class="project-item-image" :src="game.video" :poster="game.image"
+                                    autoplay muted loop playsinline preload="metadata"></video>
+                                <img v-else class="project-item-image" :src="game.image" alt="" loading="lazy">
+                            </a>
+                        </section>
+
                         <section class="project-item" id="everstream">
                             <a class="project-item-container" href="/projects/everstream">
                                 <h4>2025</h4>
@@ -147,6 +159,21 @@
                                 <p>Unity</p>
                                 <p>Original Music</p>
                                 <p>Original Art</p>
+                            </div>
+                        </section>
+
+                        <section class="project-item" id="coffeeChat">
+                            <a class="project-item-container" href="/projects/mixed-reality-coffee-chat">
+                                <h4>2026</h4>
+                                <h2 class="project-item-title">Mixed Reality Coffee Chat</h2>
+                                <h3>Interaction Design</h3>
+                                <p>Plan a coffee chat with a timeline, talking points and reminders in mixed reality.</p>
+                                <video class="project-item-image" src="/assets/images/covers/mixed-reality-coffee-chat.mp4"
+                                    poster="/assets/images/covers/mixed-reality-coffee-chat.webp" autoplay muted loop playsinline preload="metadata"></video>
+                            </a>
+                            <div class="project-item-side" style="border-left: 4px solid #FF8519;">
+                                <p>Mixed reality</p>
+                                <p>Hand tracking</p>
                             </div>
                         </section>
 
@@ -220,6 +247,8 @@
 </template>
 
 <script setup>
+import { orangoGames } from '~/lib/projects';
+
 useHead({
   title: 'Projects',
   link: [

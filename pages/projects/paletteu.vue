@@ -1,92 +1,51 @@
 <template>
 <AppHeader />
 
-        <div class="content">
-            <!-- Cover, at the very top of the page. -->
-            <video class="hero-image" src="/assets/images/projects/paletteu/cover.mp4" alt="Palette U" autoplay muted loop playsinline preload="metadata"></video>
+        <ProjectStory class="case-paletteu">
+            <template #cover>
+              <video class="hero-image" src="/assets/images/projects/paletteu/cover.mp4" alt="Palette U" autoplay muted loop playsinline preload="metadata"></video>
+            </template>
+            <template #intro>
+              <div class="project-header-container">
+                  <div class="project-header">
+                      <p class="project-year">2025</p>
+                      <h1>Palette U</h1>
+                      <h3>A website that stores your memories in a 3D memory palace.</h3>
+                  </div>
+                  <ProjectWebsiteLink href="https://palette-u.carolyuuu.com/" />
+                  <div class="button-container"><a href="#demo">Watch demo ↓</a></div>
+              </div>
 
-            <div class="project-header-container">
-                <div class="project-header">
-                    <p class="project-year">2025</p>
-                    <h1>Palette U</h1>
-                    <h3>A website that stores your memories in a 3D memory palace.</h3>
-                </div>
-                <div class="button-container">
-                    <button class="button" onclick="window.location.href='https://youtu.be/i4X9Y0rxINE'"
-                        target="_blank">View Video</button>
-                    <button class="button" onclick="window.location.href='http://www.paletteu.com/'"
-                        target="_blank">View Website</button>
-                </div>
-            </div>
-
-            <div class="key-info">
-                <div class="key-info-item">
-                    <h3>Timeline</h3>
-                    <p>Oct 2025 - Jan 2026</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Team</h3>
-                    <p>Personal Project</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Role</h3>
-                    <p>UIUX Designer & Project Manager & Full-Stack Developer & Marketing</p>
-                </div>
-                <div class="key-info-item">
-                    <h3>Skills</h3>
-                    <p>Three.js, HTML / CSS, JavaScript, Blender, Figma, Express.js, SQL</p>
-                </div>
-            </div>
-
+              <div class="key-info">
+                  <div class="key-info-item">
+                      <h3>Timeline</h3>
+                      <p>Oct 2025 – Jan 2026</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Team</h3>
+                      <p>Personal Project</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Role</h3>
+                      <p>UI/UX Designer & Project Manager & Full-Stack Developer & Marketing</p>
+                  </div>
+                  <div class="key-info-item">
+                      <h3>Skills</h3>
+                      <p>Three.js, HTML / CSS, JavaScript, Blender, Figma, Express.js, SQL</p>
+                  </div>
+              </div>
+            </template>
 
             <!-- Overview -->
             <section>
                 <h2>OVERVIEW</h2>
-                <p class="story overview-intro">An NYU course project I grew into a full product. My <span class="kw">first Three.js and backend</span> build.
-                        </p>
-                
-                <div class="overview-container">
-
-                    <div class="overview-content-container">
-
-
-                    </div>
-                    <div>
-
-                        <div class="overview-card-container">
-
-                            <div class="overview-card">
-                                <div class="overview-card-title">
-                                    <h4>01</h4>
-                                    <h3>UIUX Design & 3D Modeling</h3>
-                                </div>
-                                <p>Website UI, logo, and 3D islands in Blender.</p>
-                            </div>
-                            <div class="overview-card">
-                                <div class="overview-card-title">
-                                    <h4>02</h4>
-                                    <h3> Frontend Dev & Three.js</h3>
-                                </div>
-                                <p>Three.js visuals and interaction.</p>
-                            </div>
-                            <div class="overview-card">
-                                <div class="overview-card-title">
-                                    <h4>03</h4>
-                                    <h3>Backend Dev</h3>
-
-                                </div>
-                                <p>Express.js and MySQL storage.</p>
-                            </div>
-                            <div class="overview-card">
-                                <div class="overview-card-title">
-                                    <h4>04</h4>
-                                    <h3>Research & Marketing</h3>
-                                </div>
-                                <p>Research and promotion, 2000+ views.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <p class="story overview-summary">Palette U began as an NYU course project and grew into a <span class="kw">3D journal</span> where people revisit memories on virtual islands. Each island groups photos and journal entries around a person or place. To revisit a day with a friend, you can explore the memories you share even if you’ve forgotten the date.</p>
+                <ProjectContribution :items="[
+                  ['UI/UX Design & 3D Modeling', 'Website UI, logo, and 3D islands in Blender.'],
+                  ['Frontend Development & Three.js', 'Three.js visuals and interaction.'],
+                  ['Backend Development', 'Express.js and MySQL storage.'],
+                  ['Research & Marketing', 'Research and promotion, 2000+ views.'],
+                ]" />
             </section>
 
 
@@ -146,29 +105,28 @@
                     alt="design research" style="background-color: #f8f8f8;">
             </section> -->
 
-            <!-- Market Research -->
-            <section>
-                <h2>MARKET RESEARCH</h2>
-                <p class="story">I researched existing memory-related apps.</p>
+            <section id="sec-market-research">
+                <h2>RESEARCH</h2>
+                <h3>Market research</h3>
+                <p class="story">I compared how memory apps let people add a memory, organize it and find it again. What would those actions look like in a 3D world?</p>
                 <img class="project-wide-image" src="/assets/images/projects/paletteu/research1.webp"
-                    alt="design research" style="background-color: #f8f8f8;">
-            </section>
+                    alt="Comparison of memory apps" style="background-color: #f8f8f8;">
 
-            <div class="problem-statement-container">
-                <div class="problem-statement">
-                    <span class="statement-label">Key finding</span>
-                    <h3>A memory palace that’s effortless to fill and easy to explore.</h3>
+                <div class="problem-statement-container" style="margin-block: 32px;">
+                    <div class="problem-statement">
+                        <span class="statement-label">Key finding</span>
+                        <h3>A memory palace that’s effortless to fill and easy to explore.</h3>
+                    </div>
                 </div>
-            </div>
-            <section>
-                <!-- <h2>SOLUTION</h2> -->
-                <img class="content-wide" src="/assets/images/projects/paletteu/site_map.webp" alt="visual design">
 
+                <h3 id="sec-structure">Structure</h3>
+                <p class="story">An island holds a collection of memories. Add a memory to an existing island or create a new one to explore.</p>
+                <img class="content-wide" src="/assets/images/projects/paletteu/site_map.webp" alt="Palette U site map">
             </section>
 
             <!-- Visual Design -->
             <section>
-                <h2>VISUAL DESIGN</h2>
+                <h2 data-short="Visuals">VISUAL DESIGN</h2>
                 <img class="content-wide" src="/assets/images/projects/paletteu/visual_design.webp" alt="visual design">
 
                 <!-- <div class="visual-design-container">
@@ -221,9 +179,9 @@
                 </div>
             </section>
             <!-- video -->
-            <section>
-                <h2>FINAL DEMO</h2>
-                <iframe src="https://www.youtube.com/embed/i4X9Y0rxINE" title="YouTube video player" frameborder="0"
+            <section id="demo">
+                <h2 data-short="Demo">FINAL DEMO</h2>
+                <iframe loading="lazy" src="https://www.youtube.com/embed/i4X9Y0rxINE" title="YouTube video player" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
                 </iframe>
@@ -242,7 +200,7 @@
                     </div>
                 </div>
             </section>
-        </div>
+        </ProjectStory>
   <SiteFooter />
 </template>
 

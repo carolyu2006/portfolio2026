@@ -52,8 +52,8 @@
               v-if="item.video"
               :ref="(el) => (videoEls[i] = el)"
               :src="item.video"
-              :poster="item.image ? thumb(item.image) : undefined"
-              autoplay muted loop playsinline preload="auto"
+              :poster="posterOf(item)"
+              muted loop playsinline preload="none"
             ></video>
             <img
               v-else
@@ -94,7 +94,8 @@
               v-if="item.video"
               :class="{ 'is-over': item.image }"
               :src="item.video"
-              muted loop playsinline preload="metadata"
+              :poster="item.image ? undefined : posterOf(item)"
+              muted loop playsinline preload="none"
               aria-hidden="true"
             ></video>
           </span>
@@ -117,7 +118,7 @@
         </div>
       </div>
       <div class="play-control">
-        <button type="button" class="play-power" :aria-pressed="power" @click="power ? turnOff() : (gridOn ? floatFromGrid() : turnOn())">
+        <button type="button" class="play-power" :aria-pressed="power" @click="togglePanels">
           <template v-if="mode === 'ar'">
             <svg v-if="power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg>
             <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l6-1.5v11l-6 1.5z"/><path d="M15 6l6 1.5v11L15 17z"/><path d="M10.5 5h3v14h-3z"/></svg>
@@ -146,6 +147,8 @@
 const p = '/assets/images/play';
 // Small copies (960px wide) of the play images, so 30-odd pieces fit in GPU memory.
 const thumb = (src) => src.replace('/play/', '/play/thumbs/');
+// A still to show before a video loads: its own image, or its first frame.
+const posterOf = (it) => (it.image ? thumb(it.image) : it.video.replace('/play/', '/play/posters/').replace(/\.mp4$/, '.webp'));
 
 const games = [
   // Orango party games (橘子方块 / 大橘未定): covers made with scripts/orango-covers
@@ -517,8 +520,32 @@ const playGridVideo = (event, on) => {
   if (on) video.play().catch(() => {});
   else video.pause();
 };
+<<<<<<< Updated upstream
 const setMode = (next) => {
   clearTimeout(introModeTimer);
+=======
+const viewKey = 'playground-view';
+const rememberView = (nextMode, panels) => {
+  clearTimeout(introModeTimer);
+  try {
+    sessionStorage.setItem(viewKey, JSON.stringify({ mode: nextMode, panels }));
+  } catch { /* Storage may be disabled. */ }
+};
+const readView = () => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(viewKey));
+    if (['ar', 'vr'].includes(saved?.mode) && typeof saved.panels === 'boolean') return saved;
+  } catch { /* Fall back to the default entrance. */ }
+};
+const togglePanels = () => {
+  rememberView(mode.value, !power.value);
+  if (power.value) turnOff();
+  else if (gridOn.value) floatFromGrid();
+  else turnOn();
+};
+const setMode = (next, remember = true) => {
+  if (remember) rememberView(next, power.value);
+>>>>>>> Stashed changes
   if (mode.value === next) return;
   mode.value = next;
   showRoom(next === 'vr');
@@ -558,16 +585,58 @@ const onResize = () => {
   P.value = Math.round(Math.max(420, Math.min(view.w * 0.42, 820)));
 };
 
+// Load the ring's videos VIDEO_SLOTS at a time, nearest the front first, so
+// the first ones start quickly instead of all of them crawling in together.
+const VIDEO_SLOTS = 3;
+const loadRingVideos = () => {
+  const queue = items
+    .map((it, i) => ({ v: videoEls[i], away: Math.abs(nearest(poseOf[it.id].angle, 0)) }))
+    .filter((q) => q.v)
+    .sort((a, b) => a.away - b.away)
+    .map((q) => q.v);
+  const next = () => {
+    const v = queue.shift();
+    if (!v || unmounted) return;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      v.removeEventListener('canplaythrough', finish);
+      v.removeEventListener('error', finish);
+      clearTimeout(timer);
+      next();
+    };
+    v.addEventListener('canplaythrough', finish);
+    v.addEventListener('error', finish);
+    const timer = setTimeout(finish, 6000); // a slow file doesn't hold up the rest
+    v.preload = 'auto';
+    v.play().catch(finish);
+  };
+  for (let n = 0; n < VIDEO_SLOTS; n++) next();
+};
+
 onMounted(() => {
   reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Every video plays on its own, unless motion is turned down.
-  videoEls.forEach((v) => (reduced ? v?.pause() : v?.play().catch(() => {})));
+  // Every video plays on its own, unless motion is turned down. They load a
+  // few at a time, the ones in front of you first; until then each shows its poster.
+  // (Phones open on the grid, where videos load only when touched.)
+  const phone = window.matchMedia('(max-width: 640px)').matches;
+  const saved = phone ? null : readView();
+  if (!reduced && !phone) loadRingVideos();
   onResize();
   // Phones skip the 3D room: Play opens straight on the flat grid.
+<<<<<<< Updated upstream
   if (window.matchMedia('(max-width: 640px)').matches) {
     mode.value = 'ar';
     power.value = false;
     xrOpen.value = false;
+=======
+  if (phone || saved) {
+    mode.value = saved?.mode ?? 'ar';
+    power.value = saved?.panels ?? false;
+    xrOpen.value = power.value;
+    roomOn.value = roomBuilt.value = mode.value === 'vr';
+>>>>>>> Stashed changes
     firstOpen.value = false;
   }
   hydrated.value = true;
@@ -576,13 +645,24 @@ onMounted(() => {
   raf = requestAnimationFrame(frame);
   // The pieces come in once their pictures are ready (or after 1.5 s at
   // most), so no blank panel shows up mid-entrance.
-  const ready = Promise.all([...document.querySelectorAll('.orbit-card img')].map((img) => img.decode().catch(() => {})));
+  const posters = [...document.querySelectorAll('.orbit-card video[poster]')].map((v) => {
+    const img = new Image();
+    img.src = v.poster;
+    return img;
+  });
+  const ready = Promise.all([...document.querySelectorAll('.orbit-card img'), ...posters].map((img) => img.decode().catch(() => {})));
   piecesReady = Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
   // The page opens with the pieces over the white page; after a moment the
   // café builds in behind them (in VR).
+<<<<<<< Updated upstream
   if (!window.matchMedia('(max-width: 640px)').matches) {
     introModeTimer = setTimeout(() => {
       if (!unmounted) setMode('vr');
+=======
+  if (!phone && !saved) {
+    introModeTimer = setTimeout(() => {
+      if (!unmounted) setMode('vr', false);
+>>>>>>> Stashed changes
     }, reduced ? 0 : 1100);
   }
 });
@@ -788,6 +868,7 @@ useHead({
   padding-top: calc(clamp(84px, 7.4vw, 118px) + clamp(64px, 12vw, 176px) * .9 + 40px - 52px) !important;
   z-index: 5;
   overflow-y: auto;
+  overflow-x: hidden; /* cards slide in from the side */
   box-sizing: border-box;
   padding: 0 clamp(20px, 7.8vw, 120px) 110px;
 }
@@ -835,17 +916,17 @@ useHead({
 .play-grid__item:hover .play-grid__media > * { transform: scale(1.03); }
 
 @keyframes play-grid-in {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateX(28px); }
 }
 
-/* Leaving (Float): the cards sink back and fade one after another, quickly. */
+/* Leaving (Float): the cards slide off sideways and fade one after another, quickly. */
 .play-grid-leave-active { pointer-events: none; }
 .play-grid-leave-active .play-grid__item {
   animation: play-grid-out .45s cubic-bezier(.4, 0, .2, 1) both;
   animation-delay: calc(min(var(--i), 20) * 12ms);
 }
 @keyframes play-grid-out {
-  to { opacity: 0; transform: translateY(-14px) scale(.94); filter: blur(4px); }
+  to { opacity: 0; transform: translateX(-20px) scale(.96); filter: blur(4px); }
 }
 
 @media (max-width: 880px) {
@@ -1031,5 +1112,10 @@ useHead({
   .play-grid__item { animation: none; }
   .room-stage,
   .is-room .room-stage { transition: none; }
+}
+@media (max-width: 768px) {
+  .play-head { inset-inline: var(--margin-x); }
+  .play-grid { padding-inline: var(--margin-x); }
+  .play-word { font-size: clamp(48px, 15vw, 64px); }
 }
 </style>

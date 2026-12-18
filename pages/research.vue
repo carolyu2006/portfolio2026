@@ -166,4 +166,7 @@ useHead({ title: 'Research — Carol Yu', link: [{ rel: 'stylesheet', href: '/cs
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media (max-width: 768px) {
+  .research-page { padding-inline: var(--margin-x); }
+}
 </style>

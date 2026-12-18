@@ -150,6 +150,8 @@ useHead({ script: [{ src: '/js/script.js', body: true }] })
 }
 
 .footer-content-right-description {
+  position: relative;
+  top: 6px;
   font-family: var(--font-mono);
   font-size: 15px;
   line-height: 1.4;

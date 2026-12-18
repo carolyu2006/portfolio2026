@@ -452,8 +452,12 @@ useHead({
   align-content: start;
   scroll-margin-top: var(--header-height);
   grid-template-columns: repeat(3, minmax(0, 1fr));
+<<<<<<< Updated upstream
   /* Same three columns at every size; the gap shrinks with the screen.
      Room for the hover lines that sit outside each card. */
+=======
+  /* Leave space for the hover lines outside each card. */
+>>>>>>> Stashed changes
   gap: clamp(10px, 1.7vw, 24px);
   padding-bottom: 80px;
 }
@@ -696,6 +700,16 @@ useHead({
   .home-filters {
     margin-bottom: 16px;
   }
+}
+
+@media (max-width: 720px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-card-overlay { gap: 6px; }
+  .home-card-overlay h2 { font-size: clamp(12px, 3vw, 16px); }
+  .home-card-year { font-size: 10px; }
 }
 
 @media (max-width: 560px) {

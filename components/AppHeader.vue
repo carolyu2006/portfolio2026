@@ -56,26 +56,28 @@
                 <img class="logo light" src="/assets/icons/yu.svg" alt="logo">
                 <img class="logo dark" src="/assets/icons/yu-dark.svg" alt="logo">
             </a>
-            <a href="/"><h1 class="header-title header-mobile-title">CAROL</h1></a>
+            <a href="/"><h1 class="header-title header-mobile-title">CAROL YU</h1></a>
         </div>
-        <button class="menu-button-mobile" id="menu-button-mobile" aria-label="Menu">
-            <img class="light" src="/assets/icons/menu.svg" alt="menu">
-            <img class="dark" src="/assets/icons/menu-dark.svg" alt="menu">
+        <button class="menu-button-mobile" id="menu-button-mobile" type="button" ref="mobileBtn"
+                aria-controls="header-mobile-nav" :aria-expanded="menuOpen"
+                :aria-label="menuOpen ? 'Close menu' : 'Menu'" @click="menuOpen = !menuOpen">
+            <img class="light" src="/assets/icons/menu.svg" alt="">
+            <img class="dark" src="/assets/icons/menu-dark.svg" alt="">
         </button>
     </div>
     <!-- Mobile nav dropdown -->
-    <div class="header-mobile-nav" id="header-mobile-nav">
+    <nav class="header-mobile-nav" id="header-mobile-nav" ref="mobileNav" aria-label="Mobile navigation"
+         :class="{ 'menu-open': menuOpen }" :inert="!menuOpen" @click="closeMenu">
         <a href="/" class="nav-link nav-link--work">WORK</a>
         <a href="/play" class="nav-link">PLAY</a>
         <a v-if="showResearch" href="/research" class="nav-link">RESEARCH</a>
         <a href="/about" class="nav-link">ABOUT</a>
-        <img class="menu-bottom" src="/assets/images/main/menu-bottom.svg" alt="">
-    </div>
+    </nav>
 </header>
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue';
+import { ref, onBeforeUnmount, onMounted } from 'vue';
 
 // Enable after the first paper is published.
 const showResearch = false;
@@ -98,6 +100,20 @@ const props = defineProps({
 const isEmbed = useRoute().query.embed === '1';
 useHead({ htmlAttrs: { class: isEmbed ? 'is-embed' : '' } });
 
+const menuOpen = ref(false);
+const mobileBtn = ref(null);
+const mobileNav = ref(null);
+const closeMenu = () => { menuOpen.value = false; };
+const dismissOutside = (event) => {
+  if (menuOpen.value && !mobileBtn.value?.contains(event.target) && !mobileNav.value?.contains(event.target)) closeMenu();
+};
+const handleEscape = (event) => {
+  if (menuOpen.value && event.key === 'Escape') {
+    closeMenu();
+    mobileBtn.value?.focus();
+  }
+};
+
 let cleanup = () => {};
 
 onMounted(() => {
@@ -119,42 +135,22 @@ onMounted(() => {
     header.style.setProperty('--header-bg-opacity', opacity.toString());
   };
 
-  const mobileBtn = document.getElementById('menu-button-mobile');
-  const mobileNav = document.getElementById('header-mobile-nav');
-  const closeMobileNav = () => {
-    if (!mobileNav?.classList.contains('menu-open')) return;
-    mobileNav.classList.add('menu-closing');
-    mobileNav.classList.remove('menu-open');
-    window.setTimeout(() => {
-      mobileNav.classList.remove('menu-closing');
-    }, 600);
-  };
-  const toggleMobileNav = () => {
-    if (!mobileNav) return;
-    if (mobileNav.classList.contains('menu-open')) {
-      closeMobileNav();
-    } else {
-      mobileNav.classList.remove('menu-closing');
-      mobileNav.classList.add('menu-open');
-    }
-  };
-  const handleDocumentClick = (event) => {
-    if (!mobileBtn || !mobileNav) return;
-    const target = event.target;
-    if (!mobileNav.contains(target) && target !== mobileBtn && !mobileBtn.contains(target)) {
-      closeMobileNav();
-    }
-  };
-
+  const mobile = window.matchMedia('(max-width: 768px)');
   updateHeaderBg();
   window.addEventListener('scroll', updateHeaderBg, { passive: true });
-  mobileBtn?.addEventListener('click', toggleMobileNav);
-  document.addEventListener('click', handleDocumentClick);
+  mobile.addEventListener('change', closeMenu);
+  document.addEventListener('pointerdown', dismissOutside, true);
+  document.addEventListener('focusin', dismissOutside);
+  document.addEventListener('keydown', handleEscape);
+  window.addEventListener('pagehide', closeMenu);
 
   cleanup = () => {
     window.removeEventListener('scroll', updateHeaderBg);
-    mobileBtn?.removeEventListener('click', toggleMobileNav);
-    document.removeEventListener('click', handleDocumentClick);
+    mobile.removeEventListener('change', closeMenu);
+    document.removeEventListener('pointerdown', dismissOutside, true);
+    document.removeEventListener('focusin', dismissOutside);
+    document.removeEventListener('keydown', handleEscape);
+    window.removeEventListener('pagehide', closeMenu);
   };
 });
 

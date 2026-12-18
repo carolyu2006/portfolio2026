@@ -520,10 +520,6 @@ const playGridVideo = (event, on) => {
   if (on) video.play().catch(() => {});
   else video.pause();
 };
-<<<<<<< Updated upstream
-const setMode = (next) => {
-  clearTimeout(introModeTimer);
-=======
 const viewKey = 'playground-view';
 const rememberView = (nextMode, panels) => {
   clearTimeout(introModeTimer);
@@ -545,7 +541,6 @@ const togglePanels = () => {
 };
 const setMode = (next, remember = true) => {
   if (remember) rememberView(next, power.value);
->>>>>>> Stashed changes
   if (mode.value === next) return;
   mode.value = next;
   showRoom(next === 'vr');
@@ -625,18 +620,11 @@ onMounted(() => {
   if (!reduced && !phone) loadRingVideos();
   onResize();
   // Phones skip the 3D room: Play opens straight on the flat grid.
-<<<<<<< Updated upstream
-  if (window.matchMedia('(max-width: 640px)').matches) {
-    mode.value = 'ar';
-    power.value = false;
-    xrOpen.value = false;
-=======
   if (phone || saved) {
     mode.value = saved?.mode ?? 'ar';
     power.value = saved?.panels ?? false;
     xrOpen.value = power.value;
     roomOn.value = roomBuilt.value = mode.value === 'vr';
->>>>>>> Stashed changes
     firstOpen.value = false;
   }
   hydrated.value = true;
@@ -654,15 +642,9 @@ onMounted(() => {
   piecesReady = Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
   // The page opens with the pieces over the white page; after a moment the
   // café builds in behind them (in VR).
-<<<<<<< Updated upstream
-  if (!window.matchMedia('(max-width: 640px)').matches) {
-    introModeTimer = setTimeout(() => {
-      if (!unmounted) setMode('vr');
-=======
   if (!phone && !saved) {
     introModeTimer = setTimeout(() => {
       if (!unmounted) setMode('vr', false);
->>>>>>> Stashed changes
     }, reduced ? 0 : 1100);
   }
 });

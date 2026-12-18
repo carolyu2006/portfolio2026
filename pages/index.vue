@@ -452,12 +452,7 @@ useHead({
   align-content: start;
   scroll-margin-top: var(--header-height);
   grid-template-columns: repeat(3, minmax(0, 1fr));
-<<<<<<< Updated upstream
-  /* Same three columns at every size; the gap shrinks with the screen.
-     Room for the hover lines that sit outside each card. */
-=======
   /* Leave space for the hover lines outside each card. */
->>>>>>> Stashed changes
   gap: clamp(10px, 1.7vw, 24px);
   padding-bottom: 80px;
 }

@@ -1519,11 +1519,7 @@ footer {
         content: "";
         position: absolute;
         inset: 0;
-<<<<<<< Updated upstream
-        background-color: #ffb3b9; /* site pink, as in the hero and footer */
-=======
         background: var(--menu-pink);
->>>>>>> Stashed changes
         transform-origin: top right;
         transform: scale(0, .26);
         transition: transform .15s ease-in;

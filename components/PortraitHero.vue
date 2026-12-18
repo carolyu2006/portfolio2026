@@ -174,11 +174,8 @@ li::before {
   flex: 0 0 14px;
   width: 14px;
   height: 14px;
-<<<<<<< Updated upstream
-=======
   box-sizing: border-box;
   padding-top: 2px;
->>>>>>> Stashed changes
   background: var(--pink);
   color: var(--color-black);
   font: bold 13px/1 var(--font-mono);
@@ -251,16 +248,9 @@ li::before {
   }
   h1 { grid-column: 1 / -1; width: var(--cover-width); font-size: min(15vw, 68px); }
   .symbol { width: 40%; height: auto; aspect-ratio: 34/27; }
-<<<<<<< Updated upstream
-  .intro, ul { position: relative; inset: auto; width: auto; align-self: start; }
-  ul { margin-top: 8px; }
-  .intro p { font-size: 14px; }
-  li { font-size: clamp(11px, 3.1vw, 14px); gap: 5px; }
-=======
   .intro { grid-row: 2; position: relative; inset: auto; width: auto; }
   .intro p { font-size: 16px; line-height: 1.4; }
   ul { display: none; }
->>>>>>> Stashed changes
   /* Same layout around the smaller portrait, drawn in sideways to fit. */
   .portrait-hero { --p: min(42vw, 190px); --cover-width: min(45vw, 204px); }
   .pond { grid-row: 1; --kx: .62; position: absolute; inset: 0; }

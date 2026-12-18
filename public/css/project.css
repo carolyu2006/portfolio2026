@@ -2706,11 +2706,7 @@ html.is-embed .case-chapters { width: calc(100% - 76px); padding-right: 76px; bo
     .case-findings { gap: 24px; }
 }
 @media (max-width: 768px) {
-<<<<<<< Updated upstream
-    .content.case-study { width: calc(100% - 32px); margin-bottom: 36px; --chapter-height: 44px; }
-=======
     .content.case-study { width: calc(100% - 2 * var(--margin-x)); margin-bottom: 36px; --chapter-height: 44px; }
->>>>>>> Stashed changes
     html.is-embed .case-study { margin-top: 12px; }
     .case-intro { grid-template-columns: minmax(0,1fr); margin-top: 24px; }
     .case-intro .project-header h1 { font-size: 40px; }

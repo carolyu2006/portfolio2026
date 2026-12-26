@@ -1,12 +1,9 @@
 <template>
   <AppHeader class="home-header" />
   <div class="home">
-    <PortraitHero />
-
     <!-- Work: the sidebar sticks beside the grid while it scrolls, then leaves
          with it when the footer arrives. -->
     <div class="home-body">
-    <DeepWater />
     <aside class="home-sidebar">
       <nav class="home-filters" aria-label="Filter projects">
           <span ref="marker" class="sidebar-marker" aria-hidden="true"></span>
@@ -28,7 +25,7 @@
     <main class="home-main">
       <section id="work" ref="workGrid" class="home-grid" aria-label="Projects">
         <a
-          v-for="project in visibleProjects"
+          v-for="(project, index) in visibleProjects"
           :key="project.title"
           class="home-card"
           :href="project.href"
@@ -43,22 +40,17 @@
             <path d="M1 28 V1 H28" pathLength="1" />
           </svg>
           <div class="home-card-media">
-            <video
-              v-if="project.video"
-              :src="project.video"
-              :poster="project.image"
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-hidden="true"
-            ></video>
-            <img v-else :src="project.image" :alt="`${project.title} cover`" loading="lazy" decoding="async">
+            <img
+              :src="project.image"
+              alt=""
+              :loading="index < 3 ? 'eager' : 'lazy'"
+              :fetchpriority="index === 0 ? 'high' : 'auto'"
+              decoding="async"
+            >
           </div>
           <div class="home-card-overlay">
             <h2>
-              <span v-if="project.coverLabel" class="home-card-kind">{{ project.coverLabel }}</span>
-              <span :class="{ 'home-card-name': project.coverLabel }">{{ project.title }}</span>
+              {{ project.title }}
               <span v-if="project.external" aria-label="opens another site"> ↗</span>
             </h2>
             <span class="home-card-year">{{ project.year }}</span>
@@ -123,17 +115,6 @@ const countFor = (category) => (category === 'All'
 const visibleProjects = computed(() => (selected.value === 'All'
   ? projects
   : projects.filter((project) => project.tags.includes(selected.value))));
-
-// Cover videos play by themselves while they're on screen and pause when
-// scrolled away, so only the visible ones are decoding. With reduced motion
-// they stay on their poster.
-let videoObserver = null;
-const watchVideos = () => {
-  if (!videoObserver) return;
-  videoObserver.disconnect();
-  document.querySelectorAll('.home-card-media video').forEach((video) => videoObserver.observe(video));
-};
-watch(visibleProjects, () => nextTick(watchVideos));
 
 // ---- Pop-open project panel ----------------------------------------------
 // A card opens its case study in a panel over the grid; the address becomes
@@ -282,20 +263,11 @@ onMounted(() => {
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && sidebarPads.value) stopLeafSpin = spinLeaves(sidebarPads.value);
-  if (!reduce && 'IntersectionObserver' in window) {
-    videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) target.play().catch(() => {});
-        else target.pause();
-      });
-    }, { threshold: 0.2 });
-    watchVideos();
-  }
+
 });
 
 onBeforeUnmount(() => {
   stopLeafSpin?.();
-  videoObserver?.disconnect();
   window.removeEventListener('message', onProjectMessage);
   window.removeEventListener('popstate', onPopState);
   window.removeEventListener('keydown', onKeydown);
@@ -314,7 +286,6 @@ useHead({
 </script>
 
 <style scoped>
-/* Keep the nav in flow so the desk starts exactly at its lower edge. */
 .home-header {
   position: sticky;
   top: 0;
@@ -328,11 +299,9 @@ useHead({
 
 /* ---- Work: sticky sidebar + grid ---------------------------------------- */
 .home-body {
-  /* Positioned and isolated so the deep water (DeepWater.vue) can sit
-     behind the cards without falling behind the page. */
   position: relative;
   isolation: isolate;
-  margin-top: 72px;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   align-items: start;
@@ -463,7 +432,7 @@ useHead({
   }
 }
 
-/* Cards: a square cover, with the name and year set inside it at the
+/* Cards: a landscape cover, with the name and year set inside it at the
    bottom over a soft shade. */
 .home-card {
   position: relative;
@@ -473,8 +442,7 @@ useHead({
   color: #fff;
 }
 
-.home-card-media img,
-.home-card-media video {
+.home-card-media img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -544,15 +512,6 @@ useHead({
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-}
-
-.home-card-name,
-.home-card:is(:hover, :focus-visible) .home-card-kind {
-  display: none;
-}
-
-.home-card:is(:hover, :focus-visible) .home-card-name {
-  display: inline;
 }
 
 .home-card-year {
@@ -650,6 +609,7 @@ useHead({
 /* ---- Tablet and phone --------------------------------------------------- */
 @media (max-width: 900px) {
   .home-body {
+    margin-top: 0;
     display: block;
   }
 

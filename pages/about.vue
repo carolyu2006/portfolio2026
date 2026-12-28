@@ -17,6 +17,7 @@
           I study Interactive Media Arts at NYU Tisch and minor in Business of Entertainment, Media &amp; Technology (BEMT).
         </p>
         <a class="ab-email" href="mailto:carol.yu@nyu.edu">carol.yu@nyu.edu <span aria-hidden="true">↗</span></a>
+        <p><a class="ab-email" href="/carol-yu-cv.pdf">View CV (PDF) <span aria-hidden="true">↗</span></a></p>
       </div>
     </section>
 

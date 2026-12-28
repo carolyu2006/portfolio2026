@@ -2,7 +2,7 @@
   <section ref="root" class="desk-hero" :class="{ 'is-ready': ready }">
     <canvas v-if="useThree" ref="canvas" class="desk-canvas" aria-hidden="true"></canvas>
     <div ref="copy" class="desk-copy">
-      <h1 class="desk-role">Carol Yu is a product designer and creative technologist who crafts experiences that resonate.</h1>
+      <h1 class="desk-role">Carol Yu is a design engineer and creative technologist who crafts experiences that resonate.</h1>
     </div>
   </section>
 </template>

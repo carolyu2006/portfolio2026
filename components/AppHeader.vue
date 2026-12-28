@@ -7,7 +7,7 @@
                 <img class="logo dark" src="/assets/icons/yu-dark.svg" alt="logo">
                 <span class="header-wordmark">
                     <h1 class="header-title">CAROL YU<sup>HF</sup></h1>
-                    <span class="header-subline">PRODUCT DESIGN — NEW YORK</span>
+                    <span class="header-subline">DESIGN ENGINEER — NEW YORK</span>
                 </span>
             </a>
         </div>

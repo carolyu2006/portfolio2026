@@ -9,7 +9,7 @@
       <div>
         <p class="ab-route">Beijing → New York</p>
         <h1 id="about-name">Hi, I’m Carol Yu.</h1>
-        <p class="ab-lede">I’m Carol, a <strong>Product Designer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
+        <p class="ab-lede">I’m Carol, a <strong>Design Engineer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
         <p class="ab-copy">
           I’m curious about what new technologies will let us build and how those products might change everyday life. I also think about the challenges society might face in the future and where technology could help.
         </p>

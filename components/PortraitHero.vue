@@ -32,7 +32,7 @@
       </h1>
       <div class="intro">
         <span>Hello :)</span>
-        <p>I’m Carol, a <strong>Product Designer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
+        <p>I’m Carol, a <strong>Design Engineer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
       </div>
       <ul aria-label="Interests">
         <li v-for="tag in ['AI Product Design', 'XR Design', 'Design & Development', 'Game Design']" :key="tag">{{ tag }}</li>

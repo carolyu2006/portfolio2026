@@ -48,7 +48,7 @@
             </div>
             <div class="footer-content-right">
                 <p class="footer-content-right-title">CAROL YU</p>
-                <p class="footer-content-right-description">I’m Carol, a <strong>Product Designer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
+                <p class="footer-content-right-description">I’m Carol, a <strong>Design Engineer</strong> exploring how technology can bring convenience and joy to everyday life.</p>
             </div>
 
         </div>

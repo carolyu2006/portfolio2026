@@ -276,7 +276,7 @@ onBeforeUnmount(() => {
 
 useHead({
   title: 'Carol Yu',
-  meta: [{ name: 'description', content: 'Selected work by Carol Yu, product designer and creative technologist.' }],
+  meta: [{ name: 'description', content: 'Selected work by Carol Yu, design engineer and creative technologist.' }],
   link: [
     { rel: 'icon', type: 'image/png', href: '/assets/images/main/logo.svg' },
     { rel: 'stylesheet', href: '/css/styles.css' }
